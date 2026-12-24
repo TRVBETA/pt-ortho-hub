@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Ortho Study Hub — BUC Level 4</title>
+  <link rel="stylesheet" href="vendor/pdf_viewer.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <button id="btnBrandHub" class="brand" title="Go to Hub dashboard">
+            <div class="brand-mark">PO</div>
+            <div style="text-align:left;">
+              <div class="brand-title">PT Ortho Hub</div>
+              <div class="brand-sub">24 Lectures · Oral &amp; Written</div>
+            </div>
+          </button>
+          <button id="btnCollapseSidebar" class="icon-btn" title="Hide sidebar" aria-label="Hide sidebar">✕</button>
+        </div>
+
+        <input id="sidebarSearch" class="sidebar-search" type="text" placeholder="Filter lectures..." />
+
+        <div class="sidebar-filters">
+          <button class="chip-btn active" data-filter="all">All</button>
+          <button class="chip-btn" data-filter="oral">🎯 Oral (15)</button>
+          <button class="chip-btn" data-filter="dina">Dina</button>
+          <button class="chip-btn" data-filter="sahar">Sahar</button>
+          <button class="chip-btn" data-filter="due">Due</button>
+          <button class="chip-btn" data-filter="written">Written (9)</button>
+        </div>
+      </div>
+
+      <div id="sidebarList" class="sidebar-list"></div>
+
+      <div class="sidebar-footer">
+        <div class="mastery-counts">
+          <span class="mc-item" title="Mastered (Green)"><span class="m-dot green"></span><span id="cntGreen">0</span></span>
+          <span class="mc-item" title="Shaky (Yellow)"><span class="m-dot yellow"></span><span id="cntYellow">0</span></span>
+          <span class="mc-item" title="Need Review (Red)"><span class="m-dot red"></span><span id="cntRed">0</span></span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnExport" class="chip-btn" title="Export JSON backup">Export</button>
+          <button id="btnImport" class="chip-btn" title="Import JSON backup">Import</button>
+          <input id="importInput" type="file" accept=".json" class="hidden" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnToggleSidebar" class="icon-btn" title="Toggle lecture sidebar" aria-label="Toggle sidebar">☰</button>
+          <div class="active-lec-crumb">
+            <div id="crumbTitle" class="crumb-title">PT Ortho Hub</div>
+            <div id="crumbSub" class="crumb-sub">Select any lecture from the sidebar</div>
+          </div>
+        </div>
+
+        <nav class="tab-nav" role="tablist">
+          <button class="tab-btn active" data-tab="hub" title="All 24 lectures & exam readiness dashboard">
+            <span>🏠</span><span class="t-label">Hub</span>
+          </button>
+          <button class="tab-btn" data-tab="overview" title="2-minute pre-reading heads-up for current lecture">
+            <span>🧭</span><span class="t-label">Overview</span>
+          </button>
+          <button class="tab-btn" data-tab="reader" title="Selectable PDF viewer with live scroll progress">
+            <span>📄</span><span class="t-label">Reader</span>
+            <span id="tabReadPct" class="tab-badge teal">0%</span>
+          </button>
+          <button class="tab-btn" data-tab="summary" title="High-yield visual summary & memory hooks">
+            <span>✦</span><span class="t-label">Summary</span>
+          </button>
+          <button class="tab-btn" data-tab="anki" title="Spaced repetition & weighted oral spinner">
+            <span>⚡</span><span class="t-label">Anki</span>
+            <span id="tabDueBadge" class="tab-badge due">0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="mode-switch" title="Switch between Official 2027 Oral Scope and Full Written Final">
+            <button id="btnModeOral" class="mode-btn active">🎯 Oral 2027</button>
+            <button id="btnModeFinal" class="mode-btn">📚 Full Final</button>
+          </div>
+
+          <div class="timer-wrap">
+            <button id="btnTimerPill" class="timer-pill" title="Lecture Commit Timer (Shortcut: T)">
+              <span id="timerIcon">⏱</span>
+              <span id="timerDisplay" class="timer-display">25:00</span>
+            </button>
+            <div id="timerPopover" class="timer-popover hidden">
+              <div class="tp-head">
+                <span class="tp-title">Focus Commit Timer</span>
+                <span id="tpLecTag" class="tp-lec-tag">No active lock</span>
+              </div>
+              <div id="tpBigTime" class="tp-big-time">25:00</div>
+              <div class="tp-presets">
+                <button class="tp-preset" data-preset="15">15m</button>
+                <button class="tp-preset active" data-preset="25">25m</button>
+                <button class="tp-preset" data-preset="40">40m</button>
+                <button class="tp-preset" data-preset="up">Stopwatch</button>
+              </div>
+              <div class="tp-actions">
+                <button id="btnTimerStartPause" class="btn-primary tp-main-btn">Start &amp; Commit</button>
+                <button id="btnTimerAdd5" class="tb-btn" title="Add 5 minutes">+5m</button>
+                <button id="btnTimerReset" class="tb-btn" title="Reset timer">↺</button>
+              </div>
+              <div class="tp-stats">
+                <span>Today: <strong id="tpTodayMin">0m</strong></span>
+                <span>This Lec: <strong id="tpLecMin">0m</strong></span>
+              </div>
+              <label class="tp-lock-row">
+                <input id="chkTimerLock" type="checkbox" checked />
+                <span>Warn me if I switch lectures mid-timer</span>
+              </label>
+            </div>
+          </div>
+
+          <button id="btnQuickAnki" class="anki-toggle-btn" title="Toggle Anki for current lecture (Shortcut: A)">
+            <span>⚡</span><span id="quickAnkiLabel">Anki</span>
+          </button>
+          <span id="savePill" class="save-pill">Saved ✓</span>
+          <button id="btnTheme" class="icon-btn" title="Toggle Light / Dark mode">🌙</button>
+        </div>
+      </header>
+
+      <!-- TAB 0: HUB (ALL LECTURES DASHBOARD) -->
+      <section id="viewHub" class="view-panel">
+        <div class="container" id="hubRoot"></div>
+      </section>
+
+      <!-- TAB 1: LECTURE OVERVIEW (PRE-READING HEADS-UP PRIMER) -->
+      <section id="viewOverview" class="view-panel hidden">
+        <div class="container" id="overviewRoot"></div>
+      </section>
+
+      <!-- TAB 2: PDF READER (WITH SELECTABLE TEXT LAYER) -->
+      <section id="viewReader" class="view-panel pdf-panel hidden">
+        <div class="pdf-toolbar">
+          <div class="pdf-tb-group">
+            <button id="btnPrevPage" class="tb-btn" title="Previous slide ([)">←</button>
+            <span style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:5px;">
+              Slide <input id="pageJumpInput" class="page-jump" type="number" min="1" value="1" /> / <span id="pdfTotalPages">—</span>
+            </span>
+            <button id="btnNextPage" class="tb-btn" title="Next slide (])">→</button>
+            <span id="pdfPctLabel" class="tab-badge teal" style="font-size:11.5px;padding:3px 9px;">0% read</span>
+          </div>
+
+          <div class="pdf-tb-group">
+            <button id="btnZoomOut" class="tb-btn" title="Zoom out">−</button>
+            <button id="btnFitWidth" class="tb-btn active" title="Fit width">Fit</button>
+            <button id="btnZoomIn" class="tb-btn" title="Zoom in">+</button>
+            <span id="zoomLabel" style="font-size:11.5px;color:var(--text-muted);min-width:38px;text-align:center;">100%</span>
+          </div>
+
+          <div class="pdf-tb-group">
+            <div id="readerMasteryPills" class="mastery-pills"></div>
+            <button id="btnReaderToSummary" class="tb-btn active">Summary →</button>
+          </div>
+        </div>
+
+        <!-- Official 2027 Oral Scope Strip (Dynamic per lecture) -->
+        <div id="pdfScopeBanner" class="pdf-scope-banner hidden"></div>
+
+        <!-- Live Scroll Progress Bar -->
+        <div class="reader-progress-track">
+          <div id="readerProgressFill" class="reader-progress-fill"></div>
+        </div>
+
+        <div id="pdfScrollArea" class="pdf-scroll-area">
+          <div id="pdfPagesStack" class="pdf-pages-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HIGH-YIELD VISUAL SUMMARY -->
+      <section id="viewSummary" class="view-panel hidden">
+        <div class="container" id="summaryRoot"></div>
+      </section>
+
+      <!-- TAB 4: ANKI & SPINNER -->
+      <section id="viewAnki" class="view-panel hidden">
+        <div class="container" id="ankiRoot"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Offline PDF.js -->
+  <script src="vendor/pdf.min.js"></script>
+  <!-- Slide-grounded data for all 24 PT Ortho lectures -->
+  <script src="lectures_data.js"></script>
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

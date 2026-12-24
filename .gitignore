@@ -1,0 +1,10 @@
+# Personal study progress (auto-saved locally)
+hub/progress_autosave.json
+hub/*.tmp
+
+# Python / OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
