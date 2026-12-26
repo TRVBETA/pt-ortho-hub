@@ -1620,6 +1620,142 @@ button { cursor: pointer; border: none; background: transparent; }
 .bank-q { font-size: 13.5px; font-weight: 700; margin-bottom: 5px; }
 .bank-a { font-size: 12.8px; color: var(--text-secondary); white-space: pre-line; }
 
+/* ==================== TAB 5: MCQ QUIZ ==================== */
+.mcq-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.mcq-score-pill {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  font-variant-numeric: tabular-nums;
+}
+.mcq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+.mcq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.mcq-card.is-correct { border-left: 4px solid var(--green); }
+.mcq-card.is-wrong { border-left: 4px solid var(--red); }
+.mcq-q-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mcq-q {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+}
+.mcq-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  margin-right: 7px;
+}
+.mcq-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.mcq-opt {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  transition: border-color 0.12s, background 0.12s;
+  line-height: 1.38;
+}
+.mcq-opt:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.mcq-opt:disabled { cursor: default; }
+.mcq-opt-key {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.mcq-opt.correct {
+  background: var(--green-soft);
+  border-color: var(--green-border);
+  color: var(--text);
+  font-weight: 700;
+}
+.mcq-opt.correct .mcq-opt-key {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.mcq-opt.wrong {
+  background: var(--red-soft);
+  border-color: var(--red-border);
+  color: var(--text);
+}
+.mcq-opt.wrong .mcq-opt-key {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+.mcq-exp {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--accent);
+  font-size: 12.6px;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+.mcq-exp strong { color: var(--text); }
+@media (max-width: 720px) {
+  .mcq-options { grid-template-columns: 1fr; }
+}
+
 .kbd-hint {
   text-align: center;
   font-size: 11.5px;

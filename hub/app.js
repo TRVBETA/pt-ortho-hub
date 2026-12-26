@@ -4,6 +4,7 @@
   const LECTURES = window.PT_ORTHO_LECTURES || [];
   const LEC_MAP = Object.fromEntries(LECTURES.map(l => [l.id, l]));
   const ALL_CARDS = LECTURES.flatMap(l => l.cards.map(c => ({ ...c, lecId: l.id })));
+  const MCQS = window.PT_ORTHO_MCQS || {};
 
   const STORAGE_KEY = 'pt_ortho_hub_v1';
   const HOUR = 3600 * 1000;
@@ -156,7 +157,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
           state = { ...defaultState(), ...parsed };
-          if (!['hub', 'overview', 'reader', 'summary', 'anki'].includes(state.activeTab)) {
+          if (!['hub', 'overview', 'reader', 'summary', 'anki', 'mcq'].includes(state.activeTab)) {
             state.activeTab = 'hub';
           }
           if (!['oral', 'final'].includes(state.examMode)) state.examMode = 'oral';
@@ -629,11 +630,26 @@
     qBtn.classList.toggle('is-on', inAnki);
     qLbl.textContent = inAnki ? 'Back' : `Anki (${lecDue})`;
 
+    // MCQ badge: show saved score (e.g. 8/10) or count (10)
+    const mcqBadge = document.getElementById('tabMcqBadge');
+    if (mcqBadge) {
+      const qs = MCQS[lec.id] || [];
+      const ans = (state.mcqAnswers && state.mcqAnswers[lec.id]) || {};
+      const answeredCount = Object.keys(ans).length;
+      if (answeredCount > 0 && qs.length > 0) {
+        const right = qs.reduce((s, q, i) => s + (ans[i] === q.answer ? 1 : 0), 0);
+        mcqBadge.textContent = `${right}/${qs.length}`;
+      } else {
+        mcqBadge.textContent = String(qs.length || 10);
+      }
+    }
+
     document.getElementById('viewHub').classList.toggle('hidden', state.activeTab !== 'hub');
     document.getElementById('viewOverview').classList.toggle('hidden', state.activeTab !== 'overview');
     document.getElementById('viewReader').classList.toggle('hidden', state.activeTab !== 'reader');
     document.getElementById('viewSummary').classList.toggle('hidden', state.activeTab !== 'summary');
     document.getElementById('viewAnki').classList.toggle('hidden', state.activeTab !== 'anki');
+    document.getElementById('viewMcq').classList.toggle('hidden', state.activeTab !== 'mcq');
   }
 
   // ==================== TAB 0: HUB ====================
@@ -1825,6 +1841,136 @@
     });
   }
 
+  // ==================== TAB 5: 10-MCQ QUIZ ====================
+  function ensureMcqState() {
+    if (!state.mcqAnswers || typeof state.mcqAnswers !== 'object') state.mcqAnswers = {};
+    if (!state.mcqBest || typeof state.mcqBest !== 'object') state.mcqBest = {};
+  }
+
+  function renderMcq() {
+    ensureMcqState();
+    const lec = LEC_MAP[state.activeLecId] || LECTURES[0];
+    const root = document.getElementById('mcqRoot');
+    const allQs = MCQS[lec.id] || [];
+    if (!allQs.length) {
+      root.innerHTML = `<div class="mcq-card"><h3>No MCQs loaded for ${escapeHtml(lec.num)}.</h3></div>`;
+      return;
+    }
+
+    const ansMap = state.mcqAnswers[lec.id] || {};
+    const answeredCount = Object.keys(ansMap).length;
+    const correctCount = allQs.reduce((s, q, i) => s + (ansMap[i] === q.answer ? 1 : 0), 0);
+    const best = state.mcqBest[lec.id];
+    const letters = ['A', 'B', 'C', 'D'];
+    const o = lec.oral2027 || {};
+    const saharOralNote = state.examMode === 'oral' && o.excludeTreatment;
+
+    root.innerHTML = `
+      <div class="mcq-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+            <span class="tier-pill t${lec.tier}">${escapeHtml(lec.num)} · 10 High-Yield MCQs</span>
+            <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(lec.instructor)}</span>
+            ${best !== undefined ? `<span class="tab-badge teal">Best: ${best}/${allQs.length}</span>` : ''}
+          </div>
+          <h1 style="font-size:19px;font-weight:800;letter-spacing:-0.3px;">${escapeHtml(lec.shortTitle)} — Quick MCQ Check</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="mcq-score-pill">Score: ${correctCount}/${allQs.length} (${answeredCount} answered)</span>
+          <button id="btnMcqRevealAll" class="tb-btn">Show Answers</button>
+          <button id="btnMcqReset" class="tb-btn">↺ Retry</button>
+        </div>
+      </div>
+
+      ${saharOralNote ? `<div class="scope-callout sahar" style="margin-bottom:14px;"><div>🎯 <strong>Dr. Sahar Oral Note:</strong> Any treatment question below is tagged <strong>Written Only</strong> so you can focus on Medical → Diagnosis first.</div></div>` : ''}
+
+      <div class="mcq-list">
+        ${allQs.map((q, qi) => {
+          const picked = ansMap[qi];
+          const isAnswered = picked !== undefined;
+          const isRight = isAnswered && picked === q.answer;
+          const cardCls = isAnswered ? (isRight ? 'is-correct' : 'is-wrong') : '';
+          const txBadge = (saharOralNote && q.isTreatment)
+            ? `<span class="oral-scope-tag written">Written Only</span>`
+            : '';
+
+          return `
+            <div class="mcq-card ${cardCls}">
+              <div class="mcq-q-row">
+                <div class="mcq-q"><span class="mcq-num">Q${qi + 1}</span>${escapeHtml(q.q)}</div>
+                ${txBadge}
+              </div>
+              <div class="mcq-options">
+                ${q.options.map((opt, oi) => {
+                  let cls = '';
+                  if (isAnswered) {
+                    if (oi === q.answer) cls = 'correct';
+                    else if (oi === picked) cls = 'wrong';
+                  }
+                  return `
+                    <button class="mcq-opt ${cls}" data-qi="${qi}" data-oi="${oi}" ${isAnswered ? 'disabled' : ''}>
+                      <span class="mcq-opt-key">${letters[oi]}</span>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${isAnswered ? `
+                <div class="mcq-exp">
+                  <strong>${isRight ? '✓ Correct!' : `✗ Answer: ${letters[q.answer]}`}</strong> — ${escapeHtml(q.exp)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <button id="btnMcqToAnki" class="tb-btn" style="padding:9px 14px;">← Back to Anki</button>
+        <button id="btnMcqBottomRetry" class="btn-primary">↺ Retry All 10 MCQs</button>
+      </div>
+    `;
+
+    root.querySelectorAll('.mcq-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.qi);
+        const oi = Number(btn.dataset.oi);
+        if (!state.mcqAnswers[lec.id]) state.mcqAnswers[lec.id] = {};
+        if (state.mcqAnswers[lec.id][qi] !== undefined) return;
+        state.mcqAnswers[lec.id][qi] = oi;
+        const ans = state.mcqAnswers[lec.id];
+        if (Object.keys(ans).length === allQs.length) {
+          const score = allQs.reduce((s, q, i) => s + (ans[i] === q.answer ? 1 : 0), 0);
+          state.mcqBest[lec.id] = Math.max(state.mcqBest[lec.id] || 0, score);
+        }
+        scheduleSave();
+        updateTopbar();
+        renderMcq();
+      });
+    });
+
+    document.getElementById('btnMcqRevealAll').addEventListener('click', () => {
+      if (!state.mcqAnswers[lec.id]) state.mcqAnswers[lec.id] = {};
+      allQs.forEach((q, i) => {
+        if (state.mcqAnswers[lec.id][i] === undefined) state.mcqAnswers[lec.id][i] = q.answer;
+      });
+      scheduleSave();
+      updateTopbar();
+      renderMcq();
+    });
+
+    const resetQuiz = () => {
+      delete state.mcqAnswers[lec.id];
+      scheduleSave();
+      updateTopbar();
+      renderMcq();
+      document.getElementById('viewMcq').scrollTop = 0;
+    };
+    document.getElementById('btnMcqReset').addEventListener('click', resetQuiz);
+    document.getElementById('btnMcqBottomRetry').addEventListener('click', resetQuiz);
+    document.getElementById('btnMcqToAnki').addEventListener('click', () => switchTab('anki'));
+  }
+
   // ==================== MASTER RENDER ====================
   function renderAll() {
     renderSidebar();
@@ -1834,6 +1980,7 @@
     else if (state.activeTab === 'reader') ensurePdfLoaded(false);
     else if (state.activeTab === 'summary') renderSummary();
     else if (state.activeTab === 'anki') renderAnki();
+    else if (state.activeTab === 'mcq') renderMcq();
   }
 
   function escapeHtml(str) {

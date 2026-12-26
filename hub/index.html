@@ -81,6 +81,10 @@
             <span>⚡</span><span class="t-label">Anki</span>
             <span id="tabDueBadge" class="tab-badge due">0</span>
           </button>
+          <button class="tab-btn" data-tab="mcq" title="10 high-yield MCQs per lecture">
+            <span>✅</span><span class="t-label">MCQs</span>
+            <span id="tabMcqBadge" class="tab-badge teal">10</span>
+          </button>
         </nav>
 
         <div class="topbar-right">
@@ -187,6 +191,11 @@
       <section id="viewAnki" class="view-panel hidden">
         <div class="container" id="ankiRoot"></div>
       </section>
+
+      <!-- TAB 5: 10-MCQ QUIZ -->
+      <section id="viewMcq" class="view-panel hidden">
+        <div class="container" id="mcqRoot"></div>
+      </section>
     </div>
   </div>
 
@@ -194,6 +203,8 @@
   <script src="vendor/pdf.min.js"></script>
   <!-- Slide-grounded data for all 24 PT Ortho lectures -->
   <script src="lectures_data.js"></script>
+  <!-- 240 Slide-grounded MCQs (10 per lecture) -->
+  <script src="mcqs_data.js"></script>
   <!-- App Logic -->
   <script src="app.js"></script>
 </body>
