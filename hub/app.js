@@ -168,11 +168,64 @@
     }
   }
 
+  async function syncWithCloud(forcePull = false) {
+    if (!window.PTCloudSync) return;
+    const key = window.PTCloudSync.getSyncKey();
+    if (!key) return;
+    setSaveStatus('☁️ Syncing…', true);
+    const res = await window.PTCloudSync.pull('pt_ortho_hub', key);
+    if (!res.ok) {
+      setSaveStatus(serverOnline ? 'Saved to disk ✓' : '☁️ Sync err', false);
+      return;
+    }
+    if (res.row && res.row.data && typeof res.row.data === 'object') {
+      const cloudTs = Number(res.row.updated_at || res.row.data.updatedAt || 0);
+      const localTs = Number(state.updatedAt || 0);
+      if (forcePull || cloudTs > localTs) {
+        state = { ...defaultState(), ...res.row.data };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        applyTheme();
+        renderAll();
+        if (serverOnline) pushToDisk();
+        setSaveStatus('☁️ Synced ✓', false);
+        return;
+      }
+    }
+    if (state.updatedAt > 0) {
+      const pushRes = await window.PTCloudSync.push('pt_ortho_hub', state, state.updatedAt, key);
+      setSaveStatus(pushRes.ok ? '☁️ Synced ✓' : '☁️ Sync err', false);
+    } else {
+      setSaveStatus('☁️ Synced ✓', false);
+    }
+  }
+
+  function promptCloudSyncKey() {
+    if (!window.PTCloudSync) return;
+    const cur = window.PTCloudSync.getSyncKey();
+    const msg = cur
+      ? `Current Cloud Sync Code: "${cur}"\n\nEnter the SAME code on your phone & laptop to auto-sync across devices.\nLeave empty to disable Cloud Sync:`
+      : 'Enter a personal Cloud Sync Code (min 4 chars, e.g. "boodi-2027").\nUse the SAME code on your phone & laptop to auto-save across every device:';
+    const raw = window.prompt(msg, cur || '');
+    if (raw === null) return;
+    const clean = window.PTCloudSync.setSyncKey(raw);
+    if (!clean) {
+      setSaveStatus(serverOnline ? 'Saved to disk ✓' : 'Saved locally ✓', false);
+      return;
+    }
+    if (clean.length < 4) {
+      alert('Sync Code must be at least 4 characters.');
+      window.PTCloudSync.setSyncKey(cur);
+      return;
+    }
+    syncWithCloud(false);
+  }
+
   async function syncWithDiskOnBoot() {
     const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
     if (!isLocalHost) {
       serverOnline = false;
-      setSaveStatus('Saved in browser ✓', false);
+      setSaveStatus(window.PTCloudSync && window.PTCloudSync.getSyncKey() ? '☁️ Syncing…' : 'Saved · ☁️ Off', false);
+      syncWithCloud(false);
       return;
     }
     try {
@@ -199,6 +252,7 @@
       serverOnline = false;
       setSaveStatus('Saved locally ✓', false);
     }
+    syncWithCloud(false);
   }
 
   async function pushToDisk() {
@@ -209,21 +263,36 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(state)
       });
-      if (res.ok) setSaveStatus('Saved to disk ✓', false);
+      if (res.ok && !(window.PTCloudSync && window.PTCloudSync.getSyncKey())) {
+        setSaveStatus('Saved to disk ✓', false);
+      }
     } catch (_) {
-      setSaveStatus('Saved locally ✓', false);
+      if (!(window.PTCloudSync && window.PTCloudSync.getSyncKey())) {
+        setSaveStatus('Saved locally ✓', false);
+      }
     }
   }
 
+  let cloudSaveTimer = null;
   function scheduleSave() {
     state.updatedAt = Date.now();
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    const hasCloud = Boolean(window.PTCloudSync && window.PTCloudSync.getSyncKey());
     if (serverOnline) {
-      setSaveStatus('Saving…', true);
+      setSaveStatus(hasCloud ? '☁️ Saving…' : 'Saving…', true);
       clearTimeout(saveTimer);
       saveTimer = setTimeout(pushToDisk, 350);
+    } else if (hasCloud) {
+      setSaveStatus('☁️ Saving…', true);
     } else {
-      setSaveStatus('Saved locally ✓', false);
+      setSaveStatus('Saved · ☁️ Off', false);
+    }
+    if (hasCloud) {
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(async () => {
+        const res = await window.PTCloudSync.push('pt_ortho_hub', state, state.updatedAt);
+        setSaveStatus(res.ok ? '☁️ Synced ✓' : '☁️ Sync err', false);
+      }, 650);
     }
   }
 
@@ -2020,6 +2089,7 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
     document.getElementById('btnQuickAnki').addEventListener('click', toggleQuickAnki);
+    document.getElementById('savePill').addEventListener('click', promptCloudSyncKey);
     document.getElementById('btnTheme').addEventListener('click', toggleTheme);
 
     document.getElementById('btnExport').addEventListener('click', exportBackup);

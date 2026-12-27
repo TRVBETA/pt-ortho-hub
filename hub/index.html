@@ -132,7 +132,7 @@
           <button id="btnQuickAnki" class="anki-toggle-btn" title="Toggle Anki for current lecture (Shortcut: A)">
             <span>⚡</span><span id="quickAnkiLabel">Anki</span>
           </button>
-          <span id="savePill" class="save-pill">Saved ✓</span>
+          <button id="savePill" class="save-pill" style="cursor:pointer;" title="Click to set your personal Cloud Sync Code (syncs across phone & laptop)">Saved ✓</button>
           <button id="btnTheme" class="icon-btn" title="Toggle Light / Dark mode">🌙</button>
         </div>
       </header>
@@ -204,6 +204,8 @@
 
   <!-- Offline PDF.js -->
   <script src="vendor/pdf.min.js"></script>
+  <!-- Cross-device Cloud Sync (Supabase REST) -->
+  <script src="cloud_sync.js"></script>
   <!-- Slide-grounded data for all 24 PT Ortho lectures -->
   <script src="lectures_data.js"></script>
   <!-- 240 Slide-grounded MCQs (10 per lecture) -->
