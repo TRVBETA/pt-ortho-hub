@@ -37,16 +37,19 @@
 
       <div id="sidebarList" class="sidebar-list"></div>
 
-      <div class="sidebar-footer">
-        <div class="mastery-counts">
-          <span class="mc-item" title="Mastered (Green)"><span class="m-dot green"></span><span id="cntGreen">0</span></span>
-          <span class="mc-item" title="Shaky (Yellow)"><span class="m-dot yellow"></span><span id="cntYellow">0</span></span>
-          <span class="mc-item" title="Need Review (Red)"><span class="m-dot red"></span><span id="cntRed">0</span></span>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button id="btnExport" class="chip-btn" title="Export JSON backup">Export</button>
-          <button id="btnImport" class="chip-btn" title="Import JSON backup">Import</button>
-          <input id="importInput" type="file" accept=".json" class="hidden" />
+      <div class="sidebar-footer" style="flex-direction:column;gap:8px;align-items:stretch;">
+        <a href="../surgery/" class="chip-btn" style="text-decoration:none;text-align:center;font-weight:700;padding:6px 8px;">🔥 Surgery Oral Anki →</a>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="mastery-counts">
+            <span class="mc-item" title="Mastered (Green)"><span class="m-dot green"></span><span id="cntGreen">0</span></span>
+            <span class="mc-item" title="Shaky (Yellow)"><span class="m-dot yellow"></span><span id="cntYellow">0</span></span>
+            <span class="mc-item" title="Need Review (Red)"><span class="m-dot red"></span><span id="cntRed">0</span></span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="btnExport" class="chip-btn" title="Export JSON backup">Export</button>
+            <button id="btnImport" class="chip-btn" title="Import JSON backup">Import</button>
+            <input id="importInput" type="file" accept=".json" class="hidden" />
+          </div>
         </div>
       </div>
     </aside>
