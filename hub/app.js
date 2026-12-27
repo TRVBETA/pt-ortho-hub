@@ -2090,6 +2090,8 @@
     });
     document.getElementById('btnQuickAnki').addEventListener('click', toggleQuickAnki);
     document.getElementById('savePill').addEventListener('click', promptCloudSyncKey);
+    const sbSync = document.getElementById('btnSidebarSync');
+    if (sbSync) sbSync.addEventListener('click', promptCloudSyncKey);
     document.getElementById('btnTheme').addEventListener('click', toggleTheme);
 
     document.getElementById('btnExport').addEventListener('click', exportBackup);

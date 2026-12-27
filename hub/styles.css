@@ -1786,7 +1786,7 @@ kbd {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .summary-grid { grid-template-columns: 1fr; }
   .crumb-title { max-width: 140px; }
-  .save-pill { display: none; }
+  .save-pill { font-size: 10px; padding: 3px 6px; }
 }
 @media (max-width: 640px) {
   .topbar { padding: 0 10px; }
