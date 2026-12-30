@@ -99,14 +99,14 @@
           </div>
 
           <div class="timer-wrap">
-            <button id="btnTimerPill" class="timer-pill" title="Focus Commit Timer (Shortcut: T)">
-              <span id="timerIcon">⏱</span>
+            <button id="btnTimerPill" class="timer-pill" title="Focus Timer (Shortcut: T)">
+              <span id="timerDot" class="timer-dot"></span>
               <span id="timerDisplay" class="timer-display">25:00</span>
             </button>
             <div id="timerPopover" class="timer-popover hidden">
               <div class="tp-head">
-                <span class="tp-title">Focus Commit Timer</span>
-                <span id="tpLecTag" class="tp-lec-tag">No active lock</span>
+                <span class="tp-title">Focus Timer</span>
+                <span id="tpLecTag" class="tp-lec-tag">Ready</span>
               </div>
               <div id="tpBigTime" class="tp-big-time">25:00</div>
               <div class="tp-presets">
@@ -116,7 +116,7 @@
                 <button class="tp-preset" data-preset="up">Stopwatch</button>
               </div>
               <div class="tp-actions">
-                <button id="btnTimerStartPause" class="btn-primary tp-main-btn">Start &amp; Commit</button>
+                <button id="btnTimerStartPause" class="btn-primary tp-main-btn">Start</button>
                 <button id="btnTimerAdd5" class="tb-btn" title="Add 5 minutes">+5m</button>
                 <button id="btnTimerReset" class="tb-btn" title="Reset timer">↺</button>
               </div>
@@ -125,13 +125,12 @@
                 <span>This Lec: <strong id="tpLecMin">0m</strong></span>
               </div>
               <label class="tp-lock-row">
-                <input id="chkTimerLock" type="checkbox" checked />
+                <input id="chkTimerLock" type="checkbox" />
                 <span>Warn me if I switch lectures mid-timer</span>
               </label>
             </div>
           </div>
 
-          <button id="savePill" class="save-pill" style="cursor:pointer;" title="Click to set your personal Cloud Sync Code">Saved ✓</button>
           <button id="btnTheme" class="icon-btn" title="Toggle Light / Dark mode" aria-label="Toggle theme">🌙</button>
         </div>
       </header>

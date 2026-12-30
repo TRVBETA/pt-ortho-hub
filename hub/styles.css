@@ -1796,6 +1796,8 @@ kbd {
 
 /* ==================== V2 POLISH: ZERO OVERFLOW & STRICT ORAL/WRITTEN UI ==================== */
 .topbar {
+  position: relative;
+  z-index: 50;
   padding: 0 12px;
   gap: 8px;
   overflow: visible;
@@ -1825,19 +1827,38 @@ kbd {
   font-size: 11px;
 }
 .timer-pill {
-  padding: 0 8px;
-  font-size: 11.5px;
+  min-width: 76px;
+  justify-content: center;
+  padding: 0 10px;
+  font-size: 12px;
+  gap: 6px;
 }
-.save-pill {
-  font-size: 11px;
-  padding: 4px 8px;
-  white-space: nowrap;
+.timer-pill.done {
+  animation: none !important;
+}
+.timer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.timer-pill.running .timer-dot {
+  background: var(--accent);
+}
+.timer-pill.done .timer-dot {
+  background: var(--amber);
+}
+.timer-popover {
+  z-index: 120;
+  top: 42px;
+  right: 0;
 }
 @media (max-width: 1360px) {
-  .topbar-left { flex: 0 1 140px; }
-  .crumb-title, .crumb-sub { max-width: 105px; }
+  .topbar-left { flex: 0 1 150px; }
+  .crumb-title, .crumb-sub { max-width: 115px; }
   .tab-btn { padding: 5px 7px; font-size: 11.5px; }
-  .save-pill { display: none; }
 }
 @media (max-width: 1120px) {
   .active-lec-crumb { display: none; }

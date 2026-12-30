@@ -66,7 +66,7 @@
         endsAt: 0,
         lockedLecId: null,
         done: false,
-        warnOnSwitch: true,
+        warnOnSwitch: false,
         daily: {}
       }
     };
@@ -186,11 +186,15 @@
   }
 
   // ==================== AUTO-SAVE (LOCAL + DISK) ====================
-  function setSaveStatus(text, isSaving = false) {
-    const pill = document.getElementById('savePill');
-    if (!pill) return;
-    pill.textContent = text;
-    pill.classList.toggle('saving', isSaving);
+  function setSaveStatus() {
+    // Keep sync completely silent on screen (zero moving/flashing pills in topbar)
+    const sbSync = document.getElementById('btnSidebarSync');
+    if (!sbSync) return;
+    const key = window.PTCloudSync && window.PTCloudSync.getSyncKey();
+    sbSync.textContent = key ? `☁️ Cloud Sync · On` : `☁️ Cloud Sync Code`;
+    sbSync.title = key
+      ? `Cloud Sync active (code: ${key}). Click to change or disable.`
+      : 'Set a personal Cloud Sync Code to sync across phone & laptop';
   }
 
   function loadLocal() {
@@ -2253,7 +2257,8 @@
     });
     const qAnki = document.getElementById('btnQuickAnki');
     if (qAnki) qAnki.addEventListener('click', toggleQuickAnki);
-    document.getElementById('savePill').addEventListener('click', promptCloudSyncKey);
+    const savePill = document.getElementById('savePill');
+    if (savePill) savePill.addEventListener('click', promptCloudSyncKey);
     const sbSync = document.getElementById('btnSidebarSync');
     if (sbSync) sbSync.addEventListener('click', promptCloudSyncKey);
     document.getElementById('btnTheme').addEventListener('click', toggleTheme);
@@ -2299,7 +2304,7 @@
     });
     document.getElementById('btnReaderToSummary').addEventListener('click', () => switchTab('summary'));
 
-    // Commit Timer events
+    // Focus Timer events
     const pillBtn = document.getElementById('btnTimerPill');
     const pop = document.getElementById('timerPopover');
     pillBtn.addEventListener('click', (e) => {
@@ -2336,6 +2341,10 @@
         updateTimerUI();
         return;
       }
+      if (e.key === 'Escape' && !pop.classList.contains('hidden')) {
+        pop.classList.add('hidden');
+        return;
+      }
       if (state.activeTab === 'anki' && state.ankiMode !== 'bank' && currentCard) {
         if (e.code === 'Space') {
           e.preventDefault();
@@ -2352,7 +2361,7 @@
     });
   }
 
-  // ==================== COMMIT TIMER ENGINE ====================
+  // ==================== FOCUS TIMER ENGINE ====================
   let timerInterval = null;
   let timerLastSaveSec = 0;
 
@@ -2365,11 +2374,18 @@
     const def = defaultState().timer;
     if (!state.timer || typeof state.timer !== 'object') state.timer = def;
     else state.timer = { ...def, ...state.timer, daily: state.timer.daily || {} };
+    if (!Number.isFinite(state.timer.remainingMs) || state.timer.remainingMs < 0) {
+      state.timer.remainingMs = (state.timer.presetMin || 25) * 60 * 1000;
+    }
+    if (!Number.isFinite(state.timer.elapsedMs) || state.timer.elapsedMs < 0) {
+      state.timer.elapsedMs = 0;
+    }
     return state.timer;
   }
 
-  function formatMMSS(ms) {
-    const totalSec = Math.max(0, Math.floor(ms / 1000));
+  function formatMMSS(ms, isCountdown = false) {
+    const safeMs = Math.max(0, Number(ms) || 0);
+    const totalSec = isCountdown ? Math.ceil(safeMs / 1000) : Math.floor(safeMs / 1000);
     const h = Math.floor(totalSec / 3600);
     const m = Math.floor((totalSec % 3600) / 60);
     const s = totalSec % 60;
@@ -2406,16 +2422,25 @@
     } catch (_) {}
   }
 
+  function persistTimerLocalQuiet() {
+    try {
+      state.updatedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
   function flushTimerLog(now = Date.now()) {
     const t = ensureTimerState();
     if (!t.running || !t.startedAt) return;
     const deltaSec = Math.max(0, Math.floor((now - t.startedAt) / 1000));
     if (deltaSec <= 0) return;
+    // Cap absurd deltas (e.g. laptop slept for 8 hours) to avoid corrupting stats
+    const cappedSec = Math.min(deltaSec, 3 * 3600);
     const dk = todayKey();
-    t.daily[dk] = (t.daily[dk] || 0) + deltaSec;
+    t.daily[dk] = (t.daily[dk] || 0) + cappedSec;
     if (t.lockedLecId && LEC_MAP[t.lockedLecId]) {
       const ls = getLecState(t.lockedLecId);
-      ls.studySec = (ls.studySec || 0) + deltaSec;
+      ls.studySec = (ls.studySec || 0) + cappedSec;
     }
     t.startedAt = now;
   }
@@ -2424,23 +2449,41 @@
     const t = ensureTimerState();
     if (t.running) {
       const now = Date.now();
-      if (t.mode === 'down' && now >= t.endsAt) {
-        flushTimerLog(t.endsAt);
-        t.running = false;
-        t.done = true;
-        t.remainingMs = 0;
-        t.startedAt = 0;
-        t.endsAt = 0;
-        playDoneChime();
-        scheduleSave();
-        const pop = document.getElementById('timerPopover');
-        if (pop) pop.classList.remove('hidden');
+      if (t.mode === 'down') {
+        if (!t.endsAt || t.endsAt <= 0) {
+          t.endsAt = now + Math.max(1000, t.remainingMs || (t.presetMin || 25) * 60 * 1000);
+        }
+        if (now >= t.endsAt) {
+          flushTimerLog(t.endsAt);
+          t.running = false;
+          t.done = true;
+          t.remainingMs = 0;
+          t.startedAt = 0;
+          t.endsAt = 0;
+          t.lastResumeAt = 0;
+          playDoneChime();
+          scheduleSave();
+          const pop = document.getElementById('timerPopover');
+          if (pop) pop.classList.remove('hidden');
+        } else {
+          t.remainingMs = Math.max(0, t.endsAt - now);
+          const secNow = Math.floor(now / 1000);
+          if (secNow - timerLastSaveSec >= 15) {
+            flushTimerLog(now);
+            timerLastSaveSec = secNow;
+            persistTimerLocalQuiet(); // Quiet local save only — zero sync spam
+          }
+        }
       } else {
+        // Stopwatch mode
+        if (!t.lastResumeAt) t.lastResumeAt = now;
         const secNow = Math.floor(now / 1000);
         if (secNow - timerLastSaveSec >= 15) {
           flushTimerLog(now);
+          t.elapsedMs = Math.max(0, t.elapsedMs + (now - t.lastResumeAt));
+          t.lastResumeAt = now;
           timerLastSaveSec = secNow;
-          scheduleSave();
+          persistTimerLocalQuiet();
         }
       }
     }
@@ -2454,6 +2497,8 @@
     t.done = false;
     t.startedAt = 0;
     t.endsAt = 0;
+    t.lastResumeAt = 0;
+    t.lockedLecId = null;
     if (preset === 'up') {
       t.mode = 'up';
       t.elapsedMs = 0;
@@ -2472,8 +2517,11 @@
     const now = Date.now();
     if (t.running) {
       flushTimerLog(now);
-      if (t.mode === 'down') t.remainingMs = Math.max(0, t.endsAt - now);
-      else t.elapsedMs = Math.max(0, t.elapsedMs + (now - (t.lastResumeAt || now)));
+      if (t.mode === 'down') {
+        t.remainingMs = Math.max(0, t.endsAt - now);
+      } else {
+        t.elapsedMs = Math.max(0, t.elapsedMs + (now - (t.lastResumeAt || now)));
+      }
       t.running = false;
       t.startedAt = 0;
       t.endsAt = 0;
@@ -2496,18 +2544,14 @@
 
   function addTimer5Min() {
     const t = ensureTimerState();
+    if (t.mode === 'up') return;
     const add = 5 * 60 * 1000;
     const wasDone = t.done;
     t.done = false;
-    if (t.mode === 'up') {
-      t.mode = 'down';
-      t.presetMin = 25;
-      t.remainingMs = add;
-      if (t.running) t.endsAt = Date.now() + add;
-    } else if (t.running) {
+    if (t.running) {
       t.endsAt += add;
+      t.remainingMs = Math.max(0, t.endsAt - Date.now());
     } else if (wasDone || t.remainingMs <= 0) {
-      // Auto-resume when adding +5m to a finished timer
       const now = Date.now();
       t.remainingMs = add;
       t.running = true;
@@ -2541,50 +2585,51 @@
   function updateTimerUI() {
     const t = ensureTimerState();
     const now = Date.now();
+    const isDown = t.mode === 'down';
     let showMs = 0;
-    if (t.mode === 'down') {
+    if (isDown) {
       showMs = t.running ? Math.max(0, t.endsAt - now) : t.remainingMs;
     } else {
-      showMs = t.running ? t.elapsedMs + (now - (t.lastResumeAt || now)) : t.elapsedMs;
+      showMs = t.running ? t.elapsedMs + Math.max(0, now - (t.lastResumeAt || now)) : t.elapsedMs;
     }
-    const txt = formatMMSS(showMs);
+    const txt = formatMMSS(showMs, isDown);
     const pill = document.getElementById('btnTimerPill');
     const disp = document.getElementById('timerDisplay');
     const big = document.getElementById('tpBigTime');
-    const icon = document.getElementById('timerIcon');
     const btnMain = document.getElementById('btnTimerStartPause');
+    const btnAdd5 = document.getElementById('btnTimerAdd5');
     const lecTag = document.getElementById('tpLecTag');
     const chk = document.getElementById('chkTimerLock');
 
-    if (disp) disp.textContent = txt;
-    if (big) big.textContent = t.done ? '00:00' : txt;
-    if (icon) icon.textContent = t.done ? '🔔' : t.running ? '⏳' : '⏱';
+    if (disp && disp.textContent !== txt) disp.textContent = txt;
+    const bigTxt = t.done ? '00:00' : txt;
+    if (big && big.textContent !== bigTxt) big.textContent = bigTxt;
     if (pill) {
       pill.classList.toggle('running', Boolean(t.running));
       pill.classList.toggle('done', Boolean(t.done));
     }
-    if (btnMain) btnMain.textContent = t.running ? 'Pause' : t.done ? 'Restart Session' : 'Start & Commit';
+    if (btnMain) btnMain.textContent = t.running ? 'Pause' : t.done ? 'Restart' : 'Start';
+    if (btnAdd5) btnAdd5.classList.toggle('hidden', !isDown);
     const btnReset = document.getElementById('btnTimerReset');
     if (btnReset) btnReset.title = t.done ? 'Dismiss & Reset' : 'Reset timer';
     if (chk) chk.checked = Boolean(t.warnOnSwitch);
     if (lecTag) {
       const l = t.lockedLecId ? LEC_MAP[t.lockedLecId] : LEC_MAP[state.activeLecId];
       lecTag.textContent = t.done
-        ? '✓ Time up!'
-        : (t.lockedLecId && l ? `🔒 ${l.num}` : (l ? `Next: ${l.num}` : 'No lock'));
+        ? 'Done'
+        : (t.running && l ? l.num : (l ? l.num : 'Ready'));
     }
 
     document.querySelectorAll('.tp-preset').forEach(b => {
       const isUp = b.dataset.preset === 'up';
-      const active = (t.mode === 'up' && isUp) || (t.mode === 'down' && !isUp && Number(b.dataset.preset) === t.presetMin);
+      const active = (!isDown && isUp) || (isDown && !isUp && Number(b.dataset.preset) === t.presetMin);
       b.classList.toggle('active', active);
     });
 
-    const todaySec = (t.daily[todayKey()] || 0) + (t.running && t.startedAt ? Math.max(0, Math.floor((now - t.startedAt) / 1000)) : 0);
+    const liveDeltaSec = (t.running && t.startedAt) ? Math.min(3 * 3600, Math.max(0, Math.floor((now - t.startedAt) / 1000))) : 0;
+    const todaySec = (t.daily[todayKey()] || 0) + liveDeltaSec;
     const activeLs = state.activeLecId ? getLecState(state.activeLecId) : null;
-    const liveLecExtra = (t.running && t.lockedLecId === state.activeLecId && t.startedAt)
-      ? Math.max(0, Math.floor((now - t.startedAt) / 1000))
-      : 0;
+    const liveLecExtra = (t.running && t.lockedLecId === state.activeLecId) ? liveDeltaSec : 0;
     const lecSec = (activeLs ? activeLs.studySec || 0 : 0) + liveLecExtra;
 
     const elToday = document.getElementById('tpTodayMin');
@@ -2595,8 +2640,21 @@
 
   function startTimerLoop() {
     if (timerInterval) clearInterval(timerInterval);
+    const t = ensureTimerState();
+    const now = Date.now();
+    timerLastSaveSec = Math.floor(now / 1000);
+    // If an old countdown expired >60s before page load, silently reset instead of blasting a chime
+    if (t.running && t.mode === 'down' && t.endsAt && now - t.endsAt > 60000) {
+      t.running = false;
+      t.done = false;
+      t.remainingMs = (t.presetMin || 25) * 60 * 1000;
+      t.startedAt = 0;
+      t.endsAt = 0;
+      t.lastResumeAt = 0;
+      persistTimerLocalQuiet();
+    }
     updateTimerUI();
-    timerInterval = setInterval(tickTimer, 1000);
+    timerInterval = setInterval(tickTimer, 250);
   }
 
   // ==================== BOOT ====================
@@ -2604,6 +2662,7 @@
   applyTheme();
   bindEvents();
   renderAll();
+  setSaveStatus();
   startTimerLoop();
   syncWithDiskOnBoot();
 })();
