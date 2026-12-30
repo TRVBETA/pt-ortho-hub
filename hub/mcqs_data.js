@@ -1,4 +1,4 @@
-// Slide-grounded PT Ortho MCQ bank: 24 lectures x 10 = 240 MCQs
+// Slide-grounded PT Ortho MCQ bank (124 Oral MCQs, 240 Total MCQs across 25 lectures)
 window.PT_ORTHO_MCQS = {
   "lec01_dina": [
     {
@@ -7,74 +7,86 @@ window.PT_ORTHO_MCQS = {
         "Medial: pisiform & hook of hamate; Lateral: scaphoid & trapezium; Roof: transverse carpal ligament; Floor: carpal bones",
         "Medial: scaphoid & trapezium; Lateral: pisiform & hook of hamate; Roof: palmar aponeurosis; Floor: distal radius",
         "Medial: triquetrum & capitate; Lateral: lunate & trapezoid; Roof: transverse carpal ligament; Floor: metacarpal bases",
-        "Medial: pisiform & trapezium; Lateral: scaphoid & hook of hamate; Roof: flexor retinaculum; Floor: ulna and radius"
+        "Medial: pisiform & trapezium; Lateral: scaphoid & hook of hamate; Roof: flexor retinaculum; Floor: radius and ulna"
       ],
       "answer": 0,
-      "exp": "Per Slide 11, the carpal tunnel is bordered medially by the pisiform and hook of hamate, laterally by the scaphoid and trapezium, roofed by the transverse carpal ligament, and floored by the carpal bones.",
+      "exp": "Slide 11: Medial = pisiform & hook of hamate; Lateral = scaphoid & trapezium; Roof = transverse carpal ligament; Floor = carpal bones.",
+      "oral": true,
+      "slides": "Sl. 11",
       "isTreatment": false
     },
     {
-      "q": "How many tendons pass through the carpal tunnel alongside the median nerve, and how are they composed?",
+      "q": "Which structures pass through the carpal tunnel alongside the median nerve?",
       "options": [
         "8 tendons: 4 FDS and 4 FDP",
-        "9 tendons: 4 FDS, 4 FDP, and 1 FPL",
+        "9 tendons: 4 FDS, 4 FDP, and 1 FPL (each covered by 2 layers of synovium)",
         "10 tendons: 4 FDS, 4 FDP, 1 FPL, and 1 FCR",
         "9 tendons: 4 FDS, 4 FDP, and 1 palmaris longus"
       ],
       "answer": 1,
-      "exp": "Slide 11 states the carpal tunnel contains the median nerve plus 9 flexor tendons (4 FDS, 4 FDP, and 1 flexor pollicis longus), each covered by two layers of synovium.",
+      "exp": "Slide 11: The carpal tunnel contains the median nerve plus 9 flexor tendons (4 FDS, 4 FDP, 1 FPL), each covered by 2 layers of synovium.",
+      "oral": true,
+      "slides": "Sl. 11",
       "isTreatment": false
     },
     {
-      "q": "Normal tissue pressure inside the carpal tunnel is 3–7 mmHg. Above what pressure level does carpal tunnel syndrome (CTS) typically develop?",
+      "q": "Normal carpal tunnel tissue pressure is 3–7 mmHg. Above what pressure does CTS typically develop?",
       "options": [
-        "Greater than 12 mmHg",
-        "Greater than 20 mmHg",
-        "Greater than 30 mmHg",
-        "Greater than 50 mmHg"
+        "> 12 mmHg",
+        "> 20 mmHg",
+        "> 30 mmHg",
+        "> 50 mmHg"
       ],
       "answer": 2,
-      "exp": "Per Slide 13, normal carpal tunnel tissue pressure is approximately 3–7 mmHg, while CTS can result when pressure exceeds 30 mmHg.",
+      "exp": "Slide 13: Normal tunnel tissue pressure is 3–7 mmHg, while CTS results when pressure exceeds 30 mmHg.",
+      "oral": true,
+      "slides": "Sl. 13",
       "isTreatment": false
     },
     {
-      "q": "Why is sensation over the thenar eminence typically spared in carpal tunnel syndrome (CTS)?",
+      "q": "Why is sensation over the thenar eminence spared in CTS but affected in Pronator Teres Syndrome (PTS)?",
       "options": [
-        "It is innervated by the radial nerve",
-        "It is innervated by the ulnar nerve",
-        "The anterior interosseous nerve supplies the skin of the palm",
-        "The palmar cutaneous branch of the median nerve passes superficial to the carpal tunnel"
-      ],
-      "answer": 3,
-      "exp": "Slides 5 and 17 explain that the palmar cutaneous branch arises proximal to the carpal tunnel and passes superficial to it, so it is spared in CTS.",
-      "isTreatment": false
-    },
-    {
-      "q": "A patient reports nocturnal paresthesias and waking up shaking their hand like shaking down a thermometer (Flick sign). What distinguishes pronator teres syndrome (PTS) from CTS?",
-      "options": [
-        "PTS is typically worse at night and spares the palmar cutaneous branch",
-        "PTS causes activity-induced daytime paresthesias and sensory loss over the palmar cutaneous branch",
-        "PTS produces a positive Phalen's test and isolated thenar atrophy",
-        "PTS spares all forearm flexor muscles and causes no pronator teres tenderness"
+        "The thenar eminence is innervated by the radial nerve",
+        "The palmar cutaneous branch (PCBMN) arises proximal and passes superficial to the carpal tunnel",
+        "The anterior interosseous nerve supplies the skin of the thenar eminence",
+        "The recurrent motor branch carries sensory fibers over the palm"
       ],
       "answer": 1,
-      "exp": "Slides 21–22 note that PTS is usually associated with daytime activity-induced paresthesias (rather than nocturnal), involves sensory loss in the palmar cutaneous branch distribution, causes tenderness over pronator teres, and lacks common CTS test findings.",
+      "exp": "Slides 17 & 21: The palmar cutaneous branch of the median nerve arises proximal and passes superficial to the carpal tunnel, so it is spared in CTS but affected in proximal entrapment (PTS).",
+      "oral": true,
+      "slides": "Sl. 17, 21",
       "isTreatment": false
     },
     {
-      "q": "In anterior interosseous nerve (AIN) lesion, the patient cannot perform a tip-to-tip 'OK sign' and instead makes a pad-to-pad pinch. Which muscles are affected?",
+      "q": "Which clinical pattern best distinguishes Pronator Teres Syndrome (PTS) from Carpal Tunnel Syndrome (CTS)?",
+      "options": [
+        "Nocturnal paresthesia relieved by Flick sign and spared palm sensation",
+        "Activity-induced daytime paresthesias, lateral palm sensory loss, pronator teres tenderness, and positive resisted pronation",
+        "Pure motor loss of FPL and pronator quadratus with completely intact sensation",
+        "Pain at the radial styloid aggravated by passive thumb flexion into the palm"
+      ],
+      "answer": 1,
+      "exp": "Slides 21–23: PTS presents with activity-induced daytime paresthesias, PCBMN palm sensory loss, pronator teres tenderness, extrinsic flexor involvement, and positive 30s compression / resisted pronation tests.",
+      "oral": true,
+      "slides": "Sl. 21–23",
+      "isTreatment": false
+    },
+    {
+      "q": "In Anterior Interosseous Nerve (AIN) lesion, the patient makes a pad-to-pad pinch instead of a tip-to-tip 'OK sign'. Which muscles are innervated by the AIN?",
       "options": [
         "Pronator teres, FCR, and palmaris longus",
-        "Abductor pollicis brevis, opponens pollicis, and superficial head of FPB",
-        "Flexor pollicis longus, pronator quadratus, and radial half of FDP",
-        "Flexor carpi ulnaris, medial half of FDP, and adductor pollicis"
+        "Abductor pollicis brevis, opponens pollicis, and superficial FPB",
+        "Flexor pollicis longus, pronator quadratus, and radial half of FDP (pure motor, no sensory loss)",
+        "FCU, medial half of FDP, and adductor pollicis"
       ],
       "answer": 2,
-      "exp": "Slide 24 states the AIN is a purely motor branch of the median nerve supplying the flexor pollicis longus, pronator quadratus, and radial half of FDP, causing motor weakness without sensory loss.",
+      "exp": "Slides 24–25: AIN is a purely motor branch of the median nerve supplying FPL, pronator quadratus, and the radial half of FDP (digits I & II), causing pincer weakness without sensory loss.",
+      "oral": true,
+      "slides": "Sl. 24–25",
       "isTreatment": false
     },
     {
-      "q": "According to the CTS-6 clinical diagnostic tool (total score 0–26), what score indicates a high probability (≈80%) of carpal tunnel syndrome?",
+      "q": "On the CTS-6 clinical diagnostic tool (0–26), what score range indicates a HIGH probability (≈80%) of CTS?",
       "options": [
         "≥ 12",
         "5 to 11.5",
@@ -82,275 +94,307 @@ window.PT_ORTHO_MCQS = {
         "≥ 20"
       ],
       "answer": 0,
-      "exp": "Slide 27 defines CTS-6 scoring as <5 low probability, 5–11.5 moderate probability (25–79%), and ≥12 high probability (≈80%).",
+      "exp": "Slide 27: CTS-6 scores are <5 (low), 5–11.5 (moderate, 25–79%), and ≥12 (high probability, ≈80%).",
+      "oral": true,
+      "slides": "Sl. 27",
       "isTreatment": false
     },
     {
-      "q": "Which tendons are stenosed inside the first dorsal compartment in De Quervain's tenosynovitis?",
+      "q": "Which two tendons are stenosed inside the first dorsal compartment in De Quervain's tenosynovitis?",
       "options": [
-        "Extensor pollicis longus (EPL) and extensor indicis (EI)",
-        "Extensor carpi radialis longus (ECRL) and brevis (ECRB)",
-        "Flexor pollicis longus (FPL) and flexor carpi radialis (FCR)",
+        "Extensor pollicis longus (EPL) and extensor indicis",
+        "ECRL and ECRB",
+        "Flexor pollicis longus and FCR",
         "Extensor pollicis brevis (EPB) and abductor pollicis longus (APL)"
       ],
       "answer": 3,
-      "exp": "Slides 44 and 57 identify De Quervain's tenosynovitis as inflammation and thickening/stenosis of the sheath around the extensor pollicis brevis (EPB) and abductor pollicis longus (APL) tendons in the first dorsal compartment.",
+      "exp": "Slides 44 & 57: De Quervain's tenosynovitis involves inflammation and stenosis of the 1st dorsal compartment sheath surrounding EPB and APL.",
+      "oral": true,
+      "slides": "Sl. 44, 57",
       "isTreatment": false
     },
     {
-      "q": "How does the true Finkelstein's test differ from Eichhoff's test in evaluating De Quervain's tenosynovitis?",
+      "q": "How does the true Finkelstein's test differ from Eichhoff's test in De Quervain's tenosynovitis?",
       "options": [
-        "Finkelstein's test tucks the thumb inside the fist first and aggressively deviates the wrist ulnarly",
-        "Eichhoff's test uses a gentle 3-step gravity-assisted ulnar deviation with fewer false positives",
-        "Eichhoff's test tucks the thumb in the fist with passive ulnar deviation and has frequent false positives, while Finkelstein's is a gentler 3-step test",
-        "True Finkelstein's test percusses over the radial styloid to elicit electric shocks"
+        "Finkelstein's tucks the thumb inside the fist first and aggressively deviates the wrist ulnarly",
+        "Eichhoff's is a gentle 3-step gravity-assisted test with fewer false positives",
+        "Eichhoff's tucks the thumb inside the fist with passive ulnar deviation (frequent false positives), whereas true Finkelstein's is a gentler 3-step test",
+        "True Finkelstein's percusses the radial styloid for tingling"
       ],
       "answer": 2,
-      "exp": "Slides 49–50 explain that Eichhoff's test (thumb tucked inside fist with passive ulnar deviation) is aggressive and causes frequent false positives, whereas the true Finkelstein's test is a well-tolerated 3-step maneuver starting with gravity-assisted ulnar deviation.",
+      "exp": "Slides 49–50: Eichhoff's test (thumb tucked in fist + passive ulnar deviation) is aggressive with high false positives; true Finkelstein's is a well-tolerated 3-step maneuver starting with gravity-assisted active ulnar deviation.",
+      "oral": true,
+      "slides": "Sl. 49–50",
       "isTreatment": false
     },
     {
-      "q": "Which orthosis is classically prescribed to immobilize and rest the affected structures in De Quervain's tenosynovitis versus carpal tunnel syndrome?",
+      "q": "According to the Slide 57 comparison table, which orthoses correspond to CTS versus De Quervain's tenosynovitis?",
       "options": [
-        "Neutral wrist splint for De Quervain's; thumb-spica splint for CTS",
-        "Thumb-spica orthosis for De Quervain's; neutral wrist splint for CTS",
+        "Neutral wrist splint for De Quervain's; thumb-spica orthosis for CTS",
+        "Neutral wrist splint for CTS; thumb-spica orthosis for De Quervain's",
         "Ulnar gutter splint for De Quervain's; dynamic extension splint for CTS",
-        "Figure-of-eight splint for De Quervain's; cock-up elbow splint for CTS"
+        "Resting pan splint for both conditions"
       ],
       "answer": 1,
-      "exp": "Slide 57 compares the two conditions directly: CTS uses a neutral wrist splint, whereas De Quervain's tenosynovitis is immobilized with a radial thumb-spica orthosis.",
-      "isTreatment": true
+      "exp": "Slide 57 comparison table: CTS uses a neutral wrist splint (and carpal tunnel release if surgical), while De Quervain's uses a thumb-spica orthosis (and 1st dorsal compartment release if surgical).",
+      "oral": true,
+      "slides": "Sl. 57",
+      "isTreatment": false
     }
   ],
   "lec08_dina": [
     {
-      "q": "What percentage of shoulder dislocations are anterior, and in which arm position is the glenohumeral joint most susceptible to anterior dislocation?",
+      "q": "In which position is the glenohumeral joint most susceptible to an anterior shoulder dislocation?",
       "options": [
-        "50%; flexion and internal rotation",
-        "75%; extension and adduction",
-        "85%; neutral with axial compression",
-        ">95%; 90° abduction and 90° external rotation"
-      ],
-      "answer": 3,
-      "exp": "Slides 14–15 state that anterior dislocations account for >95% of shoulder dislocations and occur most readily when the arm is in 90° abduction and 90° external rotation.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which peripheral nerve is most vulnerable in an anterior shoulder dislocation, and where should sensory testing be performed?",
-      "options": [
-        "Axillary nerve; lateral shoulder ('regimental badge' area)",
-        "Radial nerve; dorsal first web space",
-        "Median nerve; palmar lateral 3½ digits",
-        "Ulnar nerve; palmar fifth digit"
+        "90° abduction and 90° external rotation",
+        "90° flexion, adduction, and internal rotation",
+        "Neutral arm at side with full pronation",
+        "Full horizontal adduction with internal rotation"
       ],
       "answer": 0,
-      "exp": "Slide 17 notes that the axillary nerve is particularly vulnerable following anterior shoulder dislocation; clinicians should assess deltoid contraction and sensation over the lateral shoulder (regimental badge area).",
+      "exp": "Slide 15: The glenohumeral joint is most susceptible to anterior dislocation in 90° abduction and 90° external rotation.",
+      "oral": true,
+      "slides": "Sl. 15",
       "isTreatment": false
     },
     {
-      "q": "A patient with an unreduced anterior shoulder dislocation is unable to touch the opposite shoulder with the affected hand and lower the elbow to the chest. What is this clinical test called?",
+      "q": "What constitutes a positive Dugas test for an unreduced anterior shoulder dislocation?",
       "options": [
-        "Stimson's test",
-        "Kocher's sign",
-        "Dugas test",
-        "Light bulb sign"
-      ],
-      "answer": 2,
-      "exp": "Slide 18 describes the Dugas test as the inability to touch the opposite shoulder with the affected hand and lower the elbow to the chest in an unreduced anterior shoulder dislocation.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which description accurately distinguishes a Bankart lesion from a Hill-Sachs lesion?",
-      "options": [
-        "Bankart is a posterolateral humeral head defect; Hill-Sachs is a glenoid labrum tear",
-        "Bankart is an anteroinferior glenoid labrum injury; Hill-Sachs is a cortical depression in the posterolateral humeral head",
-        "Bankart occurs only in posterior dislocations; Hill-Sachs occurs only in luxatio erecta",
-        "Bankart is a lesser tuberosity avulsion; Hill-Sachs is an axillary nerve neuropraxia"
+        "Pain only over the AC joint during arm elevation",
+        "Inability to place the affected hand on the opposite shoulder and lower the elbow to the chest",
+        "Inability to supinate the forearm during shoulder flexion",
+        "Diminished radial pulse with 180° abduction"
       ],
       "answer": 1,
-      "exp": "Slides 20–21 define a Bankart lesion as an injury to the anteroinferior glenoid labrum (bony Bankart includes a rim fracture) and a Hill-Sachs lesion as a cortical depression in the posterolateral humeral head from impaction against the anteroinferior glenoid rim.",
+      "exp": "Slide 18: Positive Dugas test is inability to touch the opposite shoulder with the affected hand and lower the elbow to the chest (pain only over AC joint suggests AC pathology).",
+      "oral": true,
+      "slides": "Sl. 18",
       "isTreatment": false
     },
     {
-      "q": "Posterior shoulder dislocation is rare and commonly missed. It is classically associated with which conditions and radiographic finding?",
+      "q": "Which pairing accurately distinguishes a Hill-Sachs lesion from a Reverse Hill-Sachs lesion?",
       "options": [
-        "Epilepsy/electrocution; 'light bulb sign' on X-ray (axillary view preferred)",
-        "FOOSH in 90° abduction/ER; S-deformity on AP X-ray",
-        "Overhead throwing athletes; bony Bankart on scapular Y-view",
-        "Direct lateral blow; tenting of skin over clavicle"
-      ],
-      "answer": 0,
-      "exp": "Slide 22 explains that posterior dislocations are more common in epileptics and electrocution (overpull of subscapularis and latissimus dorsi), produce a 'light bulb sign', and are best diagnosed with an axillary view.",
-      "isTreatment": false
-    },
-    {
-      "q": "What is the critical time window for reducing a shoulder dislocation to prevent avascular necrosis of the humeral head?",
-      "options": [
-        "Within 1 week",
-        "Within 72 hours",
-        "Within 48 hours",
-        "Less than 24 hours"
-      ],
-      "answer": 3,
-      "exp": "Slide 28 emphasizes that shoulder dislocation is an emergency that should be reduced in less than 24 hours to prevent avascular necrosis of the humeral head.",
-      "isTreatment": true
-    },
-    {
-      "q": "In rehabilitation after an anterior shoulder dislocation, why did Miller advocate immobilization in external rotation instead of the traditional internal rotation?",
-      "options": [
-        "It prevents posterior capsule tightness and subscapularis atrophy",
-        "It approximates the Bankart lesion to the glenoid with greater contact force for better healing",
-        "It eliminates the risk of axillary artery compression",
-        "It allows early active overhead reaching during the first week"
+        "Hill-Sachs = anteromedial humeral head (posterior dislocation); Reverse Hill-Sachs = posterolateral (anterior dislocation)",
+        "Hill-Sachs = posterolateral humeral head impaction (anterior dislocation); Reverse Hill-Sachs = anteromedial humeral head defect (posterior dislocation)",
+        "Hill-Sachs = anteroinferior glenoid labrum tear; Reverse Hill-Sachs = greater tuberosity avulsion",
+        "Both occur exclusively in inferior dislocation (luxatio erecta)"
       ],
       "answer": 1,
-      "exp": "Slide 36 notes that internal rotation forces the Bankart lesion away from the glenoid, whereas external rotation increases contact force and approximates the lesion to its anatomic position for better healing.",
-      "isTreatment": true
+      "exp": "Slide 21: Hill-Sachs is a posterolateral humeral head cortical depression in anterior dislocation; Reverse Hill-Sachs is an anteromedial humeral head defect in posterior dislocation.",
+      "oral": true,
+      "slides": "Sl. 21",
+      "isTreatment": false
     },
     {
-      "q": "A 6-year-old falls on an outstretched hand (FOOSH) off monkey bars and presents with an elbow 'S-deformity'. Which supracondylar fracture type accounts for 98% of cases?",
+      "q": "Which radiographic view is preferred for diagnosing a posterior shoulder dislocation, and what classic sign is seen?",
       "options": [
-        "Flexion type with anterior displacement of the distal fragment",
-        "Intra-articular T-condylar fracture",
-        "Extension type with posterior displacement of the distal fragment",
-        "Holstein-Lewis spiral fracture of the distal third"
+        "AP internal rotation view showing 'S-deformity'",
+        "Axillary view (with lateral essential) showing the 'lightbulb sign'",
+        "Oblique view showing the 'Scotty dog sign'",
+        "Sunrise view showing patellar tilt"
+      ],
+      "answer": 1,
+      "exp": "Slide 22: Posterior dislocation is easily missed on routine X-ray; an axillary view is preferred (lateral essential) and shows the 'lightbulb sign'.",
+      "oral": true,
+      "slides": "Sl. 22",
+      "isTreatment": false
+    },
+    {
+      "q": "According to Miller's rationale (Slide 36), why can immobilization in EXTERNAL rotation be beneficial after anterior shoulder dislocation?",
+      "options": [
+        "It stretches the subscapularis maximally",
+        "It increases contact force and approximates the Bankart lesion back to the glenoid for better healing",
+        "It prevents posterior capsule tightness",
+        "It eliminates the need for rotator cuff strengthening"
+      ],
+      "answer": 1,
+      "exp": "Slide 36: Internal rotation forces the Bankart lesion away from the glenoid, whereas external rotation increases contact force and approximates the Bankart lesion to its anatomic position.",
+      "oral": true,
+      "slides": "Sl. 36",
+      "isTreatment": false
+    },
+    {
+      "q": "Which mobilization and movement are CONTRAINDICATED during rehabilitation after a POSTERIOR shoulder dislocation?",
+      "options": [
+        "Anterior glide and external rotation strengthening",
+        "Posterior glide, posterior capsule stretching, and flexion + adduction + internal rotation",
+        "Isometric external rotation of infraspinatus and teres minor",
+        "Elbow and wrist active ROM during sling immobilization"
+      ],
+      "answer": 1,
+      "exp": "Slide 41: After posterior dislocation, posterior glide is contraindicated, avoid posterior capsule stretch and flex+add+IR, and prioritize strengthening infraspinatus, teres minor, and posterior deltoid.",
+      "oral": true,
+      "slides": "Sl. 41",
+      "isTreatment": false
+    },
+    {
+      "q": "What is the most common type of supracondylar fracture of the humerus in children (peak 5–8 yrs), and what deformity does it produce acutely?",
+      "options": [
+        "Flexion type (98%) producing Dinner Fork deformity",
+        "Extension type (98%) with posterior distal fragment displacement producing an 'S-deformity'",
+        "Extension type (50%) producing Garden Spade deformity",
+        "Flexion type (90%) with anterior displacement"
+      ],
+      "answer": 1,
+      "exp": "Slides 54–55: Extension-type supracondylar fracture accounts for 98% of cases (posterior displacement -> 'S-deformity'); flexion type is only 2%.",
+      "oral": true,
+      "slides": "Sl. 54–55",
+      "isTreatment": false
+    },
+    {
+      "q": "In Volkmann's ischemic contracture, ALL typically involved forearm flexors are innervated by the median nerve EXCEPT which muscle, and what is the earliest of the 5 Ps?",
+      "options": [
+        "Except Pronator Quadratus (radial); Pulselessness is earliest",
+        "Except Flexor Carpi Ulnaris (ulnar); Pain is the earliest sign",
+        "Except Flexor Pollicis Longus (ulnar); Paralysis is earliest",
+        "Except Pronator Teres (radial); Pallor is earliest"
+      ],
+      "answer": 1,
+      "exp": "Slide 58: All involved forearm flexors are median-innervated except FCU (ulnar nerve). Pain is the earliest sign among the 5 Ps (pain, pallor, pulselessness, paresthesias, paralysis).",
+      "oral": true,
+      "slides": "Sl. 58",
+      "isTreatment": false
+    },
+    {
+      "q": "At what intra-compartmental pressure is urgent fasciotomy recommended to prevent Volkmann's contracture?",
+      "options": [
+        "> 10 mmHg",
+        "> 20 mmHg",
+        "> 30 mmHg",
+        "> 60 mmHg"
       ],
       "answer": 2,
-      "exp": "Slides 54–55 state that extension-type supracondylar fractures represent 98% of cases, involve posterior displacement of the distal fragment, and typically present with an 'S-deformity'.",
+      "exp": "Slide 59: When intra-compartment pressure exceeds 30 mmHg, remove all dressings down to skin followed by urgent fasciotomy.",
+      "oral": true,
+      "slides": "Sl. 59",
       "isTreatment": false
     },
     {
-      "q": "In Volkmann's ischemia/compartment syndrome following a supracondylar fracture, which is the EARLIEST of the '5 Ps', and at what intra-compartment pressure is urgent fasciotomy recommended?",
+      "q": "Which modality and precaution are specifically highlighted for Post-Traumatic Ossification (Myositis Ossificans) on Slide 62?",
       "options": [
-        "Pulselessness; >15 mmHg",
-        "Paralysis; >20 mmHg",
-        "Pallor; >45 mmHg",
-        "Pain; >30 mmHg"
+        "Aggressive passive stretching immediately and early excision at 4 weeks",
+        "Avoid aggressive movements; use non-painful stretch, RICE, pulsed US, 2% acetic acid iontophoresis, ESWT, and wait 12–18 months before surgical excision",
+        "Deep transverse friction massage and vigorous manipulation under anesthesia",
+        "Continuous hot packs with forceful end-range passive elbow flexion"
       ],
-      "answer": 3,
-      "exp": "Slides 58–59 state that among the 5 Ps (pain, pallor, pulselessness, paresthesias, paralysis), pain is the earliest sign, and an urgent fasciotomy is recommended when intra-compartment pressure exceeds 30 mmHg.",
+      "answer": 1,
+      "exp": "Slide 62: Avoid aggressive movements that exacerbate ossification; use RICE, non-painful passive stretch, pulsed US/phonophoresis, 2% acetic acid iontophoresis, ESWT; surgical excision only after maturation (12–18 months).",
+      "oral": true,
+      "slides": "Sl. 62",
       "isTreatment": false
-    },
-    {
-      "q": "Why should aggressive passive stretching be avoided early in pediatric elbow fractures and myositis ossificans?",
-      "options": [
-        "It risks soft-tissue irritation and exacerbating heterotopic bone formation (myositis ossificans)",
-        "It causes immediate cubitus varus malunion",
-        "It ruptures the annular ligament and causes radial head dislocation",
-        "It permanently weakens the triceps brachii tendon"
-      ],
-      "answer": 0,
-      "exp": "Slides 62 and 67–68 emphasize using gentle active ROM rather than aggressive passive stretching early because aggressive movement can cause soft-tissue irritation and exacerbate myositis ossificans (heterotopic ossification).",
-      "isTreatment": true
     }
   ],
   "lec19_sahar": [
     {
-      "q": "Roughly what percentage of low back pain (LBP) cases are classified as non-specific (primary) low back pain, meaning no single underlying structural or disease cause can be pinpointed?",
+      "q": "In upright posture, roughly what percentage of lumbar compressive load passes through the vertebral bodies/IVDs vs the facet joints (Slide 22)?",
       "options": [
-        "About 30%",
-        "Roughly 90%",
-        "About 50%",
-        "Less than 15%"
+        "50% bodies/IVDs, 50% facets",
+        "80% vertebral bodies/IVDs, 20% facet joints",
+        "20% bodies/IVDs, 80% facets",
+        "100% through facet joints"
       ],
       "answer": 1,
-      "exp": "Slide 5 states that non-specific low back pain accounts for roughly 90% of cases, while specific LBP has an identifiable cause such as herniated disc, stenosis, fracture, spondylolisthesis, infection, or tumor.",
+      "exp": "Slide 22: Roughly 80% of upright compressive load passes through the vertebral bodies and intervertebral discs, and ~20% through the facet joints.",
+      "oral": true,
+      "slides": "Sl. 22",
       "isTreatment": false
     },
     {
-      "q": "Which of the following clinical findings is considered a 'red flag' requiring urgent medical evaluation in a patient with low back pain?",
+      "q": "How does the sagittal orientation of lumbar facet joints influence lumbar spine kinematics (Slide 20)?",
       "options": [
-        "Mild dull ache after prolonged desk sitting",
-        "Local morning stiffness improving within 30 minutes",
-        "Muscle soreness relieved by gentle movement",
-        "Loss of bowel or bladder control"
-      ],
-      "answer": 3,
-      "exp": "Slide 10 lists loss of bowel or bladder control (along with unexplained fever, weight loss, trauma, severe night pain, cancer history, and progressive neurological deficits) as red flags of LBP.",
-      "isTreatment": false
-    },
-    {
-      "q": "How does the vertical orientation of lumbar facet (zygapophyseal) joints influence primary spinal motion?",
-      "options": [
-        "Flexion and extension predominate in the sagittal plane, while axial rotation is restricted",
-        "Axial rotation is completely free and exceeds thoracic rotation",
-        "Lateral flexion is the primary motion while flexion/extension are blocked",
-        "They prevent all sagittal plane movement below L1"
-      ],
-      "answer": 0,
-      "exp": "Slide 20 states that vertically oriented facet joints and natural lordosis make flexion and extension the primary sagittal-plane motions of the lumbar spine, while restricting side bending and axial rotation.",
-      "isTreatment": false
-    },
-    {
-      "q": "In an upright standing posture, approximately what proportion of compressive load passes through the vertebral bodies/intervertebral discs versus the facet joints?",
-      "options": [
-        "50% discs / 50% facet joints",
-        "20% discs / 80% facet joints",
-        "80% discs / 18%–20% facet joints",
-        "95% discs / 5% facet joints"
-      ],
-      "answer": 2,
-      "exp": "Slide 22 explains that in upright posture, roughly 80% of compressive load passes through the vertebral bodies and intervertebral discs, while 18%–20% passes through the facet joints.",
-      "isTreatment": false
-    },
-    {
-      "q": "At approximately what vertebral level does the spinal cord terminate and the cauda equina begin?",
-      "options": [
-        "T10",
-        "L5",
-        "S1",
-        "L1"
-      ],
-      "answer": 3,
-      "exp": "Slide 19 states that at around the level of L1, the spinal cord terminates and the cauda equina (bundle of lumbar, sacral, and coccygeal nerve roots) begins.",
-      "isTreatment": false
-    },
-    {
-      "q": "Why do 90% to 95% of lumbar disc herniations occur in a posterolateral (paracentral) direction?",
-      "options": [
-        "The posterior longitudinal ligament reinforces the center of the disc but is thinner toward the sides",
-        "The anterior longitudinal ligament is absent in the lumbar spine",
-        "The ligamentum flavum pushes the nucleus pulposus laterally",
-        "Facet joints pull the annulus fibrosus anteriorly during flexion"
-      ],
-      "answer": 0,
-      "exp": "Slide 63 explains that the posterior longitudinal ligament reinforces the central posterior disc but is thinner laterally, so disc material herniates posterolaterally along the path of least resistance.",
-      "isTreatment": false
-    },
-    {
-      "q": "What is the key difference between lumbar spondylosis deformans and intervertebral osteochondrosis?",
-      "options": [
-        "Spondylosis deformans always causes severe cauda equina syndrome",
-        "Intervertebral osteochondrosis preserves disc height and never causes stenosis",
-        "Spondylosis deformans forms anterior/lateral osteophytes with minimal disc height loss; intervertebral osteochondrosis involves disc space narrowing, vacuum phenomenon, and pathological end-plate osteophytes",
-        "Both terms exclusively refer to acute traumatic vertebral fractures"
-      ],
-      "answer": 2,
-      "exp": "Slides 28–29 distinguish spondylosis deformans (often asymptomatic anterior/lateral osteophytes with minimal effect on disc height) from intervertebral osteochondrosis (disc space narrowing, vacuum phenomenon, reactive bone changes, and possible nerve compression).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which clinical presentation is MOST characteristic of lumbar spinal stenosis?",
-      "options": [
-        "Sharp pain down one leg that worsens immediately when sitting or leaning forward",
-        "Leg pain and cramping that worsens with walking and improves when sitting or leaning forward",
-        "Isolated morning stiffness lasting 15 minutes with no leg symptoms",
-        "Pain only during overhead lifting"
+        "Axial rotation predominates while flexion/extension are blocked",
+        "Flexion and extension predominate in the sagittal plane while axial rotation is restricted",
+        "Pure lateral bending is the only allowed motion",
+        "Facets prevent all flexion"
       ],
       "answer": 1,
-      "exp": "Slide 23 notes that lumbar spinal stenosis narrows the spinal canal and typically causes leg pain and cramping that worsens with walking and improves when sitting or leaning forward.",
+      "exp": "Slide 20: Lumbar facets favor sagittal-plane flexion and extension while limiting axial rotation.",
+      "oral": true,
+      "slides": "Sl. 20",
       "isTreatment": false
     },
     {
-      "q": "On an oblique lumbar radiograph, the 'Scotty dog' sign with a break ('collar') at the dog's neck represents which condition?",
+      "q": "Where does spinal osteoarthritis (lumbar spondylosis) degeneration usually begin (Slide 32)?",
       "options": [
-        "Spondylolysis (pars interarticularis defect)",
-        "Lumbar disc herniation",
-        "Spinal osteoarthritis (spondylosis deformans)",
-        "Cauda equina syndrome"
+        "In the spinous process",
+        "In the intervertebral discs (leading to DDD stages & compensatory osteophytes)",
+        "In the sacroiliac joint",
+        "In the anterior longitudinal ligament only"
+      ],
+      "answer": 1,
+      "exp": "Slides 32–35: The degenerative process usually begins with the intervertebral discs, triggering facet wear and compensatory osteophyte formation.",
+      "oral": true,
+      "slides": "Sl. 32–35",
+      "isTreatment": false
+    },
+    {
+      "q": "Which diagnostic test on Slide 44 is used in lumbar spondylosis to evaluate nerve root function?",
+      "options": [
+        "Risser sign",
+        "Electromyogram (EMG)",
+        "Scoliometer",
+        "Arch Height Index"
+      ],
+      "answer": 1,
+      "exp": "Slide 44: Electromyogram (EMG) is used as a nerve function test to assess nerve root involvement in spondylosis.",
+      "oral": true,
+      "slides": "Sl. 44",
+      "isTreatment": false
+    },
+    {
+      "q": "Which grading system classifies the degree of anterior vertebral slippage in Lumbar Spondylolisthesis (Slide 77)?",
+      "options": [
+        "Outerbridge Classification",
+        "Meyerding Classification System",
+        "Risser Classification",
+        "Mason Classification"
+      ],
+      "answer": 1,
+      "exp": "Slide 77: Spondylolisthesis slippage is graded using the Meyerding Classification System.",
+      "oral": true,
+      "slides": "Sl. 77",
+      "isTreatment": false
+    },
+    {
+      "q": "Which radiographic sign on an OBLIQUE lumbar X-ray is diagnostic of Spondylolysis (pars interarticularis defect, Slide 88)?",
+      "options": [
+        "Lightbulb sign",
+        "Scotty dog sign with a break ('collar') at the dog's neck",
+        "Bamboo spine",
+        "Dinner fork sign"
+      ],
+      "answer": 1,
+      "exp": "Slide 88: On oblique X-ray, spondylolysis shows a break ('collar') across the neck (pars interarticularis) of the 'Scotty dog'.",
+      "oral": true,
+      "slides": "Sl. 88",
+      "isTreatment": false
+    },
+    {
+      "q": "In Spondylolysis diagnosis (Slide 88), which imaging study is BEST for checking fracture healing, and which is useful when X-rays are negative but suspicion remains high?",
+      "options": [
+        "Ultrasound for healing; plain AP X-ray when negative",
+        "CT scan is best to check healing; SPECT scan is useful when X-rays are negative",
+        "EMG for healing; MRI only when negative",
+        "Oblique X-ray for healing; fluoroscopy when negative"
+      ],
+      "answer": 1,
+      "exp": "Slide 88: CT scan is the best method to check for healing in spondylolysis, while SPECT is useful when X-rays are negative but clinical suspicion remains high.",
+      "oral": true,
+      "slides": "Sl. 88",
+      "isTreatment": false
+    },
+    {
+      "q": "Which population prevalence, vertebral level, and repetitive mechanism are classically associated with Spondylolysis (Slide 87)?",
+      "options": [
+        "~5% of population, commonly L5, caused by repetitive hyperextension stress",
+        "~40% of population, commonly T4, caused by flexion",
+        "Always congenital at C1–C2",
+        "Exclusively in adults >70 years from osteoporotic compression"
       ],
       "answer": 0,
-      "exp": "Slides 87–88 describe spondylolysis as a defect or stress fracture in the pars interarticularis (most commonly L5), seen on oblique X-rays as a collar/break in the neck of the 'Scotty dog'.",
+      "exp": "Slide 87: Spondylolysis affects ~5% of the population, most commonly at L5, and develops from repetitive hyperextension trauma.",
+      "oral": true,
+      "slides": "Sl. 87",
       "isTreatment": false
     },
     {
@@ -363,238 +407,263 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Slide 80 states that conservative therapy for spondylolisthesis focuses on core stabilization, glute strengthening, and gentle lumbar flexion while avoiding backward spinal extension.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec06_dina": [
     {
-      "q": "What are the three possible anatomical sites of neurovascular compression in thoracic outlet syndrome (TOS)?",
+      "q": "Which neural structure is most commonly compressed in Thoracic Outlet Syndrome (TOS)?",
       "options": [
-        "Axillary tunnel, cubital tunnel, and Guyon's canal",
-        "Radial groove, pronator tunnel, and carpal tunnel",
-        "Interscalene triangle, costoclavicular space, and sub-coracoid (sub-pectoralis minor) space",
-        "Suprascapular notch, spinoglenoid notch, and quadrilateral space"
+        "Upper trunk (C5–C6)",
+        "Lowest trunk of the brachial plexus (C8–T1), supplying the 4th & 5th fingers and hand intrinsics",
+        "Musculocutaneous nerve",
+        "Axillary nerve at the quadrilateral space"
       ],
-      "answer": 2,
-      "exp": "Slides 3 and 7 identify the three compression sites as the interscalene triangle, costoclavicular space, and sub-coracoid tunnel (sub-pectoralis minor space).",
+      "answer": 1,
+      "exp": "Slide 5: The lowest trunk (C8–T1) is the most commonly compressed structure in TOS, supplying sensation to the 4th & 5th fingers and motor innervation to hand intrinsics.",
+      "oral": true,
+      "slides": "Sl. 5",
       "isTreatment": false
     },
     {
-      "q": "Which neural structure is most commonly compressed in thoracic outlet syndrome (TOS), and which fingers receive its sensation?",
-      "options": [
-        "Lower trunk of the brachial plexus (C8–T1); 4th and 5th fingers",
-        "Upper trunk of the brachial plexus (C5–C6); thumb and index finger",
-        "Middle trunk (C7); middle finger only",
-        "Musculocutaneous nerve (C5–C7); lateral forearm"
-      ],
-      "answer": 0,
-      "exp": "Slide 5 states that the lowest trunk of the brachial plexus (C8–T1) is the most commonly compressed neural structure, providing sensation to the 4th and 5th fingers and motor innervation to hand intrinsics.",
-      "isTreatment": false
-    },
-    {
-      "q": "Approximately what percentage of all TOS cases are neurogenic (nTOS) versus vascular (vTOS)?",
+      "q": "Approximately what percentage of TOS cases are neurogenic (nTOS) versus vascular (vTOS)?",
       "options": [
         "50% neurogenic, 50% vascular",
-        "~97% neurogenic, ~3% vascular",
-        "~70% neurogenic, ~30% vascular",
-        "~20% neurogenic, ~80% vascular"
-      ],
-      "answer": 1,
-      "exp": "Slide 9 states that neurogenic TOS (nTOS) represents approximately 97% of cases (divided into true and disputed/symptomatic), while vascular TOS (vTOS) represents about 3%.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which set of clinical signs best characterizes venous TOS compared with arterial TOS?",
-      "options": [
-        "Venous: pallor and pulsating supraclavicular lump; Arterial: cyanosis and swelling",
-        "Venous: cold intolerance and arm claudication; Arterial: occipital headache and ulnar numbness",
-        "Venous: absent radial pulse and dry warm skin; Arterial: cyanosis and daytime paresthesias",
-        "Venous: cyanosis, pain, and swelling of the hand/arm; Arterial: pallor, coldness, claudication pain, pulsating lump, and weak/absent pulse"
-      ],
-      "answer": 3,
-      "exp": "Slide 23 distinguishes venous TOS (cyanosis, hand/arm pain, and swelling) from arterial TOS (pulsating lump near collarbone, cold fingers, claudication pain, pallor, and weak/absent pulse).",
-      "isTreatment": false
-    },
-    {
-      "q": "In TOS terminology, what defines a 'releaser' patient compared with a 'compressor' patient?",
-      "options": [
-        "Releasers have daytime pain only and poor surgical prognosis",
-        "Releasers experience symptoms only during overhead throwing and require first-rib resection",
-        "Releasers experience nocturnal paresthesias upon release of compression as perineural blood flow returns, indicating a favorable prognosis",
-        "Compressors only experience symptoms at night while sleeping supine"
+        "70% neurogenic, 30% vascular",
+        "≈97% (95–98%) neurogenic, ≈3% (2–5%) vascular",
+        "20% neurogenic, 80% vascular"
       ],
       "answer": 2,
-      "exp": "Slide 22 explains that compressors experience daytime symptoms under sustained compressive postures, whereas releasers wake with nocturnal paresthesias when tension is released and perineural blood flow returns—an indicator of a favorable outcome.",
+      "exp": "Slides 6 & 9: Almost all TOS cases (95–98%, ≈97%) are neurogenic (nTOS), while only 2–5% (≈3%) are vascular (vTOS).",
+      "oral": true,
+      "slides": "Sl. 6, 9",
       "isTreatment": false
     },
     {
-      "q": "During the cervical rotation–side bending test for first-rib hypomobility, a hard end-feel on forward flexion after rotating the head indicates what?",
+      "q": "Which statement about congenital anatomical causes of TOS is TRUE?",
       "options": [
-        "A tight sternocleidomastoid on the same side as rotation",
-        "An elevated, hypomobile first rib on the side opposite to rotation",
-        "A cervical disc herniation at C5–C6",
-        "Compression of the subclavian vein under pectoralis minor"
+        "Cervical ribs occur in 20% of the general population",
+        "Fibrous bands are a MORE common cause of TOS than bony cervical rib anomalies",
+        "Cervical ribs are more common in males (2:1) and are usually unilateral",
+        "All patients with a cervical rib develop severe arterial TOS"
       ],
       "answer": 1,
-      "exp": "Slide 18 states that a hard end-feel in forward flexion after rotating the head indicates an elevated hypomobile first rib on the side opposite to the rotation.",
+      "exp": "Slide 10: Cervical ribs occur in 0.5–0.6% of people (50–80% bilateral, 10–20% symptomatic, 2:1 F:M), and fibrous bands are a MORE common cause of TOS than rib anomalies.",
+      "oral": true,
+      "slides": "Sl. 10",
       "isTreatment": false
     },
     {
-      "q": "Which provocative test is considered by many to be the best for detecting TOS compression in the costoclavicular space by passively abducting the shoulders to 180° posterior to the coronal plane while monitoring radial pulse?",
+      "q": "During the Cervical Rotation–Side Bending Test for 1st rib mobility, a hard end-feel on forward flexion indicates an elevated hypomobile 1st rib on which side?",
       "options": [
-        "Roos stress test",
-        "Scalene cramp test",
-        "Morley's sign",
-        "Wright's test (hyperabduction test)"
-      ],
-      "answer": 3,
-      "exp": "Slide 30 describes Wright's test (hyperabduction test) as abducting externally rotated upper extremities to 180° posterior to the coronal plane while checking for symptoms and radial pulse changes.",
-      "isTreatment": false
-    },
-    {
-      "q": "Following a positive Roos stress test, which pair of tests helps confirm whether the scalene muscles are responsible?",
-      "options": [
-        "Scalene cramp test and scalene relief test",
-        "Adson's test and Phalen's test",
-        "Dugas test and Tinel's sign",
-        "Upper limb tension test and Finkelstein's test"
-      ],
-      "answer": 0,
-      "exp": "Slides 25–26 explain that the Roos test should be followed by the scalene cramp test (contracts scalenes to reproduce distal pain) and scalene relief test (forearm on forehead opens space to relieve pain).",
-      "isTreatment": false
-    },
-    {
-      "q": "During the Cyriax release maneuver performed before bedtime, how is the patient positioned to unload the thoracic outlet neurovascular bundle?",
-      "options": [
-        "Lying prone with arms hanging off the edge of the bed",
-        "Sitting in a chair with adequate armrests to passively elevate the shoulder girdle",
-        "Standing with hands behind the back performing isometric retraction",
-        "Supine with the head maximally extended over a rolled towel"
+        "The same side as head rotation",
+        "The side OPPOSITE to head rotation",
+        "Bilateral 2nd ribs",
+        "Neither side — it tests the C1–C2 transverse ligament"
       ],
       "answer": 1,
-      "exp": "Slides 49–50 describe the Cyriax release technique: sitting in a chair with adequate armrests to place the shoulder girdle in a passively elevated position before sleep so symptoms flare then fade as nerve function normalizes.",
-      "isTreatment": true
+      "exp": "Slide 18: Rotate head to one side then flex forward — a hard end-feel indicates an elevated hypomobile 1st rib on the side OPPOSITE to the rotation.",
+      "oral": true,
+      "slides": "Sl. 18",
+      "isTreatment": false
     },
     {
-      "q": "When educating a patient with TOS on sleep ergonomics, which position should be recommended to avoid nocturnal aggravation?",
+      "q": "What does the 'Releaser' nocturnal symptom pattern indicate in TOS?",
       "options": [
-        "Sleep prone with both arms abducted overhead",
-        "Sleep directly on the affected shoulder to compress the first rib",
-        "Avoid sleeping on the affected side or stomach; sleep on the uninvolved side with pillows supporting the involved arm",
-        "Sleep seated upright without arm support all night"
+        "Severe irreversible arterial thrombosis requiring emergency surgery",
+        "Release of tension at night restoring perineural blood supply to the brachial plexus — an indicator of a FAVORABLE prognosis",
+        "Daytime worsening from heavy lifting",
+        "Isolated carpal tunnel syndrome"
       ],
-      "answer": 2,
-      "exp": "Slide 48 advises avoiding sleeping on the affected side or stomach, instead sleeping on the uninvolved side with pillows placed between the body and the involved arm (or under each arm when supine).",
-      "isTreatment": true
+      "answer": 1,
+      "exp": "Slide 22: Releasers wake with nocturnal paresthesia when outlet tension releases and perineural blood flow returns — indicating a favorable outcome.",
+      "oral": true,
+      "slides": "Sl. 22",
+      "isTreatment": false
+    },
+    {
+      "q": "Which symptom cluster specifically characterizes VENOUS TOS rather than Arterial TOS?",
+      "options": [
+        "Pulsating supraclavicular lump, pallor, and absent radial pulse",
+        "Cyanosis of the hand/fingers plus hand or arm pain and swelling",
+        "Arm claudication and cold intolerance with pallor",
+        "Occipital headache and subjective weakness only"
+      ],
+      "answer": 1,
+      "exp": "Slide 23: Venous TOS causes cyanosis and hand/arm pain & swelling; Arterial TOS causes a pulsating lump, cold intolerance, claudication, pallor, and weak/no pulse.",
+      "oral": true,
+      "slides": "Sl. 23",
+      "isTreatment": false
+    },
+    {
+      "q": "How is the Scalene Relief Test performed to confirm scalene involvement after a positive Roos test?",
+      "options": [
+        "Turn head toward painful side and pull chin into supraclavicular fossa",
+        "Actively place the involved forearm against the forehead to widen the clavicle-scalene space and relieve pain",
+        "Passively abduct both arms to 180° behind the coronal plane",
+        "Percuss the supraclavicular fossa"
+      ],
+      "answer": 1,
+      "exp": "Slides 25–26: Placing the forearm against the forehead is the Scalene Relief Test (positive if pain relieves); turning the head toward the painful side and pulling chin down is the Scalene Cramp Test.",
+      "oral": true,
+      "slides": "Sl. 25–26",
+      "isTreatment": false
+    },
+    {
+      "q": "Wright's (hyperabduction) test passively abducts the extended, externally rotated arm up to 180° posterior to the coronal plane. Which space is it considered best for testing?",
+      "options": [
+        "Interscalene triangle",
+        "Costoclavicular space",
+        "Carpal tunnel",
+        "Cubital tunnel"
+      ],
+      "answer": 1,
+      "exp": "Slide 30: Wright's test is considered by many to be the best provocative test for TOS caused by compression in the costoclavicular space.",
+      "oral": true,
+      "slides": "Sl. 30",
+      "isTreatment": false
+    },
+    {
+      "q": "What is the purpose and setup of the Cyriax Release Technique performed before bed in TOS?",
+      "options": [
+        "Stretch the scalenes maximally while lying prone",
+        "Sit in a chair with armrests passively elevating the shoulder girdle to unload the thoracic outlet so release symptoms finish before sleep",
+        "Hang a 5 kg weight from the wrist in prone for 20 minutes",
+        "Sleep on the affected side with the arm overhead"
+      ],
+      "answer": 1,
+      "exp": "Slides 49–50: Cyriax release passively elevates the shoulder girdle on armrests before bed to trigger and clear the release phenomenon beforehand, helping patients sleep through the night within 1–2 weeks.",
+      "oral": true,
+      "slides": "Sl. 49–50",
+      "isTreatment": false
     }
   ],
   "lec22_dina": [
     {
-      "q": "Which percentage of all ankle injuries are ankle sprains, and what percentage of those involve the lateral structures?",
+      "q": "What percentage of ankle injuries are sprains, what percentage involve lateral structures, and what percentage of lateral sprains progress to CAI?",
       "options": [
-        "85% of ankle injuries are sprains, and 85% of sprains involve lateral structures",
-        "50% of ankle injuries are sprains, and 60% involve medial structures",
-        "40% of ankle injuries are sprains, and 90% involve the syndesmosis",
-        "70% of ankle injuries are sprains, and 50% involve lateral structures"
-      ],
-      "answer": 0,
-      "exp": "Slide 9 states that ankle sprains account for 85% of ankle injuries, and 85% of sprains involve the lateral structures.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which lateral ankle ligament is most frequently injured in an inversion-plantarflexion sprain, and what is its primary biomechanical function?",
-      "options": [
-        "Posterior talofibular ligament (PTFL); resists dorsiflexion",
-        "Calcaneofibular ligament (CFL); resists eversion",
-        "Anterior talofibular ligament (ATFL); resists plantarflexion-inversion stress and forward translation of the talus",
-        "Anterior inferior tibiofibular ligament (AITFL); compresses the subtalar joint"
-      ],
-      "answer": 2,
-      "exp": "Slide 13 states that the ATFL is the most frequently damaged lateral ankle ligament; it is the primary restraint to plantarflexion-inversion stress and prevents forward translation of the talus.",
-      "isTreatment": false
-    },
-    {
-      "q": "What are the two main anatomical reasons why lateral ankle sprains are much more common than medial (deltoid) ankle sprains?",
-      "options": [
-        "The medial malleolus is longer than the lateral malleolus, and the deltoid ligament has three separate thin bands",
-        "The talus is narrower anteriorly, and the Achilles tendon pulls the foot into eversion",
-        "The fibula carries more body weight than the tibia, and the peroneals are always stronger than the invertors",
-        "The lateral malleolus is more distal than the medial malleolus, and the LCL is divided into three separate ligaments whereas the MCL (deltoid) is one strong bundle"
-      ],
-      "answer": 3,
-      "exp": "Slide 17 explains that lateral sprains predominate because (1) the lateral malleolus extends more distally than the medial malleolus, and (2) the LCL consists of three separate ligaments whereas the deltoid ligament is a single strong bundle.",
-      "isTreatment": false
-    },
-    {
-      "q": "Approximately what percentage of lateral ankle sprains progress to chronic ankle instability (CAI), characterized by persistent pain, recurrent sprains, and giving way?",
-      "options": [
-        "10%",
-        "40%",
-        "75%",
-        "90%"
+        "50% sprains, 50% lateral, 10% CAI",
+        "85% of ankle injuries are sprains, 85% are lateral, and 40% develop Chronic Ankle Instability (CAI)",
+        "95% sprains, 60% medial, 20% CAI",
+        "40% sprains, 85% syndesmotic, 85% CAI"
       ],
       "answer": 1,
-      "exp": "Slide 14 states that 40% of lateral ankle sprains develop chronic ankle instability (CAI), which also increases the risk of articular cartilage degeneration and ankle osteoarthritis.",
+      "exp": "Slides 9 & 14: Ankle sprains = 85% of ankle injuries (85% lateral, 25% of sports injuries), and 40% of lateral sprains develop CAI.",
+      "oral": true,
+      "slides": "Sl. 9, 14",
       "isTreatment": false
     },
     {
-      "q": "A Maisonneuve fracture associated with a severe medial/eversion injury consists of which three components?",
+      "q": "Which lateral ankle ligament is most frequently injured in an inversion-plantarflexion sprain, and what is its main function?",
       "options": [
-        "Distal tibia fracture, ATFL rupture, and 5th metatarsal base avulsion",
-        "Navicular fracture, CFL tear, and Achilles tendon rupture",
-        "Proximal third fibula spiral fracture, distal tibiofibular syndesmosis/interosseous membrane tear, and medial injury (deltoid tear or medial malleolus fracture)",
-        "Calcaneal stress fracture, PTFL tear, and peroneal tendon dislocation"
-      ],
-      "answer": 2,
-      "exp": "Slide 16 defines a Maisonneuve fracture as (1) a spiral fracture of the proximal third of the fibula, (2) a tear of the distal tibiofibular syndesmosis and interosseous membrane, and (3) a deltoid ligament tear or medial malleolus fracture.",
-      "isTreatment": false
-    },
-    {
-      "q": "In a syndesmotic (high ankle) sprain, what is the typical mechanism of injury and recovery timeframe compared with a lateral ankle sprain?",
-      "options": [
-        "Inversion with plantarflexion; heals twice as fast as a lateral sprain",
-        "Pure dorsiflexion without rotation; heals in 1–2 weeks",
-        "Sudden knee valgus; heals in the same time as Grade I lateral sprain",
-        "Forced external rotation of the foot (often with eversion/dorsiflexion); takes about twice as long to recover as a lateral sprain"
-      ],
-      "answer": 3,
-      "exp": "Slides 18–19 state that syndesmotic ligaments are maximally stressed in dorsiflexion with forced external rotation (often with eversion), starting with AITFL disruption, and take twice as long to recover as lateral sprains.",
-      "isTreatment": false
-    },
-    {
-      "q": "When is it recommended to perform special ligamentous stress tests after an acute ankle sprain to obtain a more accurate diagnosis?",
-      "options": [
-        "4–7 days post-injury, after initial swelling and pain settle",
-        "Immediately on the field before swelling begins",
-        "Only after 6 weeks of cast immobilization",
-        "Never; only MRI should be used"
-      ],
-      "answer": 0,
-      "exp": "Slide 23 recommends performing special tests 4–7 days post-acute injury so initial swelling and pain can settle, allowing a more accurate diagnosis.",
-      "isTreatment": false
-    },
-    {
-      "q": "How is the Kleiger (external rotation stress) test adjusted to selectively stress the deltoid ligament versus the distal tibiofibular syndesmosis?",
-      "options": [
-        "Plantarflexion for syndesmosis; eversion for deltoid",
-        "Neutral ankle position for deltoid; dorsiflexion for syndesmosis",
-        "Dorsiflexion for deltoid; neutral position for syndesmosis",
-        "Inversion for deltoid; mid-calf squeeze for syndesmosis"
+        "PTFL — resists dorsiflexion",
+        "ATFL — primary restraint to PF-inversion stress and stops forward translation of the talus",
+        "Deltoid ligament — resists varus stress",
+        "CFL — resists eversion"
       ],
       "answer": 1,
-      "exp": "Slide 25 states that in the Kleiger (external rotation stress) test, placing the ankle in neutral stresses the deltoid ligament, whereas placing it in dorsiflexion stresses the syndesmosis.",
+      "exp": "Slide 13: ATFL is the most frequently damaged lateral ligament; it resists PF-inversion stress and stops forward talar translation.",
+      "oral": true,
+      "slides": "Sl. 13",
       "isTreatment": false
     },
     {
-      "q": "Which of the following is NOT one of the Ottawa Ankle and Foot Rules criteria indicating the need for an X-ray?",
+      "q": "What are the two anatomical reasons lateral ankle sprains are more common than medial sprains (Slide 17)?",
       "options": [
-        "Inability to bear weight immediately after injury or walk 4 steps in the emergency department",
-        "Bone tenderness at the tip of the lateral or medial malleolus",
-        "Bone tenderness at the base of the 5th metatarsal or navicular region",
-        "Presence of mild ecchymosis with full pain-free weight-bearing"
+        "Medial malleolus is longer and deltoid has 3 separate weak bands",
+        "Lateral malleolus is more distal than medial malleolus, AND LCL has 3 separate ligaments vs MCL as 1 strong bundle",
+        "Peroneal muscles are stronger than tibialis posterior",
+        "Talus is narrower anteriorly than posteriorly"
+      ],
+      "answer": 1,
+      "exp": "Slide 17: Lateral malleolus is more distal + LCL is 3 separate ligaments vs 1 strong deltoid bundle -> ankle resists valgus more than varus.",
+      "oral": true,
+      "slides": "Sl. 17",
+      "isTreatment": false
+    },
+    {
+      "q": "Which three components define a Maisonneuve fracture associated with a medial/eversion injury (Slide 16)?",
+      "options": [
+        "5th MT base fx, ATFL tear, and peroneal tendon subluxation",
+        "Spiral fracture of proximal 1/3 fibula, tear of distal tibiofibular syndesmosis & interosseous membrane, and deltoid tear or medial malleolus fracture",
+        "Lateral malleolus tip avulsion, CFL tear, and talar dome osteochondral lesion",
+        "Calcaneal spur, Achilles tear, and navicular fracture"
+      ],
+      "answer": 1,
+      "exp": "Slide 16: Maisonneuve = (1) proximal 1/3 fibula spiral fx + (2) distal syndesmosis & IOM tear + (3) deltoid tear or medial malleolus fx.",
+      "oral": true,
+      "slides": "Sl. 16",
+      "isTreatment": false
+    },
+    {
+      "q": "In a syndesmotic (high ankle) sprain, what position places maximal tension on the syndesmosis and how long is recovery compared to a lateral sprain?",
+      "options": [
+        "Plantarflexion + inversion; half the recovery time",
+        "Full dorsiflexion with forced external rotation (+ eversion), tearing AITFL first; takes TWICE as long to recover",
+        "Neutral ankle with varus stress; same recovery time",
+        "Full plantarflexion + internal rotation; heals in 1 week"
+      ],
+      "answer": 1,
+      "exp": "Slides 18–19: Full dorsiflexion wedges the wide anterior talus into the mortise; forced ER (+ eversion) tears AITFL first; takes twice as long to heal as a lateral sprain.",
+      "oral": true,
+      "slides": "Sl. 18–19",
+      "isTreatment": false
+    },
+    {
+      "q": "When is the optimal time to perform ankle ligament special tests after an acute sprain (Slide 23)?",
+      "options": [
+        "Within 10 minutes",
+        "4–7 days post-acute injury",
+        "After 6 weeks",
+        "Only after 3 months"
+      ],
+      "answer": 1,
+      "exp": "Slide 23: Special tests are best performed 4–7 days post-injury to allow initial swelling and pain to settle for an accurate diagnosis.",
+      "oral": true,
+      "slides": "Sl. 23",
+      "isTreatment": false
+    },
+    {
+      "q": "How is the Kleiger (External Rotation Stress) Test positioned to stress the Deltoid ligament vs the Syndesmosis (Slide 25)?",
+      "options": [
+        "Dorsiflexion = Deltoid; Neutral = Syndesmosis",
+        "Neutral = Deltoid ligament; Dorsiflexion = Distal tibiofibular syndesmosis",
+        "Plantarflexion = Syndesmosis; Inversion = Deltoid",
+        "It only tests the ATFL"
+      ],
+      "answer": 1,
+      "exp": "Slide 25: Place ankle in NEUTRAL to stress the deltoid ligament, and in DORSIFLEXION to stress the syndesmosis.",
+      "oral": true,
+      "slides": "Sl. 25",
+      "isTreatment": false
+    },
+    {
+      "q": "Which test is described on Slide 26 as a 'self-administered' version of the Squeeze Test for high ankle sprain?",
+      "options": [
+        "Anterior Drawer test",
+        "Crossed-Leg test",
+        "Valgus stress test",
+        "Varus stress test"
+      ],
+      "answer": 1,
+      "exp": "Slide 26: The Crossed-Leg test is a self-administered squeeze test — patient rests affected mid-tibia on opposite knee and pushes gently down on the medial knee to elicit syndesmosis pain.",
+      "oral": true,
+      "slides": "Sl. 26",
+      "isTreatment": false
+    },
+    {
+      "q": "Which of the following is NOT an Ottawa Ankle and Foot Rules criterion for ordering an X-ray (Slide 27)?",
+      "options": [
+        "Inability to walk 4 steps in the emergency department",
+        "Bone tenderness at the base of the 5th metatarsal or navicular",
+        "Tenderness at the tip of the lateral or medial malleolus",
+        "Presence of bruising or swelling over the anterior talofibular ligament alone"
       ],
       "answer": 3,
-      "exp": "Slide 27 lists malleolar pain, inability to bear weight immediately/walk 4 steps in the ED, and bone tenderness at the base of the 5th metatarsal, tip of lateral/medial malleolus, or navicular region as Ottawa criteria—not mild ecchymosis with full weight-bearing.",
+      "exp": "Slide 27: Ottawa rules specify malleolar pain, inability to WB immediately or walk 4 steps in ED, and bone tenderness at malleolar tips, 5th MT base, or navicular — not isolated soft-tissue bruising.",
+      "oral": true,
+      "slides": "Sl. 27",
       "isTreatment": false
     },
     {
@@ -607,7 +676,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Slides 44–45 note that restricted posterior glide of the talus limits dorsiflexion, and an anterior positional fault of the distal fibula is commonly seen—treated with posterior/upward distal fibula mobilization and posterior talar glide.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec18_dina": [
@@ -621,7 +691,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Slide 7 explains that because articular cartilage lacks vasculature and innervation, pain arises from non-cartilaginous structures such as the capsule, synovium, subchondral bone, ligaments, and periarticular muscles.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which knee compartments are most severely affected by osteoarthritis, and what classic deformity results from medial compartment wear?",
@@ -633,7 +704,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Slide 10 states that OA affects the medial tibiofemoral and patellofemoral joints more severely than the lateral compartment, leading to a varus ('bowlegged') deformity as bone wears medially.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How much extra compressive load does every single pound of body weight gain add across the knee joint?",
@@ -645,7 +717,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Slide 12 states that every pound of weight gained adds 3 to 4 pounds of extra weight on the knees, in addition to increasing pro-inflammatory cytokines such as leptin and CRP.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is the 'gelling phenomenon' in knee osteoarthritis, and how long does morning stiffness typically last?",
@@ -657,7 +730,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Slide 13 defines the gelling phenomenon as stiffness after inactivity that resolves within minutes (~15 min) of moving the joint, with OA morning stiffness lasting no longer than 30 minutes.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is 'quadriceps activation failure' (arthrogenic muscle inhibition) in patients with knee osteoarthritis?",
@@ -669,7 +743,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Slide 36 describes quadriceps activation failure (arthrogenic muscle inhibition) as a neuromuscular mechanism in which pain prevents the muscle from contracting efficiently despite the patient trying.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How does the lecture define 'neurogenic acceleration of osteoarthrosis'?",
@@ -681,7 +756,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Slide 38 defines neurogenic acceleration of osteoarthrosis as reduced proprioceptive afferent input combined with joint instability accelerating joint degeneration in older adults.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which of the following is NOT listed as a classic X-ray/MRI feature of knee osteoarthritis?",
@@ -693,7 +769,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Slide 16 lists cartilage loss/fibrillation, narrowed joint space, subchondral sclerosis and eburnation, osteophytes, and subchondral cysts as classic imaging features of OA.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "In which hand should a patient with unilateral knee osteoarthritis hold a cane to effectively unload the affected knee?",
@@ -705,7 +782,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Slide 24 specifies that a cane should be held in the hand contralateral to the affected limb and moved together with the affected limb to effectively unload the knee.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "How does a lateral wedge insole biomechanically unload the medial compartment in medial knee OA?",
@@ -717,7 +795,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Slide 28 explains that lateral wedge inserts produce a valgus calcaneus, moving the GRF vector toward the knee center, which lowers the knee adduction moment (KAM) and unloads the medial compartment.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Why is hip abductor strengthening considered just as important as quadriceps strengthening in medial compartment knee OA?",
@@ -729,56 +808,121 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Slide 36 states that strong hip abductors reduce contralateral pelvic drop during single-leg stance, shortening the GRF moment arm at the knee and thereby reducing knee adduction moment and medial compartment loading.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec15_dina": [
     {
-      "q": "Which epidemiological statement accurately describes frozen shoulder (adhesive capsulitis)?",
+      "q": "Which epidemiological statement accurately matches Slide 3 for Frozen Shoulder?",
       "options": [
-        "It occurs mainly in adults under 30 and is more common in men",
-        "It affects 2%–5% of adults aged 40–70, with a 6%–17% risk of contralateral recurrence within 5 years",
-        "Recurrence in the same shoulder is far more common than bilateral involvement",
-        "It shows a strong genetic predisposition and favors the dominant arm"
+        "Affects 20–30% of adolescents with strong genetic predisposition",
+        "Affects 2–5% of adults aged 40–70, more in women & diabetes/thyroid disease, bilateral in 10–40%, contralateral recurrence 6–17% in 5 yrs",
+        "Recurs frequently in the same shoulder and spares the non-dominant arm",
+        "Affects men 4× more often than women"
       ],
       "answer": 1,
-      "exp": "Frozen shoulder affects approximately 2%–5% of adults aged 40–70, more commonly in women and patients with diabetes or thyroid disease. Bilateral involvement occurs in 10%–40% of cases, contralateral recurrence is 6%–17% within 5 years, and same-shoulder recurrence is rare.",
+      "exp": "Slide 3: 2–5% of adults aged 40–70, higher in women/diabetes/thyroid, no genetic predisposition, non-dominant slightly more affected, contralateral recurrence 6–17% within 5 yrs, same-side rare, bilateral 10–40%.",
+      "oral": true,
+      "slides": "Sl. 3",
       "isTreatment": false
     },
     {
-      "q": "Which structure forms the roof of the rotator cuff interval (RCI) and restricts external rotation with the arm at the side?",
+      "q": "Which structure roofs the Rotator Cuff Interval (RCI), and what ROM loss results from RCI imbrication (Slides 6–7)?",
       "options": [
-        "Superior glenohumeral ligament",
-        "Long head of the biceps tendon",
-        "Inferior glenohumeral ligament",
-        "Coracohumeral ligament"
+        "Inferior glenohumeral ligament; 50% loss of abduction",
+        "Coracohumeral ligament; 50% loss of external rotation with the arm at the side",
+        "Transverse humeral ligament; 50% loss of internal rotation",
+        "Acromioclavicular ligament; 50% loss of flexion"
       ],
-      "answer": 3,
-      "exp": "The rotator cuff interval is the triangular space between the subscapularis, supraspinatus, and coracoid base, roofed by the coracohumeral ligament (CHL). It contains the long head of the biceps tendon and SGHL, and imbrication of the RCI causes a 50% loss of external rotation at the side.",
+      "answer": 1,
+      "exp": "Slides 6–7: RCI is roofed by the coracohumeral ligament (contains LHB tendon & SGHL), and imbrication causes a 50% loss of ER with the arm at the side.",
+      "oral": true,
+      "slides": "Sl. 6–7",
       "isTreatment": false
     },
     {
-      "q": "Capsular fibrosis in adhesive capsulitis most notably causes adhesions of the anteroinferior capsule folds, resulting in:",
+      "q": "In Slide 8, adhesions of the redundant anteroinferior capsular folds cause which anatomical finding, and how long is the natural course?",
       "options": [
-        "Obliteration of the axillary recess and reduced joint volume",
-        "Excessive synovial fluid accumulation and joint effusion",
-        "Superior rupture of the rotator cuff tendons",
-        "Bony ankylosis of the glenohumeral joint"
+        "Enlargement of the axillary recess; natural course 2–4 weeks",
+        "Obliteration of the axillary recess and reduced joint volume; natural course 12–42 months",
+        "Calcification of the coracoid process; natural course 6–8 weeks",
+        "Rupture of the long head of biceps; natural course 5 years"
+      ],
+      "answer": 1,
+      "exp": "Slide 8: Anteroinferior fold adhesions obliterate the axillary recess, reduce joint volume/synovial fluid, and the natural course takes 12–42 months.",
+      "oral": true,
+      "slides": "Sl. 8",
+      "isTreatment": false
+    },
+    {
+      "q": "In which phase of Adhesive Capsulitis does rest pain start to subside while progressive stiffness in a capsular pattern dominates (Slide 11)?",
+      "options": [
+        "Acute / Freezing / Painful phase",
+        "Adhesive / Frozen / Stiffening phase",
+        "Resolution / Thawing phase",
+        "Pre-inflammatory phase"
+      ],
+      "answer": 1,
+      "exp": "Slide 11: In the Adhesive/Frozen/Stiffening phase, pain starts to subside (apparent only at extremes) while progressive capsular-pattern stiffness develops.",
+      "oral": true,
+      "slides": "Sl. 11",
+      "isTreatment": false
+    },
+    {
+      "q": "How does Glenohumeral Osteoarthritis (OA) differ from Adhesive Capsulitis on Slide 19?",
+      "options": [
+        "OA limits PROM severely while sparing flexion",
+        "In OA, PROM is not limited and FLEXION is the most limited motion (whereas flexion is least affected in adhesive capsulitis)",
+        "OA always shows a positive coracoid pain test",
+        "OA follows a strict capsular pattern unlike adhesive capsulitis"
+      ],
+      "answer": 1,
+      "exp": "Slide 19: In OA, PROM is not limited and flexion is most limited — whereas flexion is the least affected motion in adhesive capsulitis.",
+      "oral": true,
+      "slides": "Sl. 19",
+      "isTreatment": false
+    },
+    {
+      "q": "Which clinical sign on Slide 20 points toward a Posterior Shoulder Dislocation rather than Frozen Shoulder?",
+      "options": [
+        "Inability to fully supinate the arm while flexing the shoulder (after a traumatic event)",
+        "Increased ROM under anesthesia",
+        "Pain only over the lateral epicondyle",
+        "Normal PROM with pain at extremes"
       ],
       "answer": 0,
-      "exp": "As the anterior capsule tightens and the redundant anteroinferior folds adhere to one another and the humeral neck, the axillary recess is obliterated, joint volume decreases, and synovial fluid becomes minimal.",
+      "exp": "Slide 20: Posterior dislocation follows trauma, and inability to fully supinate the arm while flexing the shoulder should make the clinician suspect it.",
+      "oral": true,
+      "slides": "Sl. 20",
       "isTreatment": false
     },
     {
-      "q": "A patient with adhesive capsulitis reports that their rest and night pain are starting to subside, but they now have progressive stiffness in a capsular pattern with pain only at extremes of motion. Which phase are they in?",
+      "q": "When is the Coracoid Pain Test considered positive for True Adhesive Capsulitis (Slide 21)?",
       "options": [
-        "Acute (freezing/painful) phase",
-        "Resolution (thawing) phase",
-        "Adhesive (frozen/stiffening) phase",
-        "Pre-clinical latent phase"
+        "Any tenderness over the AC joint ≥1/10",
+        "VAS pain score ≥3 points HIGHER on pressure over the coracoid area compared with the AC joint and anterolateral subacromial area",
+        "VAS score <3 over the coracoid",
+        "Pain only during active overhead elevation"
       ],
-      "answer": 2,
-      "exp": "The adhesive (frozen/stiffening) phase is characterized by subsiding rest pain, pain appearing only at end-range, and progressive loss of glenohumeral motion in the capsular pattern.",
+      "answer": 1,
+      "exp": "Slide 21: Positive when VAS pain is ≥3 points higher on deep palpation over the coracoid area compared with the AC joint and anterolateral subacromial area.",
+      "oral": true,
+      "slides": "Sl. 21",
+      "isTreatment": false
+    },
+    {
+      "q": "In the 7-step Spencer Technique (Slides 53–54), what are Step 1 and Step 7?",
+      "options": [
+        "Step 1: Abduction with IR; Step 7: Circumduction with compression",
+        "Step 1: Shoulder extension with elbow flexion; Step 7: Distraction in abduction with arm extended (inferior glide with scooping)",
+        "Step 1: Shoulder flexion with elbow flexion; Step 7: Posterior glide in 90° flexion",
+        "Step 1: Circumduction with distraction; Step 7: Active resisted ER"
+      ],
+      "answer": 1,
+      "exp": "Slides 53–54: Step 1 = shoulder extension with elbow flexion; Step 7 = distraction in abduction with arm extended (inferior glide with scooping movement).",
+      "oral": true,
+      "slides": "Sl. 53–54",
       "isTreatment": false
     },
     {
@@ -791,55 +935,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "In the glenohumeral capsular pattern of restriction, lateral (external) rotation is most severely limited, followed by abduction, with a lesser limitation in medial (internal) rotation.",
-      "isTreatment": false
-    },
-    {
-      "q": "How does glenohumeral osteoarthritis (OA) typically differ from adhesive capsulitis on physical examination?",
-      "options": [
-        "OA follows a stricter capsular pattern with normal radiographs",
-        "OA causes complete loss of external rotation while sparing flexion",
-        "OA restricts active ROM only during sleep",
-        "OA shows greatest limitation in flexion (least affected in frozen shoulder) and lacks the classic PROM restriction pattern"
-      ],
-      "answer": 3,
-      "exp": "In the lecture's differential diagnosis, OA presents with the greatest limitation in shoulder flexion (the least affected motion in adhesive capsulitis), and radiography rules out osseous pathology.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which clinical finding should make the clinician suspect a locked posterior shoulder dislocation rather than frozen shoulder?",
-      "options": [
-        "Pain on deep palpation of the coracoid process",
-        "History of trauma and inability to fully supinate the arm while flexing the shoulder",
-        "Gradual onset of night pain in a patient with diabetes",
-        "Positive Apley's scratch test reaching behind the back"
-      ],
-      "answer": 1,
-      "exp": "Unlike idiopathic frozen shoulder, posterior dislocation is linked to a specific traumatic event; inability to fully supinate the arm while flexing the shoulder is a key clinical clue to suspect posterior dislocation.",
-      "isTreatment": false
-    },
-    {
-      "q": "To help differentiate true from pseudo adhesive capsulitis, when is the coracoid pain test considered positive?",
-      "options": [
-        "Pain is felt only over the acromioclavicular joint during resisted abduction",
-        "VAS pain over the subacromial space exceeds the coracoid score by at least 2 points",
-        "VAS pain on deep pressure over the coracoid area is at least 3 points higher than over the AC joint and anterolateral subacromial area",
-        "Pain decreases immediately during deep palpation of the coracoid process"
-      ],
-      "answer": 2,
-      "exp": "The coracoid pain test is positive when deep pressure over the coracoid process (directly over the RCI) elicits a VAS score ≥3 points higher than pressure over the AC joint and anterolateral subacromial area.",
-      "isTreatment": false
-    },
-    {
-      "q": "In the 7-step Spencer technique for frozen shoulder, which movements correspond to Step 1 and Step 7?",
-      "options": [
-        "Step 1: circumduction with compression; Step 7: circumduction with distraction",
-        "Step 1: shoulder flexion with elbow extension; Step 7: shoulder abduction with internal rotation",
-        "Step 1: shoulder extension with elbow flexion; Step 7: distraction in abduction with arm extended",
-        "Step 1: abduction and external rotation; Step 7: horizontal adduction across the chest"
-      ],
-      "answer": 2,
-      "exp": "Step 1 of the Spencer technique is shoulder extension with elbow flexion, and Step 7 is distraction in abduction with the arm extended (inferior glide with a scooping movement) to stretch tissue and pump fluid.",
-      "isTreatment": true
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Based on the capsular constraint mechanism, which humeral head glide is more effective and less irritating than anterior glide for improving external rotation in adhesive capsulitis?",
@@ -851,7 +948,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Roubal et al. demonstrated that posteriorly directed glide mobilization is more effective than anterior glide for restoring external rotation in adhesive capsulitis because tight capsular tension, rather than joint geometry alone, dictates humeral head translation.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec04_sahar": [
@@ -865,7 +963,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "About 30% of hip arthritis patients have mild acetabular dysplasia (shallow socket), 30% have a retroverted socket, and 30% have unknown cause. Passive internal rotation reproduces pain, and rotation is usually restricted first.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Why is a displaced intracapsular femoral neck fracture considered an orthopedic urgency?",
@@ -877,7 +976,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "The primary blood supply to the femoral head—the medial femoral circumflex artery—runs along the femoral neck. Displacement can tear or compress it, leading to avascular necrosis (bone death) or nonunion.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How does a hemiarthroplasty differ from a total hip replacement (THR), and which implant constraint classification carries dislocation risk until 6 weeks post-op?",
@@ -889,7 +989,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "THR replaces both the femoral head and acetabular surface, whereas hemiarthroplasty replaces only the femoral head. Unconstrained implants permit free anatomical motion and are prone to dislocation until 6 weeks post-op.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which statement correctly compares cemented and cementless (press-fit) total hip implants?",
@@ -901,7 +1002,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Cemented fixation is strongest immediately after curing, whereas cementless (bony ingrowth) fixation is weakest immediately after insertion and requires avoiding micromotion for at least 6 weeks.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Why do most orthopedic surgeons routinely prescribe DVT prophylaxis following total hip arthroplasty?",
@@ -913,7 +1015,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Complications of THR include aseptic loosening, infection, DVT, heterotopic bone formation, UTIs, dislocations, and neurological deficits. More than 50% of patients develop DVT without prophylaxis.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which set of movements must be avoided following a posterior approach total hip arthroplasty?",
@@ -925,7 +1028,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Posterior approach precautions forbid flexing the hip past 90°, rotating the hip inward (internal rotation), adducting past neutral (crossing legs), or combining these motions.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Following a direct anterior approach (DAA) THA, which precaution applies specifically when the patient lies flat in bed?",
@@ -937,7 +1041,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Anterior approach precautions prohibit hip extension behind the body, external rotation, bridging, and lying on the stomach; when lying flat on the back, the hip should remain flexed at least 30°.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What are the typical initial weight-bearing orders comparing cemented versus bony-ingrowth (cementless) THR?",
@@ -949,7 +1054,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "With cemented THRs, patients are immediately weight-bearing as tolerated (WBAT). With bony-ingrowth (cementless) THRs, patients are toe-touch weight-bearing (~10% of normal body weight) for about 6 weeks before advancing to WBAT.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Which postoperative guideline regarding driving, TED hose, and incision care is correct after THA?",
@@ -961,7 +1067,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Patients must not drive for 6 weeks (or until off pain medication and walking without a cane), should wear TED hose during waking hours for 6 weeks, have staples removed at 10–14 days, and begin scar massage once Steri-strips are removed at ~21 days.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "In Phase 3 (weeks 7 to 3 months) of the THA protocol, which cardio activity is specifically prohibited?",
@@ -973,7 +1080,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Phase 3 allows elliptical, outdoor/track walking, aquatic exercise, and cycling for cardiovascular fitness, but explicitly forbids treadmill walking due to compression on the new joint.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec03_dina": [
@@ -987,7 +1095,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Lateral epicondylitis (lateral elbow tendinopathy) is typically tendinosis/degeneration rather than inflammation. Only 5%–10% of cases relate to tennis; it affects 1%–3% of the population (ages 35–50), equally in both sexes.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which muscle is primarily affected in lateral epicondylitis, and in what position is it under the greatest strain?",
@@ -999,7 +1108,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "The ECRB is the most commonly affected muscle in lateral epicondylitis. It is stretched over the radial head and under greatest strain when contracting with the elbow extended, forearm pronated, and wrist flexed and ulnarly deviated.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How is Cozen's test performed to evaluate lateral epicondylitis?",
@@ -1011,7 +1121,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Cozen's test (resisted wrist extension test) places the patient's forearm in pronation, wrist in radial deviation, and hand fisted while the clinician resists wrist extension; sharp lateral epicondyle pain indicates a positive test.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What maneuver defines a positive Mill's tennis elbow test?",
@@ -1023,7 +1134,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Mill's test stretches the common extensor tendon by passively extending the elbow while maintaining forearm pronation and wrist flexion; sharp pain at the lateral epicondyle is positive.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Maudsley's test (resisted middle finger extension) specifically implicates which muscle that shares a common tendon with the ECRB?",
@@ -1035,7 +1147,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "A positive Maudsley's test produces lateral epicondyle pain with resisted middle finger extension, indicating involvement of the extensor digitorum communis, which shares a common tendon with the ECRB.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "In the chair lift test for lateral epicondylitis, the patient attempts to lift the back of a chair using:",
@@ -1047,7 +1160,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "In the chair lift test, the patient stands behind a chair and tries to lift its back using a three-finger pinch (thumb, index, and middle fingers) with the elbow fully extended; pain at the lateral epicondyle is positive.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How does a counter-force brace (epicondylar strap) help relieve symptoms of lateral epicondylitis?",
@@ -1059,7 +1173,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "The counter-force brace is applied distal to the ECRB origin. It provides compression that limits full muscular expansion and creates a secondary origin, reducing contractile force on the true origin at the lateral epicondyle.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Which protocol correctly describes Cyriax physiotherapy for lateral epicondylitis?",
@@ -1071,7 +1186,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Cyriax physiotherapy combines DTF at the lesion for 10 minutes (until an analgesic/numbing effect is achieved) followed in sequence by Mill's HVLA manipulation (at end of elbow extension with full wrist flexion), 3 times weekly for 4 weeks.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Which muscles are primarily involved in medial epicondylitis (golfer's elbow), and how does its incidence compare to lateral epicondylitis?",
@@ -1083,7 +1199,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Medial epicondylitis affects the common flexor origin—primarily pronator teres and flexor carpi radialis. Lateral epicondylitis occurs much more frequently, at a 4:1 to 7:1 ratio over medial.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How is the active resistance test for medial epicondylitis positioned?",
@@ -1095,238 +1212,207 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "For the active resistance test for medial epicondylitis, the patient resists wrist flexion while the elbow is extended and the forearm is fully supinated.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     }
   ],
   "lec18_sahar": [
     {
-      "q": "Which statement correctly distinguishes the anatomical axis from the mechanical axis of a long bone, and what is the gold standard imaging tool?",
+      "q": "What is the gold-standard imaging study to evaluate lower limb mechanical alignment (Slides 7–8)?",
       "options": [
-        "Mechanical axis is curved in the femur; measured on non-weight-bearing supine X-rays",
-        "Anatomic axis is the mid-diaphyseal line; mechanical axis connects proximal and distal joint centers, measured on a full-length standing AP radiograph",
-        "Both axes are identical in the frontal plane and require MRI for routine measurement",
-        "Mechanical axis connects the greater trochanter to the lateral malleolus on a lateral X-ray"
+        "Non-weight-bearing lateral knee X-ray",
+        "Full-length AP weight-bearing standing radiograph of the entire lower limb",
+        "Supine pelvic CT scan",
+        "Diagnostic ultrasound of the hip"
       ],
       "answer": 1,
-      "exp": "The anatomic axis is the mid-diaphyseal line (curved sagittally in the femur), whereas the mechanical axis is always a straight line connecting the proximal and distal joint centers, best measured on a full-length standing AP radiograph.",
+      "exp": "Slides 7–8: The AP full-length standing (weight-bearing) radiograph of the entire lower limb is mandatory to evaluate the hip–knee–ankle mechanical axis.",
+      "oral": true,
+      "slides": "Sl. 7–8",
       "isTreatment": false
     },
     {
-      "q": "Which set of normal adult lower-limb joint orientation values matches the lecture summary table?",
+      "q": "Which femoral angle of inclination defines Coxa Vara versus Coxa Valga (Slides 17–19)?",
       "options": [
-        "NSA 125°–131°, mLDFA 87.5°±2.5°, MPTA 85°–90°, anatomic tibiofemoral angle ~6° valgus",
-        "NSA 110°–115°, mLDFA 75°, MPTA 95°, anatomic tibiofemoral angle ~6° varus",
-        "NSA 140°–150°, mLDFA 95°, MPTA 75°, anatomic tibiofemoral angle ~0° neutral",
-        "NSA 125°–131°, mLDFA 79°–83°, MPTA 70°–75°, anatomic tibiofemoral angle ~12° valgus"
-      ],
-      "answer": 0,
-      "exp": "Normal values include neck-shaft angle (NSA) 125°–131°, mechanical lateral distal femoral angle (mLDFA) 87.5°±2.5° (aLDFA 79°–83°), medial proximal tibial angle (MPTA) 85°–90°, and anatomic tibiofemoral angle ~6° valgus.",
-      "isTreatment": false
-    },
-    {
-      "q": "What defines coxa vara on the femoral angle of inclination, and what clinical effects does it produce?",
-      "options": [
-        "Angle >135°; causes limb lengthening and excessive abduction",
-        "Normal angle ~126°; only affects the sagittal plane during sitting",
-        "Angle of 15° anterior projection; causes out-toeing",
-        "Reduced angle (<120°, severe <90°); causes mild limb shortening and limits passive hip abduction"
-      ],
-      "answer": 3,
-      "exp": "The normal angle of inclination averages 126° (125°–135°). A reduction (coxa vara, <120°, severe <90°) causes mild shortening of the lower limb and limits passive hip abduction.",
-      "isTreatment": false
-    },
-    {
-      "q": "Normal femoral neck anteversion is approximately 15° relative to the femoral condyles. How does a patient typically compensate for excessive anteversion during walking?",
-      "options": [
-        "Compensatory external rotation (out-toeing)",
-        "Fixed knee hyperextension (genu recurvatum)",
-        "Compensatory internal rotation (in-toeing)",
-        "Forefoot supination and high-arched foot (pes cavus)"
-      ],
-      "answer": 2,
-      "exp": "Patients with excessive femoral anteversion (>15°) often internally rotate the hip (in-toeing) to optimize femoral head congruity in the acetabulum, whereas retroversion (<15°) leads to compensatory external rotation (out-toeing).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which sitting posture is characteristically preferred by children with internal femoral torsion, and what are the three most common causes of in-toeing?",
-      "options": [
-        "W-sitting; metatarsus adductus, internal tibial torsion, and internal femoral torsion",
-        "Tailor (cross-legged) sitting; pes cavus, hallux valgus, and coxa valga",
-        "Kneeling; clubfoot, vertical talus, and tarsal coalition",
-        "Side-sitting; genu valgum, external tibial torsion, and retroversion"
-      ],
-      "answer": 0,
-      "exp": "Children with internal femoral torsion commonly prefer W-sitting. The three most common causes of in-toeing are metatarsus adductus, internal tibial torsion, and internal femoral torsion.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which clinical distance threshold indicates significant genu varum versus genu valgum?",
-      "options": [
-        "Intercondylar >2 cm for genu valgum; intermalleolar >3 cm for genu varum",
-        "Intercondylar distance >~6 cm suggests genu varum; intermalleolar distance >8–10 cm suggests genu valgum",
-        "Intercondylar >12 cm suggests genu valgum; intermalleolar >15 cm suggests genu recurvatum",
-        "Both deformities are clinically significant when the gap exceeds 1 cm"
+        "Coxa Vara >135°; Coxa Valga <120°",
+        "Coxa Vara <120°; Coxa Valga >135°",
+        "Coxa Vara <90° only; Coxa Valga >110°",
+        "Normal angle is 90°"
       ],
       "answer": 1,
-      "exp": "With medial malleoli touching, an intercondylar gap >~6 cm (handbreadth) suggests genu varum (loading medial compartment). With knees touching, an intermalleolar gap >8–10 cm flags significant genu valgum (loading lateral compartment and PFJ).",
+      "exp": "Slides 17–19: Coxa Vara is a decreased neck-shaft angle (<120°), while Coxa Valga is an increased angle (>135°).",
+      "oral": true,
+      "slides": "Sl. 17–19",
       "isTreatment": false
     },
     {
-      "q": "What are the typical normal Q-angle values for adult men and women in knee extension?",
+      "q": "What is the normal femoral torsion (anteversion) angle, and what gait/sitting pattern accompanies excessive internal femoral torsion (Slides 22–26)?",
       "options": [
-        "Men ~6°, women ~9°",
-        "Men ~20°, women ~28°",
-        "Men ~17°, women ~12°",
-        "Men ~12° (<18°), women ~17° (<22°)"
-      ],
-      "answer": 3,
-      "exp": "A typical Q angle is 12° in men (should be <18° in extension, <8° at 90° flexion) and 17° in women (should be <22° in extension, <9° at 90° flexion).",
-      "isTreatment": false
-    },
-    {
-      "q": "Genu recurvatum is defined as knee hyperextension beyond 10° of neutral. What is the primary cause of more severe cases?",
-      "options": [
-        "Isolated weakness of the quadriceps femoris alone",
-        "Shortening of the gastrocnemius-soleus from ankle dorsiflexion contracture only",
-        "A chronic, overpowering net knee extensor torque (e.g., quadriceps spasticity and/or knee flexor paralysis) that overstretches posterior structures",
-        "A medial collateral ligament avulsion fracture"
-      ],
-      "answer": 2,
-      "exp": "While mild recurvatum may reflect generalized posterior laxity, severe genu recurvatum is primarily driven by a chronic overpowering net knee extensor torque (from poor postural control, quad spasticity, or hamstring paralysis) overstretching the posterior capsule and flexors.",
-      "isTreatment": false
-    },
-    {
-      "q": "How is flexible pes planus (flatfoot) clinically differentiated from rigid flatfoot (e.g., tarsal coalition)?",
-      "options": [
-        "Flexible flatfoot has a normal arch while standing that collapses on toe-walking",
-        "Flexible flatfoot reconstitutes its medial arch on toe-walking, hallux dorsiflexion, or foot hanging, whereas rigid flatfoot shows no arch correction",
-        "Rigid flatfoot always corrects completely with passive hallux dorsiflexion",
-        "Flexible flatfoot shows a Meary's angle greater than 30°"
-      ],
-      "answer": 1,
-      "exp": "In flexible pes planus, the arch flattens with weight-bearing but reconstitutes with toe standing (hindfoot shifts from valgus to varus), hallux dorsiflexion, or non-weight-bearing hanging. Rigid flatfoot shows no correction due to limited subtalar motion.",
-      "isTreatment": false
-    },
-    {
-      "q": "In hallux valgus (bunion), what two bony displacements occur together, and which imaging study is standard?",
-      "options": [
-        "Big toe drifts toward the second toe (valgus) while the first metatarsal shifts outward away from other bones; weight-bearing X-rays are standard",
-        "Big toe drifts medially while the first metatarsal shifts laterally; non-weight-bearing X-rays are preferred",
-        "Fifth toe drifts toward the fourth toe; MRI is mandatory for diagnosis",
-        "Big toe shifts dorsally with a collapsed talar dome; CT scan is standard"
+        "Normal ~15° anteversion; excessive anteversion causes in-toeing and W-sitting",
+        "Normal ~45° anteversion; excessive anteversion causes out-toeing",
+        "Normal 0°; retroversion causes W-sitting",
+        "Normal 30° retroversion; causes genu recurvatum"
       ],
       "answer": 0,
-      "exp": "In hallux valgus, the big toe drifts laterally toward the second toe while the first metatarsal moves away from the other metatarsals. Weight-bearing X-rays are standard because non-weight-bearing films underestimate the deformity.",
+      "exp": "Slides 22–26: Normal femoral anteversion is ~15°; excessive internal femoral torsion produces in-toeing and characteristic W-sitting.",
+      "oral": true,
+      "slides": "Sl. 22–26",
+      "isTreatment": false
+    },
+    {
+      "q": "How are Genu Valgum and Genu Varum clinically quantified using distance measurements (Slides 38–39)?",
+      "options": [
+        "Genu Valgum = Intercondylar Distance (ICD); Genu Varum = Intermalleolar Distance (IMD)",
+        "Genu Valgum = Intermalleolar Distance (IMD, knees touching); Genu Varum = Intercondylar Distance (ICD, medial malleoli touching)",
+        "Both are measured with Meary's angle",
+        "Both are measured with the Risser sign"
+      ],
+      "answer": 1,
+      "exp": "Slides 38–39: IMD (gap between medial malleoli when knees touch) measures Genu Valgum; ICD (gap between femoral condyles when medial malleoli touch) measures Genu Varum.",
+      "oral": true,
+      "slides": "Sl. 38–39",
+      "isTreatment": false
+    },
+    {
+      "q": "What is the upper normative Q-angle threshold cited for women on Slide 37?",
+      "options": [
+        "Less than 10°",
+        "Less than 22°",
+        "Greater than 35°",
+        "Exactly 30°"
+      ],
+      "answer": 1,
+      "exp": "Slide 37: In women, the Q-angle should be less than 22°.",
+      "oral": true,
+      "slides": "Sl. 37",
+      "isTreatment": false
+    },
+    {
+      "q": "What is Meary's angle on a lateral weight-bearing foot radiograph (Slide 56)?",
+      "options": [
+        "Angle between tibia and fibula",
+        "Angle between the longitudinal mid-talar axis and the longitudinal 1st metatarsal axis",
+        "Angle between calcaneus and 5th metatarsal",
+        "Angle between ASIS and patella"
+      ],
+      "answer": 1,
+      "exp": "Slide 56: Meary's angle is formed between the longitudinal mid-talar axis and the longitudinal 1st metatarsal axis.",
+      "oral": true,
+      "slides": "Sl. 56",
+      "isTreatment": false
+    },
+    {
+      "q": "How is Flexible Pes Planus (Flatfoot) differentiated from Rigid Flatfoot during clinical examination (Slide 71)?",
+      "options": [
+        "Flexible flatfoot has no arch even when feet hang non-weight-bearing",
+        "In flexible flatfoot, arches are visible when non-weight-bearing (hanging) and flatten when standing; rigid flatfoot stays flat even non-WB",
+        "Rigid flatfoot only occurs in infants",
+        "Flexible flatfoot is always caused by hallux valgus"
+      ],
+      "answer": 1,
+      "exp": "Slide 71: Flexible flatfoot displays visible arches when hanging/non-WB that disappear on weight-bearing, whereas rigid flatfoot remains flat non-WB.",
+      "oral": true,
+      "slides": "Sl. 71",
+      "isTreatment": false
+    },
+    {
+      "q": "Which two bony displacements occur together in Hallux Valgus (Bunion), and what is the standard diagnostic imaging (Slides 89, 92)?",
+      "options": [
+        "Big toe drifts medially + 1st metatarsal shifts laterally; MRI",
+        "Big toe drifts laterally toward 2nd toe (valgus) + 1st metatarsal shifts medially; weight-bearing foot X-rays",
+        "5th toe drifts medially + talus rotates; CT scan",
+        "Calcaneus tilts posteriorly; ultrasound"
+      ],
+      "answer": 1,
+      "exp": "Slides 89 & 92: In hallux valgus, the big toe drifts laterally toward the 2nd toe while the 1st metatarsal shifts medially; weight-bearing X-rays are the standard diagnostic imaging.",
+      "oral": true,
+      "slides": "Sl. 89, 92",
       "isTreatment": false
     }
   ],
   "lec20_sahar": [
     {
-      "q": "During normal sacroiliac joint biomechanics, when do nutation and counter-nutation occur?",
+      "q": "At what decade of life does natural sacroiliac joint degeneration begin according to Slide 10?",
       "options": [
-        "Nutation occurs with lumbosacral flexion; counter-nutation with extension",
-        "Both occur strictly in the transverse plane during isolated knee flexion",
-        "Nutation occurs with lumbosacral extension (sacral base moves forward, apex backward); counter-nutation with flexion (base backward, apex forward)",
-        "Nutation occurs only in ankylosing spondylitis"
-      ],
-      "answer": 2,
-      "exp": "Nutation occurs with lumbosacral extension—the superior sacrum moves forward while the inferior part rotates backward. Counter-nutation occurs with lumbosacral flexion, moving the superior sacrum backward and inferior forward.",
-      "isTreatment": false
-    },
-    {
-      "q": "Approximately how much rotation and translation normally occur at the sacroiliac joint?",
-      "options": [
-        "Less than 4° of rotation and 2 mm of translation",
-        "15°–20° of rotation and 10 mm of translation",
-        "30° of rotation and 5 mm of translation",
-        "Zero motion after age 10"
-      ],
-      "answer": 0,
-      "exp": "Normal SI joint movement is very small—typically less than 4° of rotation and 2 mm of translation—with most pelvic motion occurring at the hips or lumbar spine.",
-      "isTreatment": false
-    },
-    {
-      "q": "How do SI joint stability and degeneration change across the lifespan?",
-      "options": [
-        "Stability relies purely on bones in teens and purely on ligaments in the 80s",
-        "Degeneration begins only after age 70 and progresses faster in men",
-        "Nulliparous women experience faster SIJ degeneration than parous women",
-        "Early adulthood stability is mainly ligamentous; with aging, bony interlockings increase stability, motion decreases, and degeneration progresses faster in women (especially parous)"
-      ],
-      "answer": 3,
-      "exp": "In late teens/early adulthood, strong ligaments provide primary stability. With age, bony ridges/interlockings enhance stability while mobility markedly declines (minimal by the 8th decade). Degeneration begins in the 20s and progresses faster in women, especially parous women.",
-      "isTreatment": false
-    },
-    {
-      "q": "An estimated what percentage of patients reporting low back pain may have sacroiliitis or SI joint dysfunction?",
-      "options": [
-        "1%–3%",
-        "10%–25%",
-        "45%–60%",
-        "75%–90%"
+        "In childhood",
+        "In the 20s, progressing with age",
+        "Only after age 65",
+        "Never degenerates"
       ],
       "answer": 1,
-      "exp": "Although exact prevalence is uncertain, an estimated 10% to 25% of individuals reporting low back pain may have sacroiliitis or SI joint dysfunction.",
+      "exp": "Slide 10: SI joint degeneration begins in the 20s and progresses with age.",
+      "oral": true,
+      "slides": "Sl. 10",
       "isTreatment": false
     },
     {
-      "q": "What is the most frequent direct cause of SI joint dysfunction, and which systemic inflammatory condition always affects the SI joints?",
+      "q": "What is listed on Slide 13 as the MOST FREQUENT cause of Sacroiliac Joint Dysfunction?",
       "options": [
-        "Sedentary desk work; osteoarthritis",
-        "Cervical disc herniation; fibromyalgia",
-        "Direct trauma to the hip (e.g., fall/slip); ankylosing spondylitis",
-        "Flatfoot; carpal tunnel syndrome"
-      ],
-      "answer": 2,
-      "exp": "The most frequent cause of SIJD is direct trauma to the hip (such as falling from a height or slipping downstairs). Among systemic inflammatory conditions, ankylosing spondylitis always affects the SI joints and can lead to fusion.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which symptom profile is characteristic of sacroiliac joint dysfunction (SIJD)?",
-      "options": [
-        "Unilateral low back pain over the posterior bony prominence, morning stiffness relieved by movement and worse with rest, aggravated by lying on the painful side or stair climbing",
-        "Bilateral pain strictly below the knee relieved completely by prolonged sitting",
-        "Night pain relieved by lying directly on the affected SI joint",
-        "Painless stiffness that worsens rapidly with walking"
-      ],
-      "answer": 0,
-      "exp": "SIJD typically presents with unilateral pain over the posterior pelvic bony prominence, early morning stiffness relieved by movement/worse with rest, disturbed sleep when turning over, and increased pain lying on the painful side, climbing stairs, or getting out of a car.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which procedure is considered the most accurate (definitive) diagnostic test to confirm the SI joint as the source of pain?",
-      "options": [
-        "Standard AP lumbar radiograph",
-        "Bone scan alone",
-        "FABER test alone",
-        "Image-guided (X-ray) intra-articular SI joint injection of anesthetic (lidocaine) with steroid (cortisone)"
-      ],
-      "answer": 3,
-      "exp": "An X-ray-guided intra-articular injection of lidocaine (Xylocaine) with cortisone is the most accurate method to confirm SIJD: significant pain relief confirms the SI joint as the pain origin while also providing therapeutic relief.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which cluster of structures/conditions is assessed by Yeoman's test?",
-      "options": [
-        "Hamstring length and posterior sacroiliac ligament only",
-        "SIJD, anterior sacroiliac ligament stress, lumbar facet joint pathology, and hip flexor tightness",
-        "Gluteus medius strength and labral tear",
-        "Tibial torsion and subtalar joint mobility"
+        "Upper extremity fracture",
+        "Direct trauma to the hip/pelvis (e.g., falling from a height or slipping downstairs)",
+        "Cervical spondylosis",
+        "Plantar fasciitis"
       ],
       "answer": 1,
-      "exp": "Per the lecture slide, Yeoman's test is used to assess sacroiliac joint dysfunction, anterior sacroiliac ligament stress, lumbar facet joint pathology, and hip flexor tightness.",
+      "exp": "Slide 13: The most frequent cause of SIJD is direct trauma such as falling from a height or slipping downstairs.",
+      "oral": true,
+      "slides": "Sl. 13",
       "isTreatment": false
     },
     {
-      "q": "How is the FAIR test (for piriformis syndrome, a differential for buttock/sciatic pain) performed?",
+      "q": "Where is pain from Sacroiliac Joint Dysfunction most characteristically felt (Slides 9, 14)?",
       "options": [
-        "Side-lying on the unaffected side with top hip and knee bent to 90°; examiner adducts and internally rotates the hip while stabilizing the pelvis",
-        "Supine with knee extended and hip passively abducted and externally rotated",
-        "Prone with knee flexed to 90° and passive hip extension",
-        "Seated with active knee extension and ankle plantarflexion"
+        "Midline thoracic spine",
+        "Over the bony prominence (PSIS) on one side of the low back, often with groin/buttock pain (non-discogenic)",
+        "Bilateral distal toes only",
+        "Over the radial styloid"
       ],
-      "answer": 0,
-      "exp": "In the FAIR test (Flexion, Adduction, Internal Rotation), the patient lies on the unaffected side with the top hip and knee flexed 90°; the examiner adducts and internally rotates the hip to stretch the piriformis and compress the sciatic nerve.",
+      "answer": 1,
+      "exp": "Slides 9 & 14: SIJD causes non-discogenic unilateral pain over the bony prominence of the low back with possible buttock/groin referral.",
+      "oral": true,
+      "slides": "Sl. 9, 14",
+      "isTreatment": false
+    },
+    {
+      "q": "When imaging is inconclusive, what is the MOST ACCURATE (definitive) diagnostic test to confirm SIJD (Slide 16)?",
+      "options": [
+        "Plain AP X-ray",
+        "Diagnostic SI joint injection",
+        "Scoliometer",
+        "Surface EMG"
+      ],
+      "answer": 1,
+      "exp": "Slide 16: A diagnostic SI joint injection is the most accurate way to confirm SI joint dysfunction when imaging is inconclusive.",
+      "oral": true,
+      "slides": "Sl. 16",
+      "isTreatment": false
+    },
+    {
+      "q": "What two things does Yeoman's Test specifically evaluate (Slide 18)?",
+      "options": [
+        "ACL tear and medial meniscus",
+        "Sacroiliac joint dysfunction and anterior sacroiliac ligament stress",
+        "Piriformis tightness and gluteus medius weakness",
+        "Lumbar spondylolysis"
+      ],
+      "answer": 1,
+      "exp": "Slide 18: Yeoman's test assesses sacroiliac joint dysfunction and anterior sacroiliac ligament stress.",
+      "oral": true,
+      "slides": "Sl. 18",
+      "isTreatment": false
+    },
+    {
+      "q": "What does the acronym FAIR stand for in the special test for Piriformis Syndrome (Slide 34)?",
+      "options": [
+        "Flexion, Abduction, Internal Rotation",
+        "Flexion, Adduction, Internal Rotation",
+        "Flexion, Adduction, Inversion, Rotation",
+        "Full Active Isometric Resistance"
+      ],
+      "answer": 1,
+      "exp": "Slide 34: FAIR stands for Flexion, Adduction, Internal Rotation of the hip to provoke sciatic compression by the piriformis.",
+      "oral": true,
+      "slides": "Sl. 34",
       "isTreatment": false
     },
     {
@@ -1339,20 +1425,135 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Management includes an SI belt to stabilize the joints, trigger point release holding sustained pressure for ~30–50 seconds, heat packs, and keeping moving—prolonged rest causes stiffening and worsens symptoms.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec05_dina": [
     {
-      "q": "Which genetic marker and epidemiological profile are associated with rheumatoid arthritis (RA)?",
+      "q": "What duration of morning joint stiffness is classically listed as a key clinical manifestation of Rheumatoid Arthritis?",
       "options": [
-        "HLA-B27 exclusively; affects men 5× more than women starting after age 65",
-        "HLA-DR4 and shared epitope on HLA-DRB1; affects 2–3× more women than men, 0.5%–1% worldwide, peak age 30–50",
-        "No genetic component; affects 10% of the global population equally across sexes",
-        "BRCA1 mutation; strictly limited to the DIP joints of the hands"
+        "Less than 15 minutes",
+        "At least 1 hour (or after inactivity)",
+        "Exactly 5 minutes after waking",
+        "Only in the evening after walking"
       ],
       "answer": 1,
-      "exp": "HLA genes account for ~30% of heritable RA risk, notably HLA-DR4 and the shared epitope on HLA-DRB1. RA affects 0.5%–1% of the population, is 2–3× more common in women, and peaks between ages 30 and 50.",
+      "exp": "Slide 9: Morning joint stiffness lasting for at least one hour (or after periods of inactivity) is a hallmark manifestation of RA.",
+      "oral": true,
+      "slides": "Sl. 9",
+      "isTreatment": false
+    },
+    {
+      "q": "Where do subcutaneous or periosteal rheumatoid nodules most commonly occur?",
+      "options": [
+        "Plantar arch of the foot",
+        "Over pressure points, most commonly the elbows",
+        "Anterior neck over the thyroid",
+        "Over the lumbar spinous processes"
+      ],
+      "answer": 1,
+      "exp": "Slide 10: Rheumatoid nodules are firm subcutaneous or periosteal lumps over pressure points, most commonly the elbows.",
+      "oral": true,
+      "slides": "Sl. 10",
+      "isTreatment": false
+    },
+    {
+      "q": "What percentage of RA patients have cervical spine involvement, and which level is most prone to instability?",
+      "options": [
+        "10–20% at C6–C7",
+        "30–40% at C4–C5",
+        "80–90% between C1 and C2 (atlantoaxial instability from ligamentous laxity)",
+        "5% at C7–T1"
+      ],
+      "answer": 2,
+      "exp": "Slide 11: 80–90% of RA patients have cervical spine involvement, typically causing C1–C2 instability from ligamentous laxity (headache, finger tingling).",
+      "oral": true,
+      "slides": "Sl. 11",
+      "isTreatment": false
+    },
+    {
+      "q": "What are the Rheumatoid Factor (RF) positivity rates in early (first 6 months) vs established RA?",
+      "options": [
+        "10% early, 30% established",
+        "45% in first 6 months, 85% in established disease (high early titer = bad sign)",
+        "95% in first 6 months, 40% in established disease",
+        "100% specific and always positive from day 1"
+      ],
+      "answer": 1,
+      "exp": "Slide 11: RF is positive in 45% in the first 6 months and 85% in established disease; it is not specific for RA, and a high early titer is a poor prognostic sign.",
+      "oral": true,
+      "slides": "Sl. 11",
+      "isTreatment": false
+    },
+    {
+      "q": "Which X-ray findings are characteristic of EARLY vs LATE Rheumatoid Arthritis?",
+      "options": [
+        "Early: bony erosions & subluxation; Late: soft tissue swelling only",
+        "Early: juxta-articular osteopenia, soft tissue swelling, and joint space loss; Late: bony erosions and subluxation",
+        "Early: osteophytes & subchondral sclerosis; Late: normal joint space",
+        "Early: syndesmophytes; Late: bamboo spine"
+      ],
+      "answer": 1,
+      "exp": "Slide 12: Early RA X-rays may be normal or show juxta-articular osteopenia, soft tissue swelling, and loss of joint space; late RA shows bony erosions and subluxation.",
+      "oral": true,
+      "slides": "Sl. 12",
+      "isTreatment": false
+    },
+    {
+      "q": "Which hand deformity is the MOST COMMON in RA yet causes surprisingly little functional disability?",
+      "options": [
+        "Boutonnière deformity",
+        "Swan-neck deformity",
+        "Ulnar deviation at the MCP joints",
+        "Isolated DIP flexion deformity"
+      ],
+      "answer": 2,
+      "exp": "Slide 14: Ulnar deviation at the MCP joints is the most common RA deformity and causes surprisingly little functional disability, unlike late boutonnière and swan-neck deformities.",
+      "oral": true,
+      "slides": "Sl. 14",
+      "isTreatment": false
+    },
+    {
+      "q": "Which pairing accurately defines Boutonnière versus Swan-Neck deformity in RA?",
+      "options": [
+        "Boutonnière = PIP flexion + DIP extension; Swan-neck = PIP extension + DIP flexion",
+        "Boutonnière = PIP extension + DIP flexion; Swan-neck = PIP flexion + DIP extension",
+        "Boutonnière = MCP hyperextension + PIP flexion; Swan-neck = MCP flexion only",
+        "Both involve isolated DIP joint destruction"
+      ],
+      "answer": 0,
+      "exp": "Slide 14: Boutonnière = flexion at PIP and extension at DIP; Swan-neck = extension at PIP and flexion at DIP.",
+      "oral": true,
+      "slides": "Sl. 14",
+      "isTreatment": false
+    },
+    {
+      "q": "What is the typical triad describing the classic Rheumatoid Arthritis knee deformity?",
+      "options": [
+        "Hyperextension, varus, and internal rotation",
+        "Flexion, valgus, and external rotation (often with subtalar eversion & forefoot pronation)",
+        "Extension, varus, and forefoot supination",
+        "Flexion, varus, and internal rotation"
+      ],
+      "answer": 1,
+      "exp": "Slide 15: The typical RA knee deformity is flexion, valgus, and external rotation, often combined with subtalar eversion and increased forefoot pronation.",
+      "oral": true,
+      "slides": "Sl. 15",
+      "isTreatment": false
+    },
+    {
+      "q": "According to Slide 20 (Differential Diagnosis), how does tissue progression in RA differ from Osteoarthritis (OA)?",
+      "options": [
+        "RA progresses Cartilage → Synovium in old large joints; OA progresses Synovium → Cartilage",
+        "RA affects young small joints (autoimmune, Synovium → Cartilage); OA affects old large joints (degenerative, Cartilage → Synovium)",
+        "Both are autoimmune diseases starting in the synovium",
+        "RA is degenerative and spares the synovial membrane"
+      ],
+      "answer": 1,
+      "exp": "Slide 20: RA = young, small joints, autoimmune, synovial inflammation (Synovium → Cartilage); OA = old age, large joints, degenerative, cartilage degeneration (Cartilage → Synovium).",
+      "oral": true,
+      "slides": "Sl. 20",
       "isTreatment": false
     },
     {
@@ -1365,106 +1566,67 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Autoimmune attack thickens the synovium into a tumor-like mass called 'pannus,' which destroys articular cartilage and subchondral bone, causing bony erosions and early juxta-articular osteopenia (first 6–12 months).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which classic cluster of clinical features supports the diagnosis of rheumatoid arthritis?",
-      "options": [
-        "Morning stiffness ≥1 hour, symmetric swelling of ≥3 joints (typically wrists, MCP, PIP), and rheumatoid nodules at pressure points (commonly elbows)",
-        "Morning stiffness <15 minutes, asymmetric single-knee swelling, and isolated DIP Heberden's nodes",
-        "Brief stiffness only after heavy lifting with no systemic fatigue or nodules",
-        "Acute single great-toe redness resolving completely in 24 hours"
-      ],
-      "answer": 0,
-      "exp": "Hallmark features include morning stiffness ≥1 hour, simultaneous swelling of ≥3 joints (symmetric polyarthritis typically involving wrists, MCP, and PIP joints), and firm subcutaneous rheumatoid nodules at pressure points like the elbows.",
-      "isTreatment": false
-    },
-    {
-      "q": "Cervical spine involvement occurs in 80%–90% of RA patients. At which level does ligamentous laxity most commonly cause dangerous instability?",
-      "options": [
-        "C6–C7",
-        "C4–C5",
-        "C1–C2 (atlantoaxial)",
-        "T1–T2"
-      ],
-      "answer": 2,
-      "exp": "In 80%–90% of RA patients, ligamentous laxity affects the cervical spine—usually causing instability between C1 and C2 (atlantoaxial joint), which can lead to headache, pain, and tingling in the fingers.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which statement accurately describes rheumatoid factor (RF) and anti-CCP (ACPA) testing in RA?",
-      "options": [
-        "A positive RF is 100% specific and confirms RA on its own",
-        "RF is positive in 45% in the first 6 months and 85% in established disease (not specific for RA); anti-CCP is found in ~50% of early arthritis",
-        "Anti-CCP is never detectable in early RA",
-        "ESR and CRP are typically abnormally low during active RA flares"
-      ],
-      "answer": 1,
-      "exp": "RF is positive in 45% of patients during the first 6 months and 85% in established disease, but it is not specific for RA (high early titer is a bad sign). Anti-CCP/ACPA antibodies appear in ~50% of early arthritis.",
-      "isTreatment": false
-    },
-    {
-      "q": "How do early X-ray and MRI findings compare in rheumatoid arthritis?",
-      "options": [
-        "Early X-ray may be normal or show juxta-articular osteopenia/soft tissue swelling (erosions appear late); MRI detects subtle soft-tissue changes before X-ray",
-        "X-ray always shows severe bony erosions before symptoms begin",
-        "MRI cannot visualize soft tissue or synovial inflammation",
-        "X-ray shows only osteophytes without joint-space narrowing in late RA"
-      ],
-      "answer": 0,
-      "exp": "Early radiographs may show no changes or only juxta-articular osteopenia and soft tissue swelling; bony erosions and subluxation are later features. MRI is much more sensitive for early soft-tissue changes prior to X-ray.",
-      "isTreatment": false
-    },
-    {
-      "q": "In the hands, which joints are most frequently involved in RA, and when are the DIP joints affected?",
-      "options": [
-        "DIP joints are the earliest and most severely involved; MCP joints are spared",
-        "Only the carpometacarpal joint of the thumb is affected",
-        "DIP joints are always affected symmetrically before PIP swelling appears",
-        "MCP, PIP, and thumb IP joints are most frequently involved; DIP joints are affected only with coexisting MCP or PIP disease"
-      ],
-      "answer": 3,
-      "exp": "In RA hands, the MCP, PIP, and thumb IP joints are most frequently involved. The DIP joints are affected only in the presence of coexisting MCP or PIP disease.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which pairing of classic RA hand deformities is correct?",
-      "options": [
-        "Boutonnière: PIP extension + DIP flexion; Swan neck: PIP flexion + DIP extension",
-        "Ulnar deviation at MCPs is rare and always causes total loss of grip",
-        "Ulnar deviation at MCPs is the most common deformity (surprisingly little disability); Boutonnière = PIP flexion + DIP extension; Swan neck = PIP extension + DIP flexion",
-        "Trigger finger is caused by extensor tendon rupture at the wrist"
-      ],
-      "answer": 2,
-      "exp": "Ulnar deviation at the MCP joints is the most common RA deformity and causes surprisingly little functional disability. Late deformities—Boutonnière (PIP flexion, DIP extension) and swan neck (PIP extension, DIP flexion)—markedly impair grip.",
-      "isTreatment": false
-    },
-    {
-      "q": "Among the 20% of RA patients whose initial involvement is in the foot, where do 80% begin, and what is the typical RA knee deformity?",
-      "options": [
-        "Hindfoot (calcaneus); knee extension, varus, and internal rotation",
-        "Forefoot (hallux valgus, dropped metatarsal heads, hammer/claw toes); knee flexion, valgus, and external rotation",
-        "Midfoot (cuboid); knee recurvatum and varus",
-        "Ankle mortise exclusively; isolated knee hyperextension"
-      ],
-      "answer": 1,
-      "exp": "For 80% of patients with initial foot involvement, problems begin in the forefoot (hallux valgus, dropped metatarsal heads, hammer/claw toes). The typical RA knee deformity is flexion, valgus, and external rotation.",
-      "isTreatment": false
-    },
-    {
-      "q": "Why is cryotherapy preferred over heat during an acute inflammatory RA flare?",
-      "options": [
-        "Normal intra-articular temperature is 25°C and heat drops it to 20°C",
-        "Heat completely stops collagenase production inside inflamed joints",
-        "Ice permanently reverses existing bony erosions in 48 hours",
-        "Intra-articular temperature rises from 33°C to 36°C in RA, accelerating cartilage-destroying enzymes (e.g., collagenase); at ≤30°C their effect is negligible"
-      ],
-      "answer": 3,
-      "exp": "Normal intra-articular temperature is 33°C, rising up to 36°C in inflamed RA joints. Higher temperatures increase destructive enzymes such as collagenase, elastase, hyaluronidase, and protease, whereas at ≤30°C their activity is negligibly small.",
-      "isTreatment": true
+      "isTreatment": false,
+      "oral": false
     }
   ],
   "lec10_dina": [
+    {
+      "q": "According to Slide 35 (AS vs RA), which skeletal distribution and usual onset site characterize Ankylosing Spondylitis (AS)?",
+      "options": [
+        "Peripheral joints starting in the hands and wrists",
+        "Axial skeleton beginning mostly in the sacroiliac (SI) joint",
+        "Peripheral joints beginning in the elbows and ankles",
+        "Cervical spine only with subcutaneous nodules"
+      ],
+      "answer": 1,
+      "exp": "Slide 35: AS affects the axial skeleton and begins mostly with the sacroiliac joint, whereas RA affects peripheral joints (hand, ankle, elbow, shoulder).",
+      "oral": true,
+      "slides": "Sl. 35",
+      "isTreatment": false
+    },
+    {
+      "q": "According to Slide 35, which connective tissue is primarily affected in AS versus RA?",
+      "options": [
+        "AS = loose connective tissue (synovial membrane); RA = dense connective tissue",
+        "AS = dense connective tissue (ligament, subchondral bone, cartilage) with secondary synovitis; RA = loose connective tissue (synovial membrane → synovitis)",
+        "Both exclusively target loose connective tissue",
+        "Neither involves synovitis"
+      ],
+      "answer": 1,
+      "exp": "Slide 35: AS targets dense connective tissue (ligament, subchondral bone, cartilage) with secondary synovitis; RA targets loose connective tissue (synovial membrane → synovitis).",
+      "oral": true,
+      "slides": "Sl. 35",
+      "isTreatment": false
+    },
+    {
+      "q": "How does spinal involvement differ between AS and RA on Slide 35?",
+      "options": [
+        "AS involves the cervical spine only; RA involves the total spine",
+        "AS has total spinal involvement; RA involves the cervical spine only",
+        "Neither condition affects the spine",
+        "AS affects only the lumbar spine; RA affects the SI joint"
+      ],
+      "answer": 1,
+      "exp": "Slide 35: AS causes total spinal involvement, whereas RA involves the cervical spine only.",
+      "oral": true,
+      "slides": "Sl. 35",
+      "isTreatment": false
+    },
+    {
+      "q": "Which combination of nodules, structural outcome, and sex predominance matches Ankylosing Spondylitis (AS) on Slide 35?",
+      "options": [
+        "Nodules present, local joint destruction & instability, females more affected",
+        "No nodules, gross fixed deformity, males more affected",
+        "Nodules present, gross fixed deformity, females more affected",
+        "No nodules, local joint instability, equal sex ratio"
+      ],
+      "answer": 1,
+      "exp": "Slide 35: AS has no nodules, produces gross fixed deformity, and affects males more; RA has nodules, causes local joint destruction & instability, and affects females more.",
+      "oral": true,
+      "slides": "Sl. 35",
+      "isTreatment": false
+    },
     {
       "q": "Over 90% of patients with ankylosing spondylitis (AS) carry which genetic marker?",
       "options": [
@@ -1475,7 +1637,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Although the exact cause of AS is unknown, over 90% of patients possess the HLA-B27 (Human Leucocyte Antigen) gene.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which pathological process is the characteristic feature of AS involving inflammation where ligaments attach to bone?",
@@ -1487,7 +1650,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Enthesopathy is an inflammatory reaction at the enthesis—the zone of ligamentous attachment to bone—and is the characteristic feature of AS, commonly in the spine and pelvis.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What radiographic hallmark results from marginal syndesmophyte bridging and ossification of spinal ligaments in advanced AS?",
@@ -1499,43 +1663,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Ossification of the anterior and posterior longitudinal ligaments and other spinal ligaments fuses the vertebrae together, producing a 'bamboo spine' (also called Poker's back).",
-      "isTreatment": false
-    },
-    {
-      "q": "Based on the AS vs. Rheumatoid Arthritis (RA) comparison, which pattern of joint and spinal involvement is characteristic of AS?",
-      "options": [
-        "Peripheral small joints first; cervical spine only",
-        "Symmetric hand/elbow onset; loose connective tissue only",
-        "Local joint destruction and instability; nodules present",
-        "Axial skeleton beginning at the SI joint; total spinal involvement"
-      ],
-      "answer": 3,
-      "exp": "Unlike RA (which starts in peripheral joints like the hands/ankles/elbows/shoulders and affects only the cervical spine), AS affects the axial skeleton, starts mostly at the sacroiliac joint, and causes total spinal involvement.",
-      "isTreatment": false
-    },
-    {
-      "q": "Compared with rheumatoid arthritis (RA), which of the following statements is TRUE regarding ankylosing spondylitis (AS)?",
-      "options": [
-        "AS lacks subcutaneous nodules and causes gross fixed deformity",
-        "AS predominantly affects females in a 3:1 ratio",
-        "AS primarily targets loose connective tissue (synovial membrane)",
-        "AS causes local joint destruction with marked instability"
-      ],
-      "answer": 0,
-      "exp": "Slide 35 contrasts AS (dense connective tissue, no nodules, gross fixed deformity, male predominance) with RA (loose connective tissue/synovial membrane, nodules, local joint destruction and instability, female predominance).",
-      "isTreatment": false
-    },
-    {
-      "q": "According to the lecture slides, extra-articular eye involvement occurs in approximately 25% of AS patients, listed as:",
-      "options": [
-        "Glaucoma",
-        "Conjunctivitis",
-        "Cataracts",
-        "Macular degeneration"
-      ],
-      "answer": 1,
-      "exp": "AS can variably involve the eyes, skin, cardiac, and intestinal systems; the lecture notes eye disease occurs in about 25% of patients as conjunctivitis.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which chest wall excursion measurement is listed as a potential indicator of decreased axial skeleton mobility in AS?",
@@ -1547,7 +1676,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Decreased chest expansion causes intermittent breathing difficulties in AS, and a chest wall excursion of less than 2 cm can indicate AS and reduced axial mobility.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which clinical test assesses cervical flexion deformity by measuring the distance between the wall behind the patient and the occiput?",
@@ -1559,7 +1689,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Both assess cervical flexion deformity, but the Flèche test measures from the wall behind to the occiput, whereas the tragus-to-wall test measures to the tragus of the ear.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which breathing exercise is specifically highlighted as very useful in AS to increase lung vital capacity and thoracic mobility?",
@@ -1571,7 +1702,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Along with apical, diaphragmatic, lateral costal, and deep breathing exercises, ballooning exercise is noted as very useful in AS to increase vital capacity and thoracic mobility.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "What is the recommended sleeping position and mattress setup for a patient with AS to help prevent flexion deformity?",
@@ -1583,7 +1715,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Sleeping prone or supine on a firm mattress with a thin or no pillow keeps the spine in an extended position rather than flexion.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec07_sahar": [
@@ -1597,7 +1730,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Knee kinematics are governed by three main factors: articular geometry, ligamentous balance, and muscular tension.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "During the screw-home mechanism in open-chain terminal knee extension (final 30°), what automatic rotation occurs?",
@@ -1609,7 +1743,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "During the final 30° of open-chain extension, the larger medial femoral condyle continues to glide while the lateral side stops, causing roughly 15° of external tibial rotation to lock the knee.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which muscle initiates knee flexion by 'unlocking' the extended knee?",
@@ -1621,7 +1756,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "The popliteus muscle unlocks the knee as flexion begins by externally rotating the femur on the fixed tibia (closed chain) or internally rotating the tibia on the femur (open chain).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is the most common indication for primary total knee replacement (TKR), accounting for over 95% of procedures?",
@@ -1633,7 +1769,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Advanced osteoarthritis—involving cartilage loss and bone-on-bone changes—is the most common indication for TKR, accounting for over 95% of procedures.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which of the following is an ABSOLUTE contraindication for total knee arthroplasty (TKA)?",
@@ -1645,7 +1782,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Active infection (joint, local tissue, or bacteremia), severe medical instability, non-joint pain source, and active DVT/PE are absolute contraindications; high BMI, uncontrolled diabetes, and poor skin condition are relative/modifiable.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which statement accurately describes a semiconstrained total knee prosthesis?",
@@ -1657,7 +1795,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "An unconstrained prosthesis aims to preserve the PCL, a semiconstrained design is necessary when the PCL is removed or damaged, and a constrained (hinged) prosthesis is reserved for very unstable knees or revisions.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "In total knee replacement implants, what material is typically used for the tibial insert (bearing) sitting between the metal components?",
@@ -1669,7 +1808,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "The tibial insert (bearing) is a durable medical-grade polyethylene spacer that sits between the metal femoral component and tibial baseplate to act as a shock absorber.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Why must patients AVOID placing a pillow directly behind the knee when lying down or sitting after TKR?",
@@ -1681,7 +1821,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Placing a pillow directly behind the knee can cause a permanent bend (flexion contracture); pillows or a towel roll should instead be placed under the calf or ankle to keep the leg straight.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "What is the correct sequence when a post-TKR patient goes UPSTAIRS?",
@@ -1693,7 +1834,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "When ascending stairs, the nonoperative (good) leg leads first, followed by the operative leg, and lastly the crutches or cane. Descending reverses the order.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Which of the following is included in the TKR hospital discharge criteria?",
@@ -1705,116 +1847,93 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Discharge criteria include safe ambulation without an assistive device, independent stairs and HEP, normal ADLs, and achieving at least 110° active knee flexion with full knee extension.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec21_sahar": [
     {
-      "q": "'Runner's knee' is a general umbrella term used to describe anterior/lateral knee pain caused by all of the following conditions EXCEPT:",
+      "q": "'Runner's Knee' is an umbrella term encompassing which three conditions?",
       "options": [
-        "Patellar tendinitis",
-        "Osgood-Schlatter disease",
-        "Chondromalacia patellae",
-        "Iliotibial band syndrome (ITBS)"
+        "ACL tear, PCL tear, and meniscal tear",
+        "PFPS, Chondromalacia Patella, and Iliotibial Band Syndrome (ITBS)",
+        "Osgood-Schlatter, Genu Varum, and Baker's cyst",
+        "Plantar fasciitis, Achilles tendinitis, and heel spur"
       ],
       "answer": 1,
-      "exp": "Slide 6 defines Runner's Knee as a general term describing pain caused by PFPS, chondromalacia patellae, and ITBS—not Osgood-Schlatter disease.",
+      "exp": "Slides 6–8 & 44: Runner's knee is a general term covering PFPS, Chondromalacia Patella, and ITBS.",
+      "oral": true,
+      "slides": "Sl. 6–8",
       "isTreatment": false
     },
     {
-      "q": "During squatting, patellofemoral joint reaction force can reach approximately how many times body weight?",
+      "q": "In the Modified Outerbridge Classification of Chondromalacia Patella (Slide 35), what distinguishes Grade 3 from Grade 4?",
       "options": [
-        "Up to 7× body weight",
-        "Up to 2× body weight",
-        "Up to 3× body weight",
-        "Up to 12× body weight"
-      ],
-      "answer": 0,
-      "exp": "Biomechanically, patellofemoral joint reaction force reaches 2–3× body weight when descending stairs and up to 7× body weight during squatting.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which structures serve as the PRIMARY passive restraints preventing lateral subluxation of the patella?",
-      "options": [
-        "Lateral retinaculum and iliotibial band",
-        "ACL, PCL, and meniscus",
-        "Quadriceps tendon and gastrocnemius",
-        "Medial patellofemoral ligament, medial patellomeniscal ligament, and medial retinaculum"
-      ],
-      "answer": 3,
-      "exp": "Passive restraints against lateral patellar subluxation are the medial patellofemoral ligament, medial patellomeniscal ligament, and medial retinaculum; the quadriceps provides dynamic restraint.",
-      "isTreatment": false
-    },
-    {
-      "q": "An imbalance between which two quadriceps muscles is specifically described as pulling the patella off track and causing articular cartilage rubbing?",
-      "options": [
-        "Rectus femoris and vastus intermedius",
-        "Biceps femoris and semitendinosus",
-        "Vastus medialis obliquus (VMO) and vastus lateralis (VL)",
-        "Sartorius and gracilis"
-      ],
-      "answer": 2,
-      "exp": "The VMO (medial) and VL (lateral) control patellar tracking in the femoral groove; poor timing or strength imbalance between them pulls the patella off track.",
-      "isTreatment": false
-    },
-    {
-      "q": "According to the modified Outerbridge classification of chondromalacia patellae, what characterizes Grade 2?",
-      "options": [
-        "Cartilage softening or swelling with an intact surface contour",
-        "Partial-thickness fissures or fraying involving less than 50% of cartilage thickness",
-        "Partial-thickness defects involving more than 50% of cartilage thickness without exposed bone",
-        "Full-thickness cartilage loss exposing underlying subchondral bone"
+        "Grade 3 is normal cartilage; Grade 4 is mild softening",
+        "Grade 3 has >50% partial-thickness cartilage loss WITHOUT exposed bone; Grade 4 has full-thickness loss EXPOSING subchondral bone",
+        "Grade 3 has exposed bone; Grade 4 is <50% fissuring",
+        "Both involve intact cartilage surface"
       ],
       "answer": 1,
-      "exp": "Grade 1 is softening/swelling with intact surface; Grade 2 is fraying/fissures <50% thickness; Grade 3 is >50% thickness without exposed bone; Grade 4 is full-thickness loss exposing subchondral bone.",
+      "exp": "Slide 35: Grade 3 = >50% loss without exposed subchondral bone; Grade 4 = full-thickness cartilage loss exposing subchondral bone.",
+      "oral": true,
+      "slides": "Sl. 35",
       "isTreatment": false
     },
     {
-      "q": "How is Clarke's Test (Patellar Grind Test) performed and interpreted?",
+      "q": "Which clinical special test is specifically listed on Slide 38 for diagnosing Chondromalacia Patella?",
       "options": [
-        "Push the patella down while the patient tightens the quads; positive if pain under the patella",
-        "Push the patella sideways; positive if the patient shows fear or resistance",
-        "Apply valgus stress at 30° flexion; positive if medial joint-line gapping",
-        "Flex the knee rapidly during weight-bearing; positive if audible pop occurs"
-      ],
-      "answer": 0,
-      "exp": "In Clarke's test (patellar grind), the clinician pushes the patella down and asks the patient to contract the quadriceps; pain under the patella is a positive finding. Pushing sideways describes the apprehension test.",
-      "isTreatment": false
-    },
-    {
-      "q": "In iliotibial band syndrome (ITBS), where does the thickened band repeatedly rub during running to produce lateral knee pain?",
-      "options": [
-        "Medial tibial condyle",
-        "Tibial tuberosity",
-        "Superior pole of the patella",
-        "Lateral femoral epicondyle"
-      ],
-      "answer": 3,
-      "exp": "Repetitive knee flexion and extension during running causes the IT band to rub over the lateral femoral epicondyle, leading to localized outer-knee inflammation and pain.",
-      "isTreatment": false
-    },
-    {
-      "q": "How does the location of pain in patellar tendinitis differ from quadriceps (quadricipital) tendinitis?",
-      "options": [
-        "Patellar tendinitis hurts on the lateral joint line; quadricipital hurts posteriorly",
-        "Patellar tendinitis hurts above the patella; quadricipital hurts at the tibial tuberosity",
-        "Patellar tendinitis hurts between the patella and tibia; quadricipital hurts at the upper part of the patella",
-        "Both conditions present exclusively with deep joint-line locking"
-      ],
-      "answer": 2,
-      "exp": "Patellar tendinitis causes pain between the patella and its tibial insertion, whereas quadricipital tendinitis causes pain at the upper pole of the patella where the quadriceps tendon inserts.",
-      "isTreatment": false
-    },
-    {
-      "q": "Osgood-Schlatter disease most commonly causes a painful, visible bump below the knee in which population?",
-      "options": [
-        "Adults over 50 years with knee osteoarthritis",
-        "Kids and teens aged 11–14 during a growth spurt",
-        "Infants under 2 years with congenital malalignment",
-        "Sedentary adults aged 30–45"
+        "Lachman test",
+        "Clarke's Test (Patellar Grind Test)",
+        "Thompson test",
+        "Phalen's test"
       ],
       "answer": 1,
-      "exp": "Osgood-Schlatter disease involves irritation of the patellar tendon attachment at the tibial tuberosity and is most common in children and teens aged 11–14 undergoing a growth spurt.",
+      "exp": "Slide 38: Clarke's Test (Patellar Grind Test) is used to assess chondromalacia patella.",
+      "oral": true,
+      "slides": "Sl. 38",
+      "isTreatment": false
+    },
+    {
+      "q": "Where is pain characteristically felt in Iliotibial Band Syndrome (ITBS, Slides 44–45)?",
+      "options": [
+        "Medial joint line only",
+        "Outside (lateral side) of the knee, developing gradually during or immediately after running",
+        "Posterior calf during sleep",
+        "Over the tibial tuberosity in children"
+      ],
+      "answer": 1,
+      "exp": "Slides 44–45: ITBS produces gradual lateral knee pain during or immediately after running.",
+      "oral": true,
+      "slides": "Sl. 44–45",
+      "isTreatment": false
+    },
+    {
+      "q": "Which functional loading test is specifically listed on Slide 55 to assess Knee Tendinitis (Jumper's Knee)?",
+      "options": [
+        "Adam's forward bend test",
+        "Single-Leg Decline Squat (SLDS)",
+        "Sharp-Purser test",
+        "FAIR test"
+      ],
+      "answer": 1,
+      "exp": "Slide 55 lists Single-Leg Decline Squat (SLDS), Graded Squat & Hopping Progression, and Single-Leg Deceleration.",
+      "oral": true,
+      "slides": "Sl. 55",
+      "isTreatment": false
+    },
+    {
+      "q": "Osgood-Schlatter disease involves traction irritation at which anatomical attachment, and in which age group (Slides 58–59)?",
+      "options": [
+        "ITB at Gerdy's tubercle in elderly adults",
+        "Patellar tendon attachment at the tibial tuberosity in growing adolescents",
+        "Achilles tendon at calcaneus in runners >50",
+        "MCL at medial femoral condyle in infants"
+      ],
+      "answer": 1,
+      "exp": "Slides 58–59: Osgood-Schlatter disease irritates the patellar tendon attachment on the tibial tuberosity during adolescent growth spurts.",
+      "oral": true,
+      "slides": "Sl. 58–59",
       "isTreatment": false
     },
     {
@@ -1827,104 +1946,121 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Slide 41 specifically lists lunges, deep squats, and the leg extension machine as exercises to avoid in chondromalacia patellae because they place excessive pressure on the kneecap.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec16_sahar": [
     {
-      "q": "How is a musculoskeletal deformity defined in the lecture?",
+      "q": "Which statement accurately differentiates Structural from Nonstructural (functional) scoliosis (Slide 44)?",
       "options": [
-        "A temporary muscle spasm altering joint range of motion",
-        "An acute inflammatory swelling within the joint capsule",
-        "A benign cosmetic asymmetry that never affects biomechanics",
-        "A structural or permanent deviation, alteration, or distortion in normal shape, size, or alignment"
-      ],
-      "answer": 3,
-      "exp": "Deformity is defined as a structural or permanent deviation, alteration, or distortion in the normal shape, size, or alignment of a body part, organ, or the entire skeleton.",
-      "isTreatment": false
-    },
-    {
-      "q": "Which classification describes a deformity such as scoliosis or Blount's disease that emerges during childhood or adolescence as the body grows?",
-      "options": [
-        "Congenital",
-        "Acquired",
-        "Developmental",
-        "Post-traumatic"
-      ],
-      "answer": 2,
-      "exp": "Congenital deformities are present at birth, acquired develop after birth from trauma/illness, and developmental deformities (e.g., scoliosis, Blount's disease) emerge during childhood or adolescence with growth.",
-      "isTreatment": false
-    },
-    {
-      "q": "According to the normal spine alignment slide, what are the normal sagittal-plane ranges for thoracic kyphosis and lumbar lordosis?",
-      "options": [
-        "Thoracic kyphosis 10–25°; lumbar lordosis 10–30°",
-        "Thoracic kyphosis 20–50°; lumbar lordosis 20–70°",
-        "Thoracic kyphosis 40–70°; lumbar lordosis 10–30°",
-        "Thoracic kyphosis 0–20°; lumbar lordosis 40–60°"
+        "Nonstructural scoliosis involves fixed vertebral rotation and a permanent rib hump",
+        "Structural scoliosis is a permanent 3D deformity with vertebral rotation that persists on forward bending, whereas nonstructural lacks fixed rotation",
+        "Structural scoliosis corrects completely when lying supine",
+        "Both types always require congenital hemivertebrae"
       ],
       "answer": 1,
-      "exp": "In the frontal plane the normal spine is straight; in the lateral (sagittal) plane normal thoracic kyphosis is 20–50° and normal lumbar lordosis is 20–70°.",
+      "exp": "Slide 44: Structural scoliosis is a permanent 3D curve with vertebral rotation and rib hump that persists on Adam's forward bend.",
+      "oral": true,
+      "slides": "Sl. 44",
       "isTreatment": false
     },
     {
-      "q": "What minimum Cobb angle defines true scoliosis rather than simple spinal curvature?",
+      "q": "Approximately what percentage of all scoliosis cases are classified as Idiopathic Scoliosis (Slide 48)?",
       "options": [
-        "Greater than 10° with vertebral rotation",
-        "Greater than 5° in the frontal plane",
-        "Between 0° and 10° without rotation",
-        "Greater than 25° with rib hump"
-      ],
-      "answer": 0,
-      "exp": "A straight spine has a 0° curve, a curvature is between 0° and 10°, and scoliosis is an abnormal lateral deviation with rotation greater than 10°.",
-      "isTreatment": false
-    },
-    {
-      "q": "How is the DIRECTION of a scoliotic curve named (e.g., right thoracic scoliosis)?",
-      "options": [
-        "By the side of the lower shoulder",
-        "By the side of the concavity",
-        "By the side of the leg-length discrepancy",
-        "By the side of the convexity (the side the curve leans toward)"
-      ],
-      "answer": 3,
-      "exp": "Scoliosis direction is named by the convexity—the side the curve leans toward (such as right thoracic or left lumbar scoliosis).",
-      "isTreatment": false
-    },
-    {
-      "q": "What distinguishes nonstructural (functional) scoliosis from structural scoliosis?",
-      "options": [
-        "It always requires anterior and posterior spinal fusion",
-        "It involves permanent three-dimensional vertebral rotation",
-        "It is a temporary lateral curve from an external cause without permanent bone rotation",
-        "It only occurs in congenital vertebral malformations"
+        "About 20%",
+        "About 40%",
+        "More than 80%",
+        "Less than 10%"
       ],
       "answer": 2,
-      "exp": "Nonstructural (functional) scoliosis is temporary and caused by external issues such as muscle spasm, inflammation, or leg length discrepancy, without actual vertebral twisting or permanent bone changes.",
+      "exp": "Slide 48: Idiopathic scoliosis constitutes more than 80% of all scoliosis cases, with AIS more common in females.",
+      "oral": true,
+      "slides": "Sl. 48",
       "isTreatment": false
     },
     {
-      "q": "How is the Cobb angle measured on a spinal X-ray?",
+      "q": "Which radiographic parameter is described on Slide 15 as one of the primary determinants of lumbar spine curvature?",
       "options": [
-        "Between the femoral head axis and the sacral endplate",
-        "Between perpendicular lines drawn from the top of the most tilted superior vertebra and bottom of the most tilted inferior vertebra",
-        "Using a scoliometer placed directly on the iliac crests in standing",
-        "Between the superior endplate of L1 and the inferior endplate of L5"
+        "Cervical lordosis",
+        "Sacral slope",
+        "Meary's angle",
+        "Q-angle"
       ],
       "answer": 1,
-      "exp": "The Cobb angle is formed by intersecting lines drawn perpendicular to the superior endplate of the most tilted vertebra above the apex and the inferior endplate of the most tilted vertebra below it.",
+      "exp": "Slide 15: Sacral slope is considered one of the primary determinants of lumbar spine curvature.",
+      "oral": true,
+      "slides": "Sl. 15",
       "isTreatment": false
     },
     {
-      "q": "What does Stage 3 of the Risser sign indicate regarding iliac crest apophysis ossification?",
+      "q": "What is the primary clinical screening test used to detect structural rotational deformity (rib hump) in scoliosis (Slides 59–60)?",
       "options": [
-        "50–75% ossification of the iliac crest apophysis",
-        "25–50% ossification of the iliac crest apophysis",
-        "No ossification center present",
-        "Complete fusion of the iliac crest apophysis"
+        "Schober's test",
+        "Adam's Forward Bend Test",
+        "Sharp-Purser test",
+        "Trendelenburg test"
+      ],
+      "answer": 1,
+      "exp": "Slides 59–60: Adam's Forward Bend Test screens for structural scoliosis by revealing asymmetric rib prominence on forward flexion.",
+      "oral": true,
+      "slides": "Sl. 59–60",
+      "isTreatment": false
+    },
+    {
+      "q": "What does a Scoliometer directly measure during scoliosis assessment (Slide 64)?",
+      "options": [
+        "Iliac crest ossification stage",
+        "Angle of Trunk Rotation (ATR) / torso distortion during forward bending",
+        "Lumbar disc height",
+        "Leg length discrepancy"
+      ],
+      "answer": 1,
+      "exp": "Slide 64: A scoliometer is an inclinometer that measures torso distortion / Angle of Trunk Rotation (ATR) while the patient bends forward.",
+      "oral": true,
+      "slides": "Sl. 64",
+      "isTreatment": false
+    },
+    {
+      "q": "How is Cobb's Angle measured on a spinal radiograph (Slide 66)?",
+      "options": [
+        "Between the superior endplate of C1 and inferior endplate of S1",
+        "Using the most tilted superior and inferior transitional (end) vertebrae of the curve",
+        "Between the two iliac crests and femoral heads",
+        "From the sacral promontory to the pubic symphysis"
+      ],
+      "answer": 1,
+      "exp": "Slide 66: Cobb's angle selects the most tilted superior and inferior transitional vertebrae of the curve to quantify curvature magnitude.",
+      "oral": true,
+      "slides": "Sl. 66",
+      "isTreatment": false
+    },
+    {
+      "q": "What anatomical structure does the Risser classification evaluate to determine skeletal maturity in scoliosis (Slides 68–69)?",
+      "options": [
+        "Vertebral body endplates",
+        "Level of ossification of the iliac crest apophyses",
+        "Proximal femoral physis",
+        "Costovertebral joints"
+      ],
+      "answer": 1,
+      "exp": "Slides 68–69: The Risser classification grades ossification of the iliac crest apophyses to estimate remaining growth and progression risk.",
+      "oral": true,
+      "slides": "Sl. 68–69",
+      "isTreatment": false
+    },
+    {
+      "q": "Congenital scoliosis is caused by developmental vertebral defects present at birth, such as which example on Slide 49?",
+      "options": [
+        "Wedge vertebrae / hemivertebrae",
+        "Osteophytes",
+        "Degenerative disc herniation",
+        "Facet joint hypertrophy"
       ],
       "answer": 0,
-      "exp": "Risser stages: 0 = none, 1 = <25%, 2 = 25–50%, 3 = 50–75%, 4 = >75%, and 5 = fused iliac crest apophysis.",
+      "exp": "Slides 49–51: Congenital scoliosis arises from developmental vertebral malformations present at birth, such as wedge/hemivertebrae.",
+      "oral": true,
+      "slides": "Sl. 49–51",
       "isTreatment": false
     },
     {
@@ -1937,7 +2073,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "For skeletally immature patients: 0–25° is observed every 4–6 months, 25–40° is treated with bracing (Milwaukee if apex above T7; Boston if below T8), and >40° is considered for surgery.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Why does the lecture state that traditional general PT (strengthening the convex side and stretching the concave side) can fall short in scoliosis?",
@@ -1949,7 +2086,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Traditional general PT can reinforce the existing curve pattern and neurological imbalance; effective PT must be curve-specific, using a 3D approach to elongate, centralize, and de-rotate the spine with corrective breathing.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec17_dina": [
@@ -1963,7 +2101,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Vascular density is least in the midportion; there is a relative area of avascularity 2 to 6 cm proximal to the calcaneal insertion where noninsertional tendinopathy commonly occurs.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What surrounds the Achilles tendon instead of a true synovial sheath, acting as an elastic sleeve and providing its major blood supply?",
@@ -1975,7 +2114,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "The Achilles tendon is surrounded by a connective tissue sheath called the paratenon rather than a true synovial sheath; it reduces friction and provides the major blood supply.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Why does the lecture note that 'tendinosis' is a more accurate term than 'Achilles tendinitis' for chronic posterior heel pain?",
@@ -1987,7 +2127,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "The term 'tendinitis' can be misleading because it implies acute inflammation inside the tendon, whereas other non-inflammatory/degenerative pathological processes are often responsible.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Approximately how many times body weight does the Achilles tendon experience during running?",
@@ -1999,7 +2140,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "The Achilles tendon (about 15 cm long) sustains approximately 3.9 times body weight during walking and 7.7 times body weight during running.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How is a positive Arc Sign interpreted during palpation of the Achilles tendon?",
@@ -2011,7 +2153,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "In tendinopathy of the main body of the tendon, the localized swelling (2–6 cm above insertion) moves with ankle dorsiflexion and plantarflexion. If it stays still with crepitus, the tendon sheath (paratenon) is suspected.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What constitutes a positive Royal London Hospital (RLH) test for Achilles tendinopathy?",
@@ -2023,7 +2166,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "In the RLH test, a tender spot is palpated in neutral/slight plantarflexion; the test is positive if that pain disappears when the ankle is placed into maximal dorsiflexion.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which imaging modality is described as the FIRST CHOICE for evaluating Achilles tendinopathy?",
@@ -2035,7 +2179,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Ultrasound is the first-choice imaging modality because it clearly shows tendon width, water content changes, collagen integrity, and bursal swelling. MRI is mainly reserved for surgical planning.",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "In patients with nonacute Achilles tendinopathy, what is recommended regarding the uninvolved contralateral ankle ('crossover effect')?",
@@ -2047,7 +2192,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Vigorous exercise of the uninvolved contralateral ankle muscles creates a neurological stimulus in the injured muscles (the 'crossover effect'), helping prevent atrophy.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Why should Heavy Slow Resistance (HSR) isotonic standing calf raises be performed in the mid-range of movement?",
@@ -2059,7 +2205,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Performing HSR standing calf raises in the mid-range develops tendon and muscle strength while avoiding compressive loading of the Achilles tendon at end-range.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Which loading phase represents the crucial LAST stage of Achilles tendinopathy rehabilitation to restore the stretch-shortening cycle?",
@@ -2071,7 +2218,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "The crucial final rehabilitation stage is energy storage loading using plyometric (jumping and hopping) exercises so the tendon regains its capacity to absorb and release energy via the stretch-shortening cycle.",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec02_dina": [
@@ -2085,7 +2233,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Bone consists of 60–70% inorganic matrix (mainly calcium and phosphate) for strength and toughness, and 30–40% organic matrix (collagen, water, cells) for flexibility (Slide 9).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How do the mechanical properties of cancellous (trabecular) bone compare to cortical (compact) bone?",
@@ -2097,7 +2246,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Cancellous bone is 5–10% as stiff and 5 times as ductile as cortical bone, giving it superior shock and energy absorption, while cortical bone is stiffer and primarily weight bearing (Slide 10).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How does increasing the rate of load application affect the mechanical behavior of bone?",
@@ -2109,7 +2259,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Bone is rate-dependent: when loads are applied at a higher rate, bones become stiffer and sustain higher loads to failure (Slide 17).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What happens when a bone is subjected to a relatively low load held over a long period of time?",
@@ -2121,7 +2272,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "High loads over a short duration produce high stresses, whereas lower loads sustained over a long duration produce high strain known as creep (Slide 18).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Why are long bones described as having anisotropic characteristics?",
@@ -2133,7 +2285,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Anisotropy means bone behavior varies with load direction; long bones are stronger against longitudinal loads and withstand greater compressive stress (16.8 kg/mm²) than tensile stress (12.4 kg/mm²) (Slides 19, 22).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "During a bending load applied to a long bone, where does the bone fail first and what fracture pattern can result?",
@@ -2145,7 +2298,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Under bending, the concave side undergoes compression and the convex side undergoes tension; bone fails first on the convex (tensile) side, causing a transverse fracture and a small butterfly fragment on the compressive side (Slide 25).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which loading mechanism combines shear, tension, and compression by twisting a bone about its axis and typically produces a spiral fracture?",
@@ -2157,7 +2311,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Torsion applies opposite twisting forces about the bone's axis, combining shear, tension, and compression to produce a spiral fracture (Slide 28).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How do direct violence and indirect violence differ as mechanisms of fracture?",
@@ -2169,7 +2324,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "In direct violence, bones break from a blow at the site of contact, whereas in indirect violence (usually twisting), no violence is applied directly to the fracture site itself (Slide 30).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "A child sustains an incomplete forearm fracture where the soft bone bends without breaking completely. What type of fracture is this?",
@@ -2181,7 +2337,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "A greenstick fracture occurs in children because their bones are soft and bend without fracturing completely (Slide 47).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What defines an impacted fracture?",
@@ -2193,10 +2350,123 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "In an impacted fracture, the bone fragments are driven/impacted into each other, unlike avulsion (traction tear-off) or comminuted (>2 pieces) fractures (Slides 46, 49, 51).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     }
   ],
   "lec11_dina": [
+    {
+      "q": "Which description accurately characterizes a Colles' fracture?",
+      "options": [
+        "Intra-articular fracture with volar radiocarpal dislocation",
+        "Extra-articular transverse distal radius fracture ~2 cm proximal to radiocarpal joint from fall on dorsiflexed wrist, causing dorsal/radial displacement & Dinner Fork deformity",
+        "Extra-articular fracture 2.5 cm proximal from fall on palmar-flexed wrist causing Garden Spade deformity",
+        "Radial styloid fracture from scaphoid compression"
+      ],
+      "answer": 1,
+      "exp": "Slides 21–23: Colles' fracture is an extra-articular transverse fracture ~2 cm proximal to the radiocarpal joint from a fall on a dorsiflexed wrist, causing dorsal/radial displacement, supination, and Dinner Fork deformity.",
+      "oral": true,
+      "slides": "Sl. 21–23",
+      "isTreatment": false
+    },
+    {
+      "q": "Which three complications are listed specifically as EARLY complications of a Colles' fracture on Slide 24?",
+      "options": [
+        "Malunion, OA, and joint stiffness",
+        "Radial artery injury, Carpal tunnel syndrome, and Extensor pollicis longus (EPL) injury",
+        "Sudeck's osteodystrophy, Volkmann's contracture, and nonunion",
+        "Axillary nerve injury, Bankart lesion, and Hill-Sachs defect"
+      ],
+      "answer": 1,
+      "exp": "Slide 24: Early complications = radial artery injury, carpal tunnel syndrome, EPL injury. Late = malunion, stiffness, Volkmann's, OA, Sudeck's/CRPS.",
+      "oral": true,
+      "slides": "Sl. 24",
+      "isTreatment": false
+    },
+    {
+      "q": "In a Colles' fracture malunion with dorsal angulation, radial shortening, and supination malalignment, which motions are lost?",
+      "options": [
+        "Wrist extension, radial deviation, and supination",
+        "Full wrist flexion, ulnar deviation, and pronation",
+        "Elbow flexion and shoulder abduction",
+        "Pure radial deviation only"
+      ],
+      "answer": 1,
+      "exp": "Slide 25: Dorsal tilt & radial shortening cause loss of full wrist flexion and ulnar deviation; residual supination causes loss of pronation.",
+      "oral": true,
+      "slides": "Sl. 25",
+      "isTreatment": false
+    },
+    {
+      "q": "Which late complication of Colles' fracture presents with pain out of proportion to injury, pitting edema, shiny skin discoloration, and vasomotor dysfunction?",
+      "options": [
+        "De Quervain's tenosynovitis",
+        "CRPS Type 1 (Sudeck's osteodystrophy / RSD)",
+        "Pronator teres syndrome",
+        "Myositis ossificans"
+      ],
+      "answer": 1,
+      "exp": "Slides 26–27: CRPS Type 1 (formerly RSD / Sudeck's atrophy) causes intense prolonged pain out of proportion to injury, pitting edema, shiny skin discoloration, and vasomotor dysfunction.",
+      "oral": true,
+      "slides": "Sl. 26–27",
+      "isTreatment": false
+    },
+    {
+      "q": "Which two specialized PT techniques are detailed on Slide 28 for treating CRPS Type 1?",
+      "options": [
+        "Spencer technique and Cyriax release",
+        "Mirror therapy (visual feedback of unaffected hand in a mirror box) and Desensitization (fabrics, pressures, vibration, tapping, heat/cold)",
+        "Kocher reduction and Stimson gravity hanging",
+        "Ultrasound with 2% acetic acid iontophoresis"
+      ],
+      "answer": 1,
+      "exp": "Slide 28 details mirror therapy (mirror visual feedback) and desensitization (varied fabrics, light/deep pressures, vibration, tapping, heat/cold) alongside TENS, active/auto-passive ROM, WB, and aquatic therapy.",
+      "oral": true,
+      "slides": "Sl. 28",
+      "isTreatment": false
+    },
+    {
+      "q": "How does a Smith's (reverse Colles' / Goyrand) fracture present compared to Colles' fracture?",
+      "options": [
+        "Fall on dorsiflexed wrist, dorsal displacement, Dinner Fork deformity",
+        "Fall on palmar-flexed wrist, volar displacement (~2.5 cm proximal), Garden Spade deformity",
+        "Intra-articular fracture with dorsal carpal dislocation",
+        "Compression of scaphoid against radial styloid"
+      ],
+      "answer": 1,
+      "exp": "Slide 32: Smith's fracture is 2.5 cm proximal to articular surface with volar/palmar displacement from a fall on a palmar-flexed wrist, producing a Garden Spade deformity.",
+      "oral": true,
+      "slides": "Sl. 32",
+      "isTreatment": false
+    },
+    {
+      "q": "What key feature distinguishes Barton's fracture from both Colles' and Smith's fractures?",
+      "options": [
+        "It occurs only in children aged 5–8 years",
+        "It is an INTRA-articular distal radius fracture with dislocation or subluxation of the radiocarpal joint",
+        "It never requires surgical fixation",
+        "It is exclusively extra-articular"
+      ],
+      "answer": 1,
+      "exp": "Slide 35: Barton's fracture-dislocation is an intra-articular distal radius fracture involving radiocarpal joint dislocation/subluxation (volar type looks like Smith / ORIF; dorsal type looks like Colles').",
+      "oral": true,
+      "slides": "Sl. 35",
+      "isTreatment": false
+    },
+    {
+      "q": "What is the mechanism of injury and treatment split for a Chauffeur (Radial Styloid) fracture?",
+      "options": [
+        "Avulsion by FCU; always treated with sling",
+        "Compression of the scaphoid against the radial styloid; non-displaced = cast immobilization, displaced = surgical fixation",
+        "Fall on flexed elbow; treated with corrective osteotomy",
+        "Hyperabduction of wrist; treated with thumb-spica splint only"
+      ],
+      "answer": 1,
+      "exp": "Slide 37: Chauffeur fracture results from compression of the scaphoid against the radial styloid; non-displaced = cast immobilization, displaced = surgical fixation.",
+      "oral": true,
+      "slides": "Sl. 37",
+      "isTreatment": false
+    },
     {
       "q": "What three components define the 'terrible triad' elbow dislocation?",
       "options": [
@@ -2207,7 +2477,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "The 'terrible triad' elbow dislocation combines injuries to the coronoid process, radial head, and posterolateral dislocation of the elbow joint (Slide 4).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "In the Mason classification of radial head fractures, how is a Type III fracture characterized?",
@@ -2219,7 +2490,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Mason Type III is a complete articular fracture with severe comminution; Type I is <2 mm, Type II is partial articular >2 mm, and Type IV involves elbow dislocation (Slide 12).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Why should passive ROM be avoided at the elbow and radioulnar joints for at least 14 to 21 days following a radial head fracture?",
@@ -2231,79 +2503,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "No passive movement should be given to the elbow or radioulnar joint for at least 14–21 days to reduce the risk of myositis ossificans; early active/active-assisted ROM is used instead (Slide 13).",
-      "isTreatment": true
-    },
-    {
-      "q": "Which of the following accurately describes a Colles' fracture?",
-      "options": [
-        "Extra-articular transverse fracture ~2 cm proximal to the radiocarpal joint from a fall on a dorsiflexed wrist, causing a 'dinner fork' deformity",
-        "Extra-articular distal radius fracture with palmar displacement causing a 'garden spade' deformity",
-        "Intra-articular distal radius fracture with volar subluxation of the radiocarpal joint",
-        "Fracture of the radial styloid process caused by scaphoid compression"
-      ],
-      "answer": 0,
-      "exp": "A Colles' fracture is an extra-articular transverse fracture ~2 cm proximal to the radiocarpal joint from a fall on an extended (dorsiflexed) wrist, producing the classic dinner fork deformity (Slide 21).",
-      "isTreatment": false
-    },
-    {
-      "q": "In a Colles' fracture malunion where the distal radius heals shortened, dorsally angulated, and rotated toward supination, which wrist/forearm motions are primarily lost?",
-      "options": [
-        "Wrist extension, ulnar deviation, and supination",
-        "Wrist flexion, ulnar deviation, and pronation",
-        "Wrist extension, radial deviation, and supination",
-        "Wrist flexion, radial deviation, and pronation"
-      ],
-      "answer": 1,
-      "exp": "Dorsal angulation and radial shortening cause loss of full wrist flexion and ulnar deviation, while residual supination malalignment leads to loss of pronation (Slide 25).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which late complication of a Colles' fracture is characterized by pain out of proportion to the injury, pitting edema, shiny skin discoloration, and vasomotor dysfunction?",
-      "options": [
-        "Extensor pollicis longus rupture",
-        "Kienböck's disease",
-        "Radial artery thrombosis",
-        "Complex regional pain syndrome type 1 (CRPS 1 / Sudeck's atrophy)"
-      ],
-      "answer": 3,
-      "exp": "CRPS 1 (formerly RSD/Sudeck's osteodystrophy) presents with prolonged intense pain out of proportion to the injury, pitting edema, shiny skin discoloration, vasomotor dysfunction, and restricted movement (Slides 24, 26–27).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which physical therapy approach is specifically described for treating CRPS using visual feedback of the unaffected hand?",
-      "options": [
-        "Progressive resisted pronation",
-        "Mirror therapy",
-        "Forced terminal extension stretching",
-        "Thumb spica immobilization"
-      ],
-      "answer": 1,
-      "exp": "PT for CRPS includes pain/edema control, TENS, active/auto-passive exercises, desensitization, and mirror therapy—watching the reflection of the unaffected hand in a mirror box while moving both hands (Slide 28).",
-      "isTreatment": true
-    },
-    {
-      "q": "How does a Smith's fracture differ from a Colles' fracture in mechanism, deformity, and key rehabilitation focus?",
-      "options": [
-        "Axial load along 3rd metacarpal, snuffbox tenderness, focus on thumb extension",
-        "Fall on palmar flexed wrist, garden spade deformity, focus on regaining wrist flexion ROM",
-        "Fall on extended wrist, dinner fork deformity, focus on wrist extension",
-        "Compression of scaphoid against styloid, dorsal subluxation, focus on radial deviation"
-      ],
-      "answer": 1,
-      "exp": "Smith's (reverse Colles'/Goyrand) fracture occurs from a fall on a palmar flexed wrist with volar displacement, producing a garden spade deformity; PT focuses on regaining wrist flexion ROM (Slide 32).",
-      "isTreatment": false
-    },
-    {
-      "q": "What distinguishes a Barton's fracture from both Colles' and Smith's fractures?",
-      "options": [
-        "It is strictly an extra-articular fracture of the radial styloid process",
-        "It involves the proximal third of the ulna with radial head dislocation",
-        "It is an intra-articular distal radius fracture involving dislocation or subluxation of the radiocarpal joint",
-        "It only occurs in osteoporotic women after a fall on the elbow"
-      ],
-      "answer": 2,
-      "exp": "Barton's fracture is an intra-articular fracture of the distal radius with dislocation/subluxation of the radiocarpal joint—volar type resembles Smith's and dorsal type resembles Colles' (Slide 35).",
-      "isTreatment": false
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "What is the mechanism of injury for a Chauffeur (radial styloid) fracture?",
@@ -2315,32 +2516,135 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "A Chauffeur (radial styloid) fracture is caused by compression of the scaphoid against the radial styloid; non-displaced fractures are casted while displaced ones require surgical fixation (Slide 37).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     }
   ],
   "lec14_dina": [
     {
-      "q": "Approximately what percentage of total cervical axial rotation occurs at the C1–C2 (atlantoaxial) segment?",
+      "q": "Which cluster of Red Flags on Slide 21 specifically points toward Cervical Myelopathy?",
       "options": [
-        "75%",
-        "35%",
-        "20%",
-        "50%"
+        "Drop attacks, nystagmus, and blurred vision",
+        "Hand sensory disturbance, hand intrinsic muscle wasting, unsteady gait, hyperreflexia, and bowel/bladder disturbances",
+        "Age >50, unexplained weight loss, and night pain",
+        "Temp >37°C, BP >160/95 mmHg, and pulse >100 bpm"
       ],
-      "answer": 3,
-      "exp": "The C1–C2 facet joints are oriented more horizontally than those in the lower cervical spine, allowing the greatest rotation—approximately 50% of cervical rotation (Slide 9).",
+      "answer": 1,
+      "exp": "Slide 21 lists hand sensory disturbance, intrinsic muscle wasting, unsteady gait, hyperreflexia, and bowel/bladder disturbances under Cervical Myelopathy.",
+      "oral": true,
+      "slides": "Sl. 21",
       "isTreatment": false
     },
     {
-      "q": "Which ligament wraps around the dens (odontoid process) to prevent excessive anterior displacement of C1 relative to C2?",
+      "q": "Which conditions are listed as Red Flags for Upper Cervical Ligamentous Instability on Slide 21?",
       "options": [
-        "Anterior longitudinal ligament",
-        "Transverse ligament of the atlas",
-        "Apical ligament",
-        "Alar ligament"
+        "Osteoporosis and prolonged steroid use only",
+        "Post-trauma, Rheumatoid Arthritis (RA), Down syndrome, occipital headache/numbness, severe AROM limitation in all directions, and myelopathy signs",
+        "Age >50 and history of cancer",
+        "Resting respiration >25 bpm and fatigue"
       ],
       "answer": 1,
-      "exp": "The transverse ligament of the atlas encloses the dens and prevents excessive anterior translation of C1 on C2 (Slide 13).",
+      "exp": "Slide 21: Upper Cervical Ligamentous Instability red flags include post-trauma, RA, Down syndrome, occipital headache & numbness, severe AROM loss in all directions, and myelopathy signs.",
+      "oral": true,
+      "slides": "Sl. 21",
+      "isTreatment": false
+    },
+    {
+      "q": "Which cervical segment does the Cervical Flexion-Rotation Test (CFRT) assess, and what defines a positive test for Cervicogenic Headache?",
+      "options": [
+        "C5–C6; positive if pain radiates to the thumb",
+        "C1–C2 motion segment; positive when estimated rotation is reduced by >10° from normal",
+        "C7–T1; positive if extension causes dizziness",
+        "C3–C4; positive if flexion exceeds 60°"
+      ],
+      "answer": 1,
+      "exp": "Slides 48–49: CFRT assesses C1–C2 dysfunction and is positive when rotation range is reduced by >10° from anticipated normal.",
+      "oral": true,
+      "slides": "Sl. 48–49",
+      "isTreatment": false
+    },
+    {
+      "q": "Which clinical feature best helps differentiate Migraine from Cervicogenic Headache (Slide 53)?",
+      "options": [
+        "Migraine always causes unilateral C1–C2 hypomobility",
+        "Migraine is a primary neurological disorder often accompanied by nausea, photophobia, phonophobia, and attacks lasting 4–72 hours",
+        "Cervicogenic headache never involves neck muscle tightness",
+        "Migraine is always relieved by cervical mobilization"
+      ],
+      "answer": 1,
+      "exp": "Slide 53: Migraine is primarily neurological with nausea, photophobia, phonophobia, and 4–72 hr attacks, whereas CGH features restricted upper cervical rotation and joint hypomobility.",
+      "oral": true,
+      "slides": "Sl. 53",
+      "isTreatment": false
+    },
+    {
+      "q": "Biomechanically, clinical cervical instability results from which change in the spinal motion zones (Slides 56–57)?",
+      "options": [
+        "Decreased neutral zone and increased passive resistance in the elastic zone",
+        "Increased size of the neutral zone relative to total ROM and reduced passive resistance in the elastic zone",
+        "Complete fusion of the elastic zone",
+        "Loss of the neutral zone with normal active control"
+      ],
+      "answer": 1,
+      "exp": "Slides 56–57: Clinical instability results from an increased neutral zone relative to total ROM and reduced passive resistance in the elastic zone.",
+      "oral": true,
+      "slides": "Sl. 56–57",
+      "isTreatment": false
+    },
+    {
+      "q": "What is considered the CARDINAL clinical sign of clinical cervical instability (Slide 58)?",
+      "options": [
+        "Positive Spurling's test",
+        "Aberrant motions (sudden accelerations or decelerations outside the intended plane of movement)",
+        "Isolated loss of C5 reflex",
+        "Warm, dry skin over the hand"
+      ],
+      "answer": 1,
+      "exp": "Slide 58: Presence of aberrant motions (sudden accelerations/decelerations outside the intended plane) during active movement is a cardinal sign of clinical instability.",
+      "oral": true,
+      "slides": "Sl. 58",
+      "isTreatment": false
+    },
+    {
+      "q": "Why must the Sharp-Purser test be performed BEFORE the Transverse Ligament Stress Test (Slide 62)?",
+      "options": [
+        "Sharp-Purser warms up the sternocleidomastoid first",
+        "Sharp-Purser works to REDUCE symptoms, whereas the Transverse Ligament Stress Test works to REPRODUCE symptoms",
+        "TLST only works in standing",
+        "Sharp-Purser tests the vertebral artery while TLST tests C7–T1"
+      ],
+      "answer": 1,
+      "exp": "Slide 62: Sharp-Purser must precede TLST because Sharp-Purser reduces symptoms whereas TLST reproduces symptoms (held 10–20s).",
+      "oral": true,
+      "slides": "Sl. 62",
+      "isTreatment": false
+    },
+    {
+      "q": "What are the normative holding times for healthy adults on the Deep Neck Flexor Endurance Test (Slide 64)?",
+      "options": [
+        "Men: 15.0 sec; Women: 10.0 sec",
+        "Men: 38.9 sec; Women: 29.4 sec",
+        "Men: 65.0 sec; Women: 55.0 sec",
+        "Men: 25.0 sec; Women: 35.0 sec"
+      ],
+      "answer": 1,
+      "exp": "Slide 64: Normative values for the Deep Neck Flexor Endurance Test are 38.9 seconds for men and 29.4 seconds for women (head lifted 2.5 cm / 1 in).",
+      "oral": true,
+      "slides": "Sl. 64",
+      "isTreatment": false
+    },
+    {
+      "q": "On the Craniocervical Flexion Test (CCFT, Slides 65–66), what does the 'Performance Index' measure?",
+      "options": [
+        "The maximum range of cervical extension",
+        "The number of times (out of 10) the patient can maintain the pressure level achieved in the activation score",
+        "The degree of C1–C2 anterior translation on X-ray",
+        "The duration of morning stiffness"
+      ],
+      "answer": 1,
+      "exp": "Slide 66: Activation score = highest pressure held for 10s; Performance index = number of reps (out of 10) maintaining that pressure level.",
+      "oral": true,
+      "slides": "Sl. 65–66",
       "isTreatment": false
     },
     {
@@ -2353,19 +2657,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Maximum occlusion of the vertebral artery occurs with extension and rotation; testing screens for the 5 D's (dizziness, diplopia, dysarthria, dysphagia, drop attacks) before upper cervical manipulation or traction (Slides 19–20).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which cluster of clinical red flags specifically points toward cervical myelopathy?",
-      "options": [
-        "Temperature >37°C, BP >160/95 mmHg, and resting pulse >100 bpm",
-        "Unexplained weight loss, night pain, and constant pain unrelieved by bed rest",
-        "Hand sensory disturbance, intrinsic hand muscle wasting, unsteady gait, hyperreflexia, and bowel/bladder disturbances",
-        "Drop attacks, dysphasia, nystagmus, and blurred vision"
-      ],
-      "answer": 2,
-      "exp": "Red flags for cervical myelopathy include sensory disturbance in the hands, intrinsic hand muscle wasting, unsteady gait, hyperreflexia, and bowel/bladder disturbances (Slide 21).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "In cervical radiculopathy associated with spondylosis, which anterior joint contributes to foraminal narrowing via osteophyte formation?",
@@ -2377,31 +2670,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Intervertebral foraminal stenosis in cervical radiculopathy results from decreased disc height, osteophyte formation at the uncovertebral joints anteriorly, and facet joint degeneration posteriorly (Slide 29).",
-      "isTreatment": false
-    },
-    {
-      "q": "When is the Cervical Flexion-Rotation Test (CFRT) considered positive for C1–C2 dysfunction in cervicogenic headache?",
-      "options": [
-        "When the patient develops diplopia during extension",
-        "When symptoms radiate distal to the elbow",
-        "When rotation is reduced by more than 10° from the anticipated normal range",
-        "When skin folds separate within 15 seconds"
-      ],
-      "answer": 2,
-      "exp": "The CFRT assesses the C1–C2 motion segment and is positive when the estimated rotation range is reduced by more than 10° from the anticipated normal range (Slides 48–49).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which feature best helps distinguish migraine from cervicogenic headache (CGH)?",
-      "options": [
-        "Migraine is primarily a neurological disorder often with nausea, photophobia, phonophobia, and attacks lasting 4–72 hours",
-        "CGH rarely involves tenderness of the suboccipital muscles",
-        "CGH never radiates to the forehead or orbital region",
-        "Migraine is always strictly associated with restricted C1–C2 rotation"
-      ],
-      "answer": 0,
-      "exp": "Migraine is a primary neurological disorder frequently accompanied by nausea, photophobia, phonophobia, and attacks lasting 4–72 hours, whereas CGH is linked to cervical hypomobility and upper cervical tenderness (Slide 53).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "According to the biomechanical concept of clinical cervical instability, instability results from which change in the spinal motion zones?",
@@ -2413,31 +2683,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Clinical spinal instability is attributed to an increased neutral zone relative to total ROM and reduced passive resistance in the elastic zone, leading to aberrant motion (Slides 56–58).",
-      "isTreatment": false
-    },
-    {
-      "q": "Why must the Sharp-Purser test be performed before the Transverse Ligament Stress Test?",
-      "options": [
-        "Transverse Ligament Stress Test is only valid in standing",
-        "Sharp-Purser measures deep neck flexor endurance first",
-        "Sharp-Purser reduces symptoms, whereas the Transverse Ligament Stress Test reproduces symptoms",
-        "Sharp-Purser evaluates the lower cervical facet joints"
-      ],
-      "answer": 2,
-      "exp": "The Sharp-Purser test should precede the Transverse Ligament Stress Test because Sharp-Purser works to reduce symptoms while the stress test works to reproduce them (Slide 62).",
-      "isTreatment": false
-    },
-    {
-      "q": "What are the published normative holding times for healthy adults on the Deep Neck Flexor (DNF) Endurance Test?",
-      "options": [
-        "Men: 29.4 s; Women: 38.9 s",
-        "Men: 55.0 s; Women: 42.0 s",
-        "Men: 20.0 s; Women: 15.0 s",
-        "Men: 38.9 s; Women: 29.4 s"
-      ],
-      "answer": 3,
-      "exp": "Normative values for the Deep Neck Flexor Endurance Test are 38.9 seconds for men and 29.4 seconds for women (Slide 64).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     }
   ],
   "lec09_sahar": [
@@ -2451,7 +2698,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Anteroposterior compression causes an open book or sprung pelvis fracture; lateral compression causes crescent/windswept pelvis, and vertical shear causes Malgaigne/bucket handle fractures (Slide 24).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is the primary source of pelvic hemorrhage in most pelvic fractures (approximately 80%)?",
@@ -2463,7 +2711,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "About 80% of pelvic bleeding is low-pressure hemorrhage from venous injury or oozing bone surfaces, while 20% is high-pressure arterial bleeding (Slide 29).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which imaging modality is considered the modality of choice for accurately depicting complex acetabular and pelvic ring fractures after initial plain radiographs?",
@@ -2475,7 +2724,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "CT is the modality of choice for accurately depicting complex acetabular and pelvic ring fractures and guiding surgical decision making; arterial/venous phases also detect pelvic bleeding (Slide 30).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is the classic lower limb posture seen in a patient with a displaced proximal femur (hip) fracture?",
@@ -2487,7 +2737,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Patients with a displaced hip fracture typically lie with the affected limb externally rotated, abducted, and shortened (Slide 59).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "During the Log Roll Test for hip pathology, what does increased total passive rotation compared to the contralateral side suggest?",
@@ -2499,7 +2750,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "In the Log Roll Test, pain/clicking/popping suggests intra-articular etiology, while increased total ROM compared to the opposite side suggests ligament or capsular laxity (Slide 60).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Why should an AP radiograph of the hip for a suspected femoral neck fracture be obtained with the hip internally rotated 15–20°?",
@@ -2511,7 +2763,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "An AP X-ray taken with the hip internally rotated 15–20° optimizes visualization of the femoral neck to reveal fractures not evident on a standard AP view (Slide 61).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "In the Pauwels classification of femoral neck fractures, what defines a Type III fracture and why does it carry a worse prognosis?",
@@ -2523,7 +2776,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Pauwels Type III fractures have a fracture angle >50° relative to the horizontal tangent of the femoral head, producing greater shear forces and higher risk of nonunion or loss of reduction (Slide 68).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which anatomic fracture is classified as intracapsular and carries a high risk of avascular necrosis (osteonecrosis) of the femoral head?",
@@ -2535,7 +2789,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Femoral neck fractures are intracapsular and disrupt the ascending vessels supplying the femoral head, risking avascular necrosis even if the fracture heals (Slides 63, 71).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "For an elderly patient with a displaced femoral neck fracture, why is prosthetic replacement (arthroplasty) generally preferred over internal fixation?",
@@ -2547,7 +2802,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Displaced femoral neck fractures have a higher incidence of nonunion and osteonecrosis, making prosthetic replacement preferable in older patients, whereas non-displaced or younger patients often receive internal fixation (Slide 74).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Which implant is typically used to stabilize an intertrochanteric hip fracture?",
@@ -2559,7 +2815,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Intertrochanteric fractures are usually stabilized with internal fixation using a sliding hip screw (DHS) or a trochanteric fixation (intramedullary) nail (Slides 73, 79–80).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     }
   ],
   "lec12_sahar": [
@@ -2573,7 +2830,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "A femoral shaft fracture spans the diaphysis from just below the lesser trochanter to the supracondylar flare above the knee joint (Slide 3).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is currently the preferred surgical method used by most surgeons to treat adult femoral shaft fractures?",
@@ -2585,7 +2843,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Intramedullary nailing (inserting a metal rod into the femoral canal) is currently the most common surgical treatment for femoral shaft fractures, typically performed within 24–48 hours (Slides 14, 16).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "According to the typical healing timeline for femoral shaft fractures, when does the consolidation phase occur and how long does complete healing usually take?",
@@ -2597,7 +2856,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Initial healing is 6–8 weeks, consolidation is 3–4 months, remodeling is 6–12 months, and complete healing typically takes 3–6 months (or 9–12 months for complex fractures) (Slide 19).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is the recommended age-based nonoperative treatment for a femoral shaft fracture in an infant aged 0–6 months versus a child aged 6 months–5 years?",
@@ -2609,7 +2869,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Infants 0–6 months are managed with a Pavlik harness or splint (~3 weeks), whereas children 6 months–5 years are commonly treated with a hip spica cast after reduction (up to 6 weeks) (Slide 30).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "In the Ivkovic 4-phase rehabilitation algorithm for femoral shaft stress injuries, what two tests must an athlete pass pain-free before advancing to the next phase?",
@@ -2621,7 +2882,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "In the Ivkovic algorithm (3 weeks per phase), athletes repeat the single-leg hop and fulcrum tests before progressing; pain sends them back to the previous phase (Slides 34–35).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "What is the typical direction of distal fragment displacement in a supracondylar fracture of the femur?",
@@ -2633,7 +2895,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "In supracondylar femoral fractures (distal 9–15 cm), the distal fragment typically displaces and angulates posteriorly, creating risk for popliteal artery injury (Slides 39–40, 45).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is the primary mechanism for the majority of patellar fractures?",
@@ -2645,7 +2908,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Most patellar fractures occur from direct impact (fall onto the knee or dashboard impact), while sudden eccentric quadriceps contraction is a less frequent tension mechanism (Slide 58).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which clinical finding indicates a significant disruption of the knee extensor mechanism in a patellar fracture?",
@@ -2657,7 +2921,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Inability to perform a straight-leg raise or keep the knee extended signals disruption of the extensor mechanism (Slide 61).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is normally the surgical treatment of choice for a displaced patellar fracture with a disrupted extensor mechanism?",
@@ -2669,7 +2934,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "ORIF with the tension band wire technique is normally the treatment of choice for significantly displaced patellar fractures where the extensor mechanism is not intact (Slide 70).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "What is the maximum quadriceps strength loss associated with total patellectomy, and how much patella should remain in a partial patellectomy to avoid horizontal rocking?",
@@ -2681,7 +2947,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Total patellectomy can cause up to 50% loss of extensor strength and is avoided when possible; partial patellectomy retains at least 60% of the patella to avoid horizontal rocking (Slide 66).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     }
   ],
   "lec13_sahar": [
@@ -2695,7 +2962,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Tibial shaft fractures are the most frequent long bone fractures and most commonly occur about two-thirds of the way down the shaft (Slide 4).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which fracture pattern of the tibia and fibula is classically produced by twisting forces?",
@@ -2707,7 +2975,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Spiral fractures result from twisting forces, oblique fractures from bending or direct impact, and transverse fractures from compression (Slide 7).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "According to the normal healing timeline of a tibial shaft fracture, when does the bone achieve 50% and 80% of its eventual strength?",
@@ -2719,7 +2988,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "Normal tibial shaft healing reaches 50% strength at 6 weeks, 80% strength at 3 months, and completes consolidation/remodeling at 18 months (Slide 13).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "Which bone among all long limb bones has the worst reputation for nonunion, and what specialized surgical technique is used for difficult nonunion cases?",
@@ -2731,7 +3001,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "The tibia has the worst reputation for nonunion among long bones; difficult cases may be treated with the Ilizarov technique using an external frame after removing the nonunited segment (Slides 16–17).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "In the 4-phase rehabilitation of a tibial shaft fracture, what is the primary focus of Phase 4?",
@@ -2743,7 +3014,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 3,
       "exp": "Phase 4 targets proprioceptive re-education (single-leg stance, wobble boards) and advanced agility/sport-specific functional reconditioning (Slide 15).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "How do a Pott's fracture and a Pilon (tibial plafond) fracture differ anatomically?",
@@ -2755,7 +3027,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "A Pott's fracture involves one or both malleoli, whereas a Pilon (tibial plafond) fracture affects the distal weight-bearing end of the tibia, typically with comminution, intra-articular extension, and severe soft tissue injury (Slides 21, 24).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "A patient sustains an external rotation twisting injury of the ankle and has tenderness over both the ankle and the proximal third of the fibula. What fracture should be suspected?",
@@ -2767,7 +3040,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "A Maisonneuve fracture combines an external rotation ankle injury with a fracture of the proximal third of the fibula, requiring full-length tibia/fibula X-rays (Slide 23).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "How is the ankle mortise X-ray view obtained to evaluate the talocrural clear space?",
@@ -2779,7 +3053,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "The AP mortise view is taken with the leg internally rotated 15–20° so the beam is perpendicular to the intermalleolar line, clearly demonstrating the equal clear space around the talus (Slide 25).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     },
     {
       "q": "What is the typical standard initial treatment strategy for a Pilon (tibial plafond) fracture?",
@@ -2791,7 +3066,8 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 0,
       "exp": "Because of severe soft tissue injury and intra-articular comminution, Pilon fractures are typically treated with temporary external fixation followed by delayed ORIF once the soft tissues recover (Slide 24).",
-      "isTreatment": true
+      "isTreatment": true,
+      "oral": false
     },
     {
       "q": "Which tarsal bone is the ONLY foot bone without muscular attachments and is predisposed to avascular necrosis and nonunion?",
@@ -2803,116 +3079,93 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 2,
       "exp": "The talus is the only foot bone without muscular attachments, bears the most weight, and has a tenuous blood supply predisposing it to avascular necrosis and nonunion (Slides 37–38).",
-      "isTreatment": false
+      "isTreatment": false,
+      "oral": false
     }
   ],
   "lec23_sahar": [
     {
-      "q": "Which viscoelastic property describes the gradual drop in internal tension when a ligament is stretched and held at a fixed length?",
+      "q": "Which viscoelastic property describes the gradual drop in internal tension when a ligament is held at a fixed length (Slide 5)?",
       "options": [
         "Creep",
+        "Stress relaxation",
         "Hysteresis",
-        "Toe region stiffening",
-        "Stress relaxation"
-      ],
-      "answer": 3,
-      "exp": "Stress relaxation is the gradual decrease in internal tension when a ligament is held at a constant length; creep is gradual elongation under constant load, and hysteresis is energy loss during loading/unloading (Slide 5).",
-      "isTreatment": false
-    },
-    {
-      "q": "Why does healing after a ligament tear tend to be slow and result in weaker, scar-based tissue?",
-      "options": [
-        "Ligaments are composed solely of elastin fibers",
-        "Ligaments contain no mechanoreceptors or innervation",
-        "Ligaments have a low blood supply (hypovascular), mostly concentrated in the outer epiligament",
-        "Ligaments lack any collagen fibers"
-      ],
-      "answer": 2,
-      "exp": "Ligaments are hypovascular with blood flow mainly in the outer epiligament, causing slower healing and scar-based repair that is weaker/less organized than uninjured tissue (Slides 4, 7).",
-      "isTreatment": false
-    },
-    {
-      "q": "What is the primary mechanical function of the Posterior Cruciate Ligament (PCL)?",
-      "options": [
-        "Prevents the tibia from translating anteriorly on the femur",
-        "Prevents the tibia from translating posteriorly on the femur",
-        "Resists excessive varus stress on the lateral side",
-        "Resists excessive valgus stress on the medial side"
+        "Elastic recoil"
       ],
       "answer": 1,
-      "exp": "The PCL is stronger than the ACL and prevents the tibia from moving too far backward (posteriorly) relative to the femur (Slide 9).",
+      "exp": "Slide 5: Stress relaxation is the gradual decrease in internal tension when a tissue is held at a constant length (creep is elongation under constant load).",
+      "oral": true,
+      "slides": "Sl. 5",
       "isTreatment": false
     },
     {
-      "q": "Approximately what percentage of ACL injuries occur via a non-contact mechanism (such as sudden stops, sharp cuts, pivoting, or awkward landings)?",
+      "q": "What is the primary mechanical function of the Posterior Cruciate Ligament (PCL, Slide 9)?",
       "options": [
-        "30%",
-        "50%",
-        "70%",
-        "15%"
+        "Prevents anterior translation of the tibia",
+        "Prevents posterior translation of the tibia relative to the femur",
+        "Resists valgus stress only",
+        "Resists varus stress only"
       ],
-      "answer": 2,
-      "exp": "Non-contact mechanisms account for 70% of ACL injuries (sudden stops, cutting, pivoting, dynamic valgus landing), while direct contact accounts for 30% (Slide 12).",
+      "answer": 1,
+      "exp": "Slide 9: PCL primarily restrains posterior tibial translation; ACL restrains anterior tibial translation.",
+      "oral": true,
+      "slides": "Sl. 9",
       "isTreatment": false
     },
     {
-      "q": "Which injury mechanism classically causes an isolated Medial Collateral Ligament (MCL) injury?",
+      "q": "How does muscle fatigue contribute to knee ligament injury risk according to Slide 16?",
       "options": [
-        "A fall directly onto a bent knee (dashboard force)",
-        "Pure axial compression with the knee locked in extension",
-        "A direct blow to the inner (medial) side of the knee",
-        "A direct blow to the outer (lateral) side of the knee (valgus force)"
+        "It strengthens ligament collagen",
+        "It decreases neuromuscular control, increasing abnormal loading on passive ligaments",
+        "It prevents valgus collapse",
+        "It only affects bone density"
       ],
-      "answer": 3,
-      "exp": "MCL injuries are caused by a blow to the outer (lateral) side of the knee producing a valgus force; LCL injuries result from a blow to the inner side (Slide 10).",
+      "answer": 1,
+      "exp": "Slide 16: Fatigue reduces dynamic muscular control around the knee, leaving ligaments vulnerable to injury.",
+      "oral": true,
+      "slides": "Sl. 16",
       "isTreatment": false
     },
     {
-      "q": "How is a Grade 2 (moderate) knee ligament sprain characterized?",
+      "q": "How is a Grade 2 (Moderate) knee ligament sprain characterized on Slide 17?",
       "options": [
-        "Partial ligament tear with moderate joint instability",
-        "Isolated avulsion fracture without soft tissue injury",
-        "Fibers stretched without tearing and no joint instability",
-        "Complete ligament rupture with severe instability"
+        "Stretched fibers with no tear and complete stability",
+        "Partial tearing of ligament fibers with moderate pain/swelling and partial laxity",
+        "Complete ligament rupture with gross instability",
+        "Pure bone avulsion without ligament damage"
+      ],
+      "answer": 1,
+      "exp": "Slide 17: Grade 1 = stretched/no tear; Grade 2 = partial tear; Grade 3 = complete rupture.",
+      "oral": true,
+      "slides": "Sl. 17",
+      "isTreatment": false
+    },
+    {
+      "q": "Which cluster of special tests specifically evaluates an ACL sprain (Slide 24)?",
+      "options": [
+        "Lachman Test, Anterior Drawer Test, and Pivot Shift Test",
+        "Valgus stress and Ober's test",
+        "Clarke's test and Noble compression",
+        "Thompson test and Kleiger test"
       ],
       "answer": 0,
-      "exp": "Grade 2 sprains involve partial tearing of the ligament with moderate joint instability, increased pain, swelling, and tenderness compared to Grade 1 (stretched only) (Slide 17).",
+      "exp": "Slide 24: ACL sprains are assessed using Lachman, Anterior Drawer, and Pivot Shift tests.",
+      "oral": true,
+      "slides": "Sl. 24",
       "isTreatment": false
     },
     {
-      "q": "Which cluster of special tests is specifically used to evaluate an ACL sprain?",
+      "q": "What is the primary diagnostic role of plain X-rays when evaluating a suspected knee ligament injury (Slide 26)?",
       "options": [
-        "Lachman test, Anterior Drawer test, and Pivot Shift test",
-        "Valgus and Varus stress tests",
-        "Posterior drawer test and lag test",
-        "McMurray and Thessaly tests"
+        "Directly visualize microscopic collagen tears in the ACL",
+        "Rule out associated bone fractures or bony avulsions",
+        "Measure viscoelastic hysteresis",
+        "Replace physical examination"
       ],
-      "answer": 0,
-      "exp": "ACL integrity is evaluated using the Lachman test, Anterior Drawer test, and Pivot Shift test; PCL uses posterior drawer/lag, MCL uses valgus, and LCL uses varus stress tests (Slide 24).",
-      "isTreatment": false
-    },
-    {
-      "q": "What is the primary diagnostic purpose of plain X-rays when evaluating a suspected knee ligament injury?",
-      "options": [
-        "To quantify viscoelastic creep of the MCL",
-        "To directly visualize partial ACL tears",
-        "To replace MRI for grading ligament ruptures",
-        "To rule out associated bone fractures"
-      ],
-      "answer": 3,
-      "exp": "X-rays do not show soft tissue like ligaments; they are primarily used to rule out fractures, whereas MRI provides detailed images of ligaments and surrounding structures (Slide 26).",
-      "isTreatment": false
-    },
-    {
-      "q": "Which imaging modality is sometimes specifically recommended to evaluate the Medial Collateral Ligament (MCL)?",
-      "options": [
-        "Bone scan",
-        "Fluoroscopy",
-        "Ultrasound (USG)",
-        "CT scan"
-      ],
-      "answer": 2,
-      "exp": "Ultrasound (USG) is sometimes used to evaluate knee ligaments and is specifically recommended for MCL injuries (Slide 26).",
+      "answer": 1,
+      "exp": "Slide 26: Plain X-rays rule out fractures/bony avulsions, while MRI is the primary tool for confirming soft-tissue ligament tears.",
+      "oral": true,
+      "slides": "Sl. 26",
       "isTreatment": false
     },
     {
@@ -2925,6 +3178,121 @@ window.PT_ORTHO_MCQS = {
       ],
       "answer": 1,
       "exp": "Adjunctive (exercise-plus) interventions pair structured exercise with modalities such as NMES, blood-flow restriction training, whole-body vibration, aquatic therapy, or CPM to augment activation and recovery (Slide 39).",
+      "isTreatment": true,
+      "oral": false
+    }
+  ],
+  "lec24_sahar": [
+    {
+      "q": "According to Slide 10, pain BEHIND the heel most commonly points toward which group of conditions?",
+      "options": [
+        "Plantar fasciitis and fat pad bruising",
+        "Achilles tendinitis, bursitis, Haglund's deformity, shoe irritation, or pediatric growth plate irritation",
+        "Lateral ankle sprain only",
+        "Hallux valgus"
+      ],
+      "answer": 1,
+      "exp": "Slide 10: Pain behind the heel points to Achilles tendinitis, bursitis, Haglund's deformity, shoe irritation, or growth plate irritation in children (whereas pain under the heel points to plantar fasciitis, fat pad, stress fx, or nerve).",
+      "oral": true,
+      "slides": "Sl. 10",
+      "isTreatment": false
+    },
+    {
+      "q": "Why does Plantar Fasciitis typically produce sharp, stabbing pain on the VERY FIRST steps out of bed in the morning (Slide 15)?",
+      "options": [
+        "Because the Achilles tendon lengthens overnight",
+        "During sleep the plantar fascia relaxes and shortens; first morning weight-bearing suddenly flattens the arch and places abrupt tension across the tight inflamed fascia",
+        "Because heel fat pad thickens overnight",
+        "Because bone spurs grow only at night"
+      ],
+      "answer": 1,
+      "exp": "Slide 15: During sleep/sitting the plantar fascia relaxes and shortens; initial morning steps suddenly flatten the arch and apply immediate mechanical tension across the inflamed band.",
+      "oral": true,
+      "slides": "Sl. 15",
+      "isTreatment": false
+    },
+    {
+      "q": "During the Windlass Mechanism (Slide 17), what happens to the medial longitudinal arch when the toes dorsiflex during push-off?",
+      "options": [
+        "The plantar aponeurosis loosens and the arch flattens completely",
+        "The plantar aponeurosis tightens around the metatarsal heads, decreasing calcaneus-to-MT distance and elevating the medial longitudinal arch",
+        "The calcaneus rotates posteriorly out of the subtalar joint",
+        "The Achilles tendon detaches from the calcaneus"
+      ],
+      "answer": 1,
+      "exp": "Slide 17: Toe dorsiflexion winds the plantar aponeurosis around the metatarsal heads like a cable, shortening calcaneus-to-MT distance and elevating the medial longitudinal arch.",
+      "oral": true,
+      "slides": "Sl. 17",
+      "isTreatment": false
+    },
+    {
+      "q": "Which physical examination maneuver provokes pain in Plantar Fasciitis by stretching the plantar fascia (Slides 20–21)?",
+      "options": [
+        "Passive full extension (dorsiflexion) of the toes — the Windlass Test",
+        "Active plantarflexion with knee flexed",
+        "Resisted forearm pronation",
+        "Squeeze test at mid-calf"
+      ],
+      "answer": 0,
+      "exp": "Slides 20–21: Pressing on the calcaneal fascia attachment and passively fully extending the toes (Windlass test) exacerbates symptoms; additional imaging is usually unnecessary.",
+      "oral": true,
+      "slides": "Sl. 20–21",
+      "isTreatment": false
+    },
+    {
+      "q": "How does a Calcaneal Heel Spur pathologically differ from Plantar Fasciitis (Slide 37)?",
+      "options": [
+        "Plantar fasciitis is a bone fracture; heel spur is a nerve entrapment",
+        "Plantar fasciitis is soft-tissue inflammation of the plantar fascia; heel spur is the bone's structural response to chronic stress at the fascia attachment",
+        "They affect completely unrelated regions of the foot",
+        "Heel spurs never coexist with plantar fasciitis"
+      ],
+      "answer": 1,
+      "exp": "Slide 37: Plantar fasciitis involves soft-tissue inflammation of the fascia, whereas heel spurs are the body's bony response to chronic stress at the fascia's calcaneal attachment.",
+      "oral": true,
+      "slides": "Sl. 37",
+      "isTreatment": false
+    },
+    {
+      "q": "How is the diagnosis of a Calcaneal Heel Spur definitively confirmed (Slide 39)?",
+      "options": [
+        "Surface EMG alone",
+        "Clinical examination plus imaging such as X-rays revealing the characteristic bony protrusion",
+        "Blood test for Rheumatoid Factor",
+        "Scoliometer measurement"
+      ],
+      "answer": 1,
+      "exp": "Slide 39: Heel spur diagnosis is confirmed through clinical exam and imaging (X-rays showing the bony protrusion).",
+      "oral": true,
+      "slides": "Sl. 39",
+      "isTreatment": false
+    },
+    {
+      "q": "What is the purpose of wearing a night splint in conservative management of Plantar Fasciitis (Slide 24)?",
+      "options": [
+        "Hold the ankle in maximal plantarflexion overnight",
+        "Hold the foot in a gentle dorsiflexed stretch during sleep to reduce morning heel pain",
+        "Compress the heel fat pad",
+        "Immobilize the knee joint"
+      ],
+      "answer": 1,
+      "exp": "Slide 24: A night splint holds the foot in gentle dorsiflexion during sleep to prevent overnight shortening and reduce first-step morning pain.",
+      "oral": false,
+      "slides": "Sl. 24",
+      "isTreatment": true
+    },
+    {
+      "q": "In chronic refractory Plantar Fasciitis, after what minimum duration of failed conservative care is surgery typically considered (Slide 32)?",
+      "options": [
+        "2 weeks",
+        "1 month",
+        "6 to 12 months",
+        "5 years"
+      ],
+      "answer": 2,
+      "exp": "Slide 32: Surgery (open/endoscopic release or gastrocnemius recession) is reserved for severe function-limiting pain lasting at least 6–12 months despite full conservative care.",
+      "oral": false,
+      "slides": "Sl. 32",
       "isTreatment": true
     }
   ]

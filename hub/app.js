@@ -25,6 +25,7 @@
   let answerRevealed = false;
   let sessionCount = 0;
   let summaryBlurMode = false;
+  let mcqRevealedMap = {}; // modeKey -> boolean (Show Answers without faking score!)
 
   // PDF viewer ephemeral state
   let pdfDoc = null;          // PDF.js doc (fallback) OR { mode: 'server', numPages, width, height, relPath }
@@ -43,12 +44,12 @@
 
   function defaultState() {
     return {
-      version: 4,
+      version: 5,
       updatedAt: 0,
       theme: 'light',
-      examMode: 'oral',            // 'oral' (Official 2027 Oral Scope) | 'final' (All 24 Written Final)
-      readerOralSlidesOnly: true,  // When in Oral mode on Dr. Dina's 9 lecs, filter to exact slides
-      activeLecId: LECTURES[0] ? LECTURES[0].id : null,
+      examMode: 'oral',            // 'oral' (16 Official Oral Lecs) | 'final' (All 25 Written Final Lecs)
+      readerOralSlidesOnly: true,  // In Oral mode, filter PDFs to assigned oral slides (Dina & Sahar)
+      activeLecId: LECTURES.find(l => l.oral2027 && l.oral2027.included)?.id || (LECTURES[0] ? LECTURES[0].id : null),
       activeTab: 'hub',
       prevNonAnkiTab: 'overview',
       ankiScope: 'lecture',
@@ -83,30 +84,64 @@
     return state.cards[id] || { reps: 0, ease: 2.3, intervalMs: 0, dueAt: 0, lastRating: null, reviews: 0 };
   }
 
-  // ==================== OFFICIAL 2027 ORAL HELPERS ====================
+  // ==================== OFFICIAL ORAL VS WRITTEN HELPERS ====================
   function isOralIncluded(lec) {
     return Boolean(lec && lec.oral2027 && lec.oral2027.included);
   }
 
+  function getScopeLectures() {
+    return state.examMode === 'oral' ? LECTURES.filter(isOralIncluded) : LECTURES;
+  }
+
   function getEligibleCardsForLecture(lec) {
     if (!lec) return [];
-    if (state.examMode === 'oral' && lec.oral2027 && lec.oral2027.excludeTreatment) {
-      return lec.cards.filter(c => !c.isTreatment).map(c => ({ ...c, lecId: lec.id }));
+    if (state.examMode === 'oral') {
+      if (!isOralIncluded(lec)) return [];
+      return (lec.cards || []).filter(c => c.oral === true).map(c => ({ ...c, lecId: lec.id }));
     }
-    return lec.cards.map(c => ({ ...c, lecId: lec.id }));
+    return (lec.cards || []).map(c => ({ ...c, lecId: lec.id }));
   }
 
   function getEligibleCardsGlobal() {
-    const lecs = state.examMode === 'oral' ? LECTURES.filter(isOralIncluded) : LECTURES;
-    return lecs.flatMap(getEligibleCardsForLecture);
+    return getScopeLectures().flatMap(getEligibleCardsForLecture);
+  }
+
+  function getEligibleMcqsForLecture(lec) {
+    if (!lec) return [];
+    const allQs = MCQS[lec.id] || [];
+    if (state.examMode === 'oral') {
+      if (!isOralIncluded(lec)) return [];
+      return allQs.filter(q => q.oral === true);
+    }
+    return allQs;
+  }
+
+  function getVisibleTakeaways(lec) {
+    const all = (lec && lec.summary && lec.summary.coreTakeaways) || [];
+    if (state.examMode === 'oral') {
+      if (!isOralIncluded(lec)) return [];
+      return all.filter(sec => sec.scope === 'oral');
+    }
+    return all;
+  }
+
+  function getVisibleTraps(lec) {
+    if (!lec) return [];
+    if (state.examMode === 'oral') {
+      if (!isOralIncluded(lec)) return [];
+      return lec.oralTraps || [];
+    }
+    const merged = [...(lec.oralTraps || []), ...(lec.writtenTraps || [])];
+    return merged.length ? merged : (lec.examTraps || []);
   }
 
   function getOralSlideListForLecture(lec) {
     if (
       state.examMode === 'oral' &&
       state.readerOralSlidesOnly &&
+      lec &&
       lec.oral2027 &&
-      lec.oral2027.type === 'slides' &&
+      lec.oral2027.included &&
       Array.isArray(lec.oral2027.slides) &&
       lec.oral2027.slides.length
     ) {
@@ -118,25 +153,33 @@
   function renderScopeCalloutHtml(lec) {
     const o = lec.oral2027;
     if (!o) return '';
+    if (state.examMode === 'final') {
+      return `
+        <div class="scope-callout written">
+          <div>📚 <strong>Full Written Final Mode:</strong> Showing complete lecture scope (${lec.pages} slides — all medical, diagnosis, and PT/treatment sections included).</div>
+          <span class="oral-scope-tag ${o.included ? 'dina' : 'written'}">${o.included ? 'Also in Oral' : 'Written Only'}</span>
+        </div>
+      `;
+    }
     if (o.type === 'slides') {
       return `
         <div class="scope-callout dina">
-          <div>🎯 <strong>Dr. Dina Official 2027 Oral Scope:</strong> ${escapeHtml(o.label)} <span style="color:var(--text-muted);font-weight:600;">(${o.slides.length} of ${lec.pages} slides)</span></div>
-          <span class="oral-scope-tag dina">In Sun 3/1 Oral</span>
+          <div>🎯 <strong>Dr. Dina Oral Scope Only:</strong> ${escapeHtml(o.label)} <span style="color:var(--text-muted);font-weight:600;">(${o.slides.length} of ${lec.pages} slides · out-of-scope content hidden)</span></div>
+          <span class="oral-scope-tag dina">Oral Only</span>
         </div>
       `;
     }
     if (o.type === 'med_to_dx') {
       return `
         <div class="scope-callout sahar">
-          <div>🎯 <strong>Dr. Sahar Official 2027 Oral Scope:</strong> Medical &amp; General info up to <strong>Diagnosis ONLY</strong> — skip PT role &amp; Treatment until Written Final.</div>
+          <div>🎯 <strong>Dr. Sahar Oral Scope Only:</strong> Medical &amp; General info up to <strong>Diagnosis ONLY</strong> (${o.slides.length} of ${lec.pages} slides · ALL Treatment hidden).</div>
           <span class="oral-scope-tag sahar">No Treatment</span>
         </div>
       `;
     }
     return `
       <div class="scope-callout written">
-        <div>📚 <strong>Written Final Only (Sun 10/1):</strong> Excluded from Sun 3/1 Final Oral — park this lecture until after Oral unless you're in Full Final mode.</div>
+        <div>📚 <strong>Written Final Only:</strong> This lecture is NOT in the Oral exam. Switch to <strong>Full Written (25)</strong> mode to study it.</div>
         <span class="oral-scope-tag written">Not in Oral</span>
       </div>
     `;
@@ -161,6 +204,9 @@
             state.activeTab = 'hub';
           }
           if (!['oral', 'final'].includes(state.examMode)) state.examMode = 'oral';
+          if (state.examMode === 'oral' && state.activeLecId && !isOralIncluded(LEC_MAP[state.activeLecId])) {
+            state.activeLecId = LECTURES.find(isOralIncluded)?.id || LECTURES[0]?.id || null;
+          }
         }
       }
     } catch (e) {
@@ -204,7 +250,7 @@
     const cur = window.PTCloudSync.getSyncKey();
     const msg = cur
       ? `Current Cloud Sync Code: "${cur}"\n\nEnter the SAME code on your phone & laptop to auto-sync across devices.\nLeave empty to disable Cloud Sync:`
-      : 'Enter a personal Cloud Sync Code (min 4 chars, e.g. "boodi-2027").\nUse the SAME code on your phone & laptop to auto-save across every device:';
+      : 'Enter a personal Cloud Sync Code (min 4 chars, e.g. "my-study-code").\nUse the SAME code on your phone & laptop to auto-save across every device:';
     const raw = window.prompt(msg, cur || '');
     if (raw === null) return;
     const clean = window.PTCloudSync.setSyncKey(raw);
@@ -470,6 +516,15 @@
     currentCard = null;
     answerRevealed = false;
     pdfRenderedSliceKey = ''; // force PDF slot refresh if in reader
+    if (mode === 'oral') {
+      if (sidebarFilter === 'oral' || sidebarFilter === 'written') {
+        sidebarFilter = 'all';
+        document.querySelectorAll('.sidebar-filters .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      }
+      if (state.activeLecId && !isOralIncluded(LEC_MAP[state.activeLecId])) {
+        state.activeLecId = LECTURES.find(isOralIncluded)?.id || LECTURES[0]?.id || null;
+      }
+    }
     scheduleSave();
     renderAll();
   }
@@ -494,8 +549,8 @@
       if (targetTab !== 'anki') state.prevNonAnkiTab = targetTab;
       state.activeTab = targetTab;
     } else if (state.activeTab === 'hub') {
-      state.activeTab = 'overview';
-      state.prevNonAnkiTab = 'overview';
+      state.activeTab = 'summary';
+      state.prevNonAnkiTab = 'summary';
     }
     if (state.activeTab === 'anki' && state.ankiScope === 'lecture') {
       currentCard = null;
@@ -518,7 +573,7 @@
 
   function toggleQuickAnki() {
     if (state.activeTab === 'anki') {
-      switchTab(state.prevNonAnkiTab || 'overview');
+      switchTab(state.prevNonAnkiTab || 'summary');
     } else {
       state.ankiScope = 'lecture';
       currentCard = null;
@@ -556,30 +611,44 @@
   function renderSidebar() {
     const list = document.getElementById('sidebarList');
     const q = sidebarQuery.trim().toLowerCase();
+    const isOralMode = state.examMode === 'oral';
 
-    const groups = state.examMode === 'oral'
+    // Show Oral/Written filter chips only in Full Written mode
+    const chipOral = document.getElementById('chipFilterOral');
+    const chipWritten = document.getElementById('chipFilterWritten');
+    if (chipOral) chipOral.classList.toggle('hidden', isOralMode);
+    if (chipWritten) chipWritten.classList.toggle('hidden', isOralMode);
+
+    const dinaOralLecs = LECTURES.filter(l => isOralIncluded(l) && l.instructor.includes('Dina'));
+    const saharOralLecs = LECTURES.filter(l => isOralIncluded(l) && l.instructor.includes('Sahar'));
+    const dinaOralSlides = dinaOralLecs.reduce((s, l) => s + (l.oral2027?.slides?.length || 0), 0);
+    const allDinaCount = LECTURES.filter(l => l.instructor.includes('Dina')).length;
+    const allSaharCount = LECTURES.filter(l => l.instructor.includes('Sahar')).length;
+
+    const groups = isOralMode
       ? [
           {
-            title: '🎯 Dr. Dina · Official Oral',
-            sub: '9 lecs · 165 sl',
+            title: '🎯 Dr. Dina · Oral',
+            sub: `${dinaOralLecs.length} lecs · ${dinaOralSlides} sl`,
             match: l => isOralIncluded(l) && l.instructor.includes('Dina')
           },
           {
-            title: '🎯 Dr. Sahar · Official Oral',
-            sub: '6 lecs · Med→Dx',
+            title: '🎯 Dr. Sahar · Oral',
+            sub: `${saharOralLecs.length} lecs · Med→Dx`,
             match: l => isOralIncluded(l) && l.instructor.includes('Sahar')
-          },
-          {
-            title: '📚 Written Final Only (After Jan 3)',
-            sub: '9 lecs',
-            match: l => !isOralIncluded(l)
           }
         ]
       : [
-          { title: 'Tier 1 · Oral Core', sub: '75.2%', match: l => l.tier === 1 },
-          { title: 'Tier 2 · Frequent Flyers', sub: '90.5%', match: l => l.tier === 2 },
-          { title: 'Tier 3 · Targeted Oral', sub: '100%', match: l => l.tier === 3 },
-          { title: 'Tier 4 · Written & Prac', sub: '7 lecs', match: l => l.tier === 4 }
+          {
+            title: '📚 Dr. Dina · Full Written',
+            sub: `${allDinaCount} lecs`,
+            match: l => l.instructor.includes('Dina')
+          },
+          {
+            title: '📚 Dr. Sahar · Full Written',
+            sub: `${allSaharCount} lecs`,
+            match: l => l.instructor.includes('Sahar')
+          }
         ];
 
     let html = '';
@@ -604,21 +673,22 @@
         const pct = Math.max(0, Math.min(100, Math.round(ls.readPct || 0)));
 
         let scopeBadge = '';
-        if (l.oral2027) {
+        if (isOralMode && l.oral2027) {
           if (l.oral2027.type === 'slides') {
             scopeBadge = `<span class="oral-scope-tag dina">${l.oral2027.slides.length} sl</span>`;
           } else if (l.oral2027.type === 'med_to_dx') {
             scopeBadge = `<span class="oral-scope-tag sahar">Med→Dx</span>`;
-          } else {
-            scopeBadge = `<span class="oral-scope-tag written">Written</span>`;
           }
+        } else if (!isOralMode) {
+          scopeBadge = isOralIncluded(l)
+            ? `<span class="oral-scope-tag dina">Oral+Wr</span>`
+            : `<span class="oral-scope-tag written">Written</span>`;
         }
 
         const masteryTitle = ls.mastery === 'none' ? 'Click to set mastery (Red/Yellow/Green)' : `Mastery: ${ls.mastery.toUpperCase()} (click to cycle)`;
-        const mutedCls = state.examMode === 'oral' && !isOralIncluded(l) ? 'style="opacity:0.62"' : '';
 
         html += `
-          <div class="lec-item ${isActive ? 'active' : ''}" data-lec="${l.id}" ${mutedCls}>
+          <div class="lec-item ${isActive ? 'active' : ''}" data-lec="${l.id}">
             <div class="lec-item-top">
               <div class="lec-item-title-wrap">
                 <div class="lec-item-num">
@@ -654,7 +724,7 @@
     });
 
     let g = 0, y = 0, r = 0;
-    const scopeLecs = state.examMode === 'oral' ? LECTURES.filter(isOralIncluded) : LECTURES;
+    const scopeLecs = getScopeLectures();
     for (const l of scopeLecs) {
       const m = getLecState(l.id).mastery;
       if (m === 'green') g++;
@@ -668,20 +738,28 @@
 
   // ==================== RENDER: TOPBAR ====================
   function updateTopbar() {
-    const lec = LEC_MAP[state.activeLecId] || LECTURES[0];
+    const scopeLecs = getScopeLectures();
+    const lec = LEC_MAP[state.activeLecId] || scopeLecs[0] || LECTURES[0];
     const ls = getLecState(lec.id);
+    const isOralMode = state.examMode === 'oral';
+    const oralCount = LECTURES.filter(isOralIncluded).length;
+    const totalCards = getEligibleCardsGlobal().length;
 
-    document.getElementById('btnModeOral').classList.toggle('active', state.examMode === 'oral');
-    document.getElementById('btnModeFinal').classList.toggle('active', state.examMode === 'final');
+    document.getElementById('btnModeOral').classList.toggle('active', isOralMode);
+    document.getElementById('btnModeFinal').classList.toggle('active', !isOralMode);
+    document.getElementById('btnModeOral').textContent = `🎯 Oral (${oralCount})`;
+    document.getElementById('btnModeFinal').textContent = `📚 Written (${LECTURES.length})`;
 
     document.getElementById('crumbTitle').textContent =
       state.activeTab === 'hub'
-        ? (state.examMode === 'oral' ? 'PT Ortho Hub — Official 2027 Oral Scope' : 'PT Ortho Hub — Full Written Final')
+        ? (isOralMode ? 'Oral Exam Hub' : 'Full Written Hub')
         : `${lec.num}: ${lec.shortTitle}`;
     document.getElementById('crumbSub').textContent =
       state.activeTab === 'hub'
-        ? (state.examMode === 'oral' ? '15 Oral Lectures (165 Dina slides + 6 Sahar Med→Dx)' : 'All 24 Lectures · 213 Slide-Grounded Cards')
-        : `${lec.instructor} · ${lec.oral2027 ? lec.oral2027.label : `Tier ${lec.tier}`}`;
+        ? (isOralMode ? `${oralCount} Oral Lecs · ${totalCards} Oral Cards` : `${LECTURES.length} Lecs · ${totalCards} Cards`)
+        : (isOralMode
+            ? `${lec.instructor} · ${lec.oral2027 ? lec.oral2027.label : 'Written Only'}`
+            : `${lec.instructor} · Full Deck (${lec.pages} slides)`);
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
@@ -691,25 +769,20 @@
 
     const lecDue = countLectureDue(lec.id);
     const overdueGlobal = countGlobalOverdue();
-    document.getElementById('tabDueBadge').textContent = overdueGlobal > 0 ? overdueGlobal : lecDue;
+    document.getElementById('tabDueBadge').textContent = state.activeTab === 'hub' ? overdueGlobal : lecDue;
 
-    const qBtn = document.getElementById('btnQuickAnki');
-    const qLbl = document.getElementById('quickAnkiLabel');
-    const inAnki = state.activeTab === 'anki';
-    qBtn.classList.toggle('is-on', inAnki);
-    qLbl.textContent = inAnki ? 'Back' : `Anki (${lecDue})`;
-
-    // MCQ badge: show saved score (e.g. 8/10) or count (10)
+    // MCQ badge: show mode-scoped saved score (e.g. 6/8) or eligible count
     const mcqBadge = document.getElementById('tabMcqBadge');
     if (mcqBadge) {
-      const qs = MCQS[lec.id] || [];
-      const ans = (state.mcqAnswers && state.mcqAnswers[lec.id]) || {};
+      const qs = getEligibleMcqsForLecture(lec);
+      const modeKey = `${state.examMode}:${lec.id}`;
+      const ans = (state.mcqAnswers && state.mcqAnswers[modeKey]) || {};
       const answeredCount = Object.keys(ans).length;
       if (answeredCount > 0 && qs.length > 0) {
         const right = qs.reduce((s, q, i) => s + (ans[i] === q.answer ? 1 : 0), 0);
         mcqBadge.textContent = `${right}/${qs.length}`;
       } else {
-        mcqBadge.textContent = String(qs.length || 10);
+        mcqBadge.textContent = String(qs.length);
       }
     }
 
@@ -724,45 +797,53 @@
   // ==================== TAB 0: HUB ====================
   function renderHub() {
     const root = document.getElementById('hubRoot');
-    const now = new Date();
-    const daysOral = Math.max(0, Math.ceil((ORAL_DATE - now) / DAY));
-    const daysWritten = Math.max(0, Math.ceil((WRITTEN_DATE - now) / DAY));
-
-    const scopeLecs = state.examMode === 'oral' ? LECTURES.filter(isOralIncluded) : LECTURES;
+    const isOralMode = state.examMode === 'oral';
+    const scopeLecs = getScopeLectures();
     const scopeCards = getEligibleCardsGlobal();
+    const scopeMcqsCount = scopeLecs.reduce((s, l) => s + getEligibleMcqsForLecture(l).length, 0);
     const readiness = computeWeightedReadiness();
     const masteredCards = scopeCards.filter(c => isCardMastered(c.id)).length;
     const overdueCount = countGlobalOverdue();
     const avgRead = Math.round(scopeLecs.reduce((s, l) => s + (getLecState(l.id).readPct || 0), 0) / Math.max(1, scopeLecs.length));
 
-    const activeLec = LEC_MAP[state.activeLecId] || LECTURES[0];
+    const activeLec = (LEC_MAP[state.activeLecId] && (!isOralMode || isOralIncluded(LEC_MAP[state.activeLecId])))
+      ? LEC_MAP[state.activeLecId]
+      : scopeLecs[0] || LECTURES[0];
 
-    const groups = state.examMode === 'oral'
+    const dinaOral = LECTURES.filter(l => isOralIncluded(l) && l.instructor.includes('Dina'));
+    const saharOral = LECTURES.filter(l => isOralIncluded(l) && l.instructor.includes('Sahar'));
+    const dinaOralSlides = dinaOral.reduce((s, l) => s + (l.oral2027?.slides?.length || 0), 0);
+    const saharOralSlides = saharOral.reduce((s, l) => s + (l.oral2027?.slides?.length || 0), 0);
+    const totalAllSlides = LECTURES.reduce((s, l) => s + (l.pages || 0), 0);
+
+    const groups = isOralMode
       ? [
           {
-            pill: 't1', badge: 'Dr. Dina · 9 Lectures · 165 Exact Slides',
-            title: 'Official Oral Scope — Filtered to Her Exact Assigned Slides',
-            lecs: LECTURES.filter(l => isOralIncluded(l) && l.instructor.includes('Dina')),
-            parked: false
+            pill: 't1',
+            badge: `Dr. Dina · ${dinaOral.length} Lectures · ${dinaOralSlides} Exact Slides`,
+            title: 'Filtered Strictly to Her Assigned Oral Slides (Zero Out-of-Scope Questions)',
+            lecs: dinaOral
           },
           {
-            pill: 't2', badge: 'Dr. Sahar · 6 Lectures · Med → Diagnosis ONLY',
-            title: 'Official Oral Scope — From Deformities Onward (No PT / No Treatment)',
-            lecs: LECTURES.filter(l => isOralIncluded(l) && l.instructor.includes('Sahar')),
-            parked: false
-          },
-          {
-            pill: 't4', badge: 'Written Final Only · 9 Lectures',
-            title: 'Excluded from Sun 3/1 Oral — Park Until After Oral for Sun 10/1 Written',
-            lecs: LECTURES.filter(l => !isOralIncluded(l)),
-            parked: true
+            pill: 't2',
+            badge: `Dr. Sahar · ${saharOral.length} Lectures · Med → Diagnosis ONLY`,
+            title: 'From Deformities through Heel Pain (All Treatment Hidden in Oral Mode)',
+            lecs: saharOral
           }
         ]
       : [
-          { pill: 't1', badge: 'Tier 1 · 75.2% of Past Oral', title: 'Must-Master Core (7 Lectures)', lecs: LECTURES.filter(l => l.tier === 1), parked: false },
-          { pill: 't2', badge: 'Tier 2 · Reaches 90.5%', title: 'High-Yield Frequent Flyers (4 Lectures)', lecs: LECTURES.filter(l => l.tier === 2), parked: false },
-          { pill: 't3', badge: 'Tier 3 · Reaches 100%', title: 'Targeted Quick-Wins (6 Lectures)', lecs: LECTURES.filter(l => l.tier === 3), parked: false },
-          { pill: 't4', badge: 'Tier 4 · Written & Prac', title: 'Trauma, Cervical & Knee Ligaments (7 Lectures)', lecs: LECTURES.filter(l => l.tier === 4), parked: false }
+          {
+            pill: 't1',
+            badge: `Dr. Dina · ${LECTURES.filter(l => l.instructor.includes('Dina')).length} Lectures`,
+            title: 'Complete Written Final Scope (All Slides, Summaries, Anki & MCQs)',
+            lecs: LECTURES.filter(l => l.instructor.includes('Dina'))
+          },
+          {
+            pill: 't2',
+            badge: `Dr. Sahar · ${LECTURES.filter(l => l.instructor.includes('Sahar')).length} Lectures`,
+            title: 'Complete Written Final Scope (Medical, Diagnosis & Full PT Treatment)',
+            lecs: LECTURES.filter(l => l.instructor.includes('Sahar'))
+          }
         ];
 
     let sectionsHtml = '';
@@ -776,17 +857,19 @@
             const ls = getLecState(l.id);
             const pct = Math.round(ls.readPct || 0);
             const eligCards = getEligibleCardsForLecture(l);
+            const eligMcqs = getEligibleMcqsForLecture(l);
             const masteredInLec = eligCards.filter(c => isCardMastered(c.id)).length;
             const dueInLec = eligCards.filter(c => isCardDue(c.id)).length;
             const o = l.oral2027 || {};
-            const scopeLine = o.type === 'slides'
-              ? `<strong style="color:var(--accent)">${escapeHtml(o.label)}</strong> (${o.slides.length}/${l.pages} sl)`
-              : o.type === 'med_to_dx'
-                ? `<strong style="color:var(--purple)">Med → Diagnosis Only</strong> (skip Tx)`
-                : `Written Final Only · ${l.pages} slides`;
+
+            const scopeLine = isOralMode
+              ? (o.type === 'slides'
+                  ? `<strong style="color:var(--accent)">${escapeHtml(o.label)}</strong> (${o.slides.length}/${l.pages} sl)`
+                  : `<strong style="color:var(--purple)">Med → Diagnosis Only</strong> (${o.slides.length}/${l.pages} sl · no Tx)`)
+              : `Full Deck · ${l.pages} slides · ${eligMcqs.length} MCQs`;
 
             return `
-              <div class="lec-card ${grp.parked ? 'is-written-parked' : ''}">
+              <div class="lec-card">
                 <div class="lec-card-head">
                   <div>
                     <div class="lec-card-title">${escapeHtml(l.num)} — ${escapeHtml(l.shortTitle)}</div>
@@ -802,12 +885,14 @@
                   <span style="font-variant-numeric:tabular-nums;font-weight:700;">${pct}% read</span>
                   <span>·</span>
                   <span>${masteredInLec}/${eligCards.length} cards</span>
+                  <span>·</span>
+                  <span>${eligMcqs.length} MCQs</span>
                 </div>
 
                 <div class="lec-card-actions">
-                  <button class="btn-mini" data-open-lec="${l.id}" data-open-tab="overview">🧭 Primer</button>
-                  <button class="btn-mini" data-open-lec="${l.id}" data-open-tab="reader">📄 PDF</button>
                   <button class="btn-mini" data-open-lec="${l.id}" data-open-tab="summary">✦ Summary</button>
+                  <button class="btn-mini" data-open-lec="${l.id}" data-open-tab="reader">📄 PDF</button>
+                  <button class="btn-mini" data-open-lec="${l.id}" data-open-tab="mcq">✅ ${eligMcqs.length}</button>
                   <button class="btn-mini accent" data-open-lec="${l.id}" data-open-tab="anki">⚡ ${dueInLec}</button>
                 </div>
               </div>
@@ -817,60 +902,53 @@
       `;
     }
 
-    const heelNote = state.examMode === 'oral' ? `
-      <div class="scope-callout sahar" style="margin-bottom:14px;">
-        <div>📌 <strong>Heads-Up on Dr. Sahar's Message:</strong> She mentioned <em>"from Deformities up to the last lecture Heel Pain (Medical → Diagnosis only, no treatment)"</em>. If a separate <strong>Heel Pain</strong> PDF gets uploaded on LMS, drop it into <code>Lec/Dr. Sahar/</code> and we can add it right in!</div>
-      </div>
-    ` : '';
-
     root.innerHTML = `
       <div class="hero-card">
         <div>
-          <div class="hero-eyebrow">${state.examMode === 'oral' ? '🎯 OFFICIAL 2027 ORAL MODE ACTIVE · SUN 3/1' : '📚 FULL WRITTEN FINAL MODE · SUN 10/1'}</div>
-          <div class="hero-title">Oral &amp; Practical in ${daysOral} days · Written Final in ${daysWritten} days</div>
+          <div class="hero-eyebrow">${isOralMode ? '🎯 STRICT ORAL EXAM MODE · 16 OFFICIAL LECTURES' : '📚 FULL WRITTEN FINAL MODE · ALL 25 LECTURES'}</div>
+          <div class="hero-title">${isOralMode ? 'PT Ortho Oral Study Hub — Zero Written Leaks' : 'PT Ortho Complete Written Final Syllabus'}</div>
           <div class="hero-desc">
             ${
-              state.examMode === 'oral'
-                ? 'Filtered to both doctors’ official 2027 oral announcements: <strong>Dr. Dina’s 9 lectures (165 exact slides only!)</strong> + <strong>Dr. Sahar’s 6 lectures (Medical → Diagnosis only, Treatment hidden)</strong>. Switch to <strong>Full Final</strong> anytime after Sun 3/1.'
-                : 'Showing all <strong>24 lectures (1,504 slides &amp; 213 cards)</strong> including full PT treatment protocols for the 50-mark Written Final on Sun 10/1.'
+              isOralMode
+                ? `Showing ONLY official oral material: <strong>Dr. Dina’s ${dinaOral.length} lectures (${dinaOralSlides} exact assigned slides)</strong> + <strong>Dr. Sahar’s ${saharOral.length} lectures including Heel Pain (${saharOralSlides} Med→Diagnosis slides, ZERO treatment)</strong>. Every summary, Anki card, and MCQ is strictly filtered.`
+                : `Showing all <strong>${LECTURES.length} lectures (${totalAllSlides} slides, ${scopeCards.length} Anki cards, ${scopeMcqsCount} MCQs)</strong> including all PT treatments, exercises, and written-only lectures.`
             }
           </div>
         </div>
         <div class="hero-actions">
-          <button id="btnHeroContinue" class="btn-primary">Continue ${escapeHtml(activeLec.num)} →</button>
-          <button id="btnHeroSpin" class="btn-ghost-light">⚡ ${state.examMode === 'oral' ? 'Oral 2027 Spinner' : 'Full Final Spinner'}</button>
+          <button id="btnHeroContinue" class="btn-primary">Study ${escapeHtml(activeLec.num)} →</button>
+          <button id="btnHeroSpin" class="btn-ghost-light">⚡ ${isOralMode ? `Oral Spinner (${scopeCards.length})` : `Written Spinner (${scopeCards.length})`}</button>
         </div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-label">${state.examMode === 'oral' ? 'Oral 2027 Readiness' : 'Full Final Readiness'}</div>
+          <div class="stat-label">${isOralMode ? 'Oral Readiness' : 'Written Readiness'}</div>
           <div class="stat-value" style="color:var(--accent)">${readiness.toFixed(1)}%</div>
-          <div class="stat-sub">${state.examMode === 'oral' ? 'Across 15 official oral lecs' : 'Across all 24 lectures'}</div>
+          <div class="stat-sub">Across ${scopeLecs.length} ${isOralMode ? 'oral lectures' : 'total lectures'}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Cards Mastered</div>
+          <div class="stat-label">Anki Mastered</div>
           <div class="stat-value" style="color:var(--green)">${masteredCards} <span style="font-size:14px;color:var(--text-muted);font-weight:600">/ ${scopeCards.length}</span></div>
-          <div class="stat-sub">${state.examMode === 'oral' ? 'Oral-eligible cards only' : 'All 213 cards'}</div>
+          <div class="stat-sub">${isOralMode ? 'Strictly oral-scoped cards' : 'All oral + written cards'}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Spaced Rep Overdue</div>
-          <div class="stat-value" style="color:${overdueCount > 0 ? 'var(--amber)' : 'var(--text)'}">${overdueCount}</div>
-          <div class="stat-sub">${overdueCount > 0 ? 'Ready for review now' : 'All reviewed cards on track'}</div>
+          <div class="stat-label">MCQ Bank Ready</div>
+          <div class="stat-value" style="color:var(--blue)">${scopeMcqsCount}</div>
+          <div class="stat-sub">${isOralMode ? 'Strictly oral-scoped MCQs' : 'Full written MCQ bank'}</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Average PDF Progress</div>
           <div class="stat-value">${avgRead}%</div>
-          <div class="stat-sub">${state.examMode === 'oral' ? 'Across 15 oral lectures' : 'Across all 24 lectures'}</div>
+          <div class="stat-sub">${overdueCount > 0 ? `${overdueCount} cards due for review` : 'All reviewed cards on track'}</div>
         </div>
       </div>
 
-      ${heelNote}
       ${sectionsHtml}
     `;
 
     document.getElementById('btnHeroContinue').addEventListener('click', () => {
-      selectLecture(activeLec.id, 'overview');
+      selectLecture(activeLec.id, 'summary');
     });
     document.getElementById('btnHeroSpin').addEventListener('click', () => {
       state.ankiScope = 'all';
@@ -896,28 +974,47 @@
   }
 
   // ==================== TAB 1: LECTURE OVERVIEW (2-MIN HEADS-UP PRIMER) ====================
+  function renderWrittenOnlyGuard(root, lec) {
+    root.innerHTML = `
+      <div class="empty-scope-card">
+        <div style="font-size:32px;margin-bottom:8px;">📚</div>
+        <h2>${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)} is Written Final Only</h2>
+        <p>This lecture is excluded from the Official Oral Exam. Switch to <strong>Full Written (25)</strong> mode to view its full summary, Anki cards, and MCQs, or pick one of the 16 Oral lectures.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button id="btnGuardSwitchFinal" class="btn-primary">📚 Switch to Full Written Mode</button>
+          <button id="btnGuardBackHub" class="tb-btn" style="padding:9px 14px;">← Back to Oral Hub</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('btnGuardSwitchFinal').addEventListener('click', () => setExamMode('final'));
+    document.getElementById('btnGuardBackHub').addEventListener('click', () => switchTab('hub'));
+  }
+
   function renderLectureOverview() {
     const lec = LEC_MAP[state.activeLecId] || LECTURES[0];
     const ls = getLecState(lec.id);
     const root = document.getElementById('overviewRoot');
+    if (state.examMode === 'oral' && !isOralIncluded(lec)) {
+      renderWrittenOnlyGuard(root, lec);
+      return;
+    }
+
     const o = lec.oral2027 || {};
-    const oralSlideCount = (state.examMode === 'oral' && o.type === 'slides') ? o.slides.length : lec.pages;
-    const estDeep = Math.max(5, Math.round(oralSlideCount * 0.48));
+    const oralSlideCount = (state.examMode === 'oral' && o.slides && o.slides.length) ? o.slides.length : lec.pages;
+    const estDeep = Math.max(4, Math.round(oralSlideCount * 0.45));
     const estSkim = Math.max(2, Math.round(oralSlideCount * 0.14));
     const pct = Math.round(ls.readPct || 0);
     const readBtnLabel = pct > 3 && pct < 98
       ? `Resume PDF (${pct}%) →`
-      : (state.examMode === 'oral' && o.type === 'slides' ? `Read ${o.slides.length} Oral Slides →` : 'Start Reading PDF →');
+      : (state.examMode === 'oral' && o.slides && o.slides.length ? `Read ${o.slides.length} Oral Slides →` : 'Start Reading PDF →');
 
     const eligCards = getEligibleCardsForLecture(lec);
     const huntQuestions = [...eligCards]
       .sort((a, b) => (b.weight || 1) - (a.weight || 1))
       .slice(0, 5);
 
-    const visibleTakeaways = lec.summary.coreTakeaways.filter(sec => {
-      if (state.examMode === 'oral' && o.excludeTreatment && classifyPillar(sec.heading).isTx) return false;
-      return true;
-    });
+    const visibleTakeaways = getVisibleTakeaways(lec);
+    const visibleTraps = getVisibleTraps(lec);
 
     const skeletonHtml = visibleTakeaways.map((sec, idx) => {
       const p = classifyPillar(sec.heading);
@@ -927,31 +1024,31 @@
         : firstLine.slice(0, 75);
       return `
         <div class="skeleton-node ${p.cls}">
-          <div class="sk-step">Part ${idx + 1} · ${p.icon} ${p.label}</div>
+          <div class="sk-step">Part ${idx + 1} · ${sec.slides ? escapeHtml(sec.slides) : p.label}</div>
           <div class="sk-title">${escapeHtml(sec.heading)}</div>
           <div class="sk-preview">${escapeHtml(preview)}</div>
         </div>
       `;
     }).join('');
 
-    const trapsHtml = lec.examTraps && lec.examTraps.length ? `
+    const trapsHtml = visibleTraps.length ? `
       <div class="traps-banner">
-        <h3>🎯 Heads-Up: What Examiners Actually Target in This Lecture</h3>
-        <ul>${lec.examTraps.map(t => `<li>${formatClinicalText(t)}</li>`).join('')}</ul>
+        <h3>🎯 Heads-Up: What Examiners Target in ${state.examMode === 'oral' ? 'Oral Scope' : 'Full Exam'}</h3>
+        <ul>${visibleTraps.map(t => `<li>${formatClinicalText(t)}</li>`).join('')}</ul>
       </div>
     ` : '';
 
     root.innerHTML = `
       <div class="primer-hero">
         <div style="flex:1;min-width:260px;">
-          <div class="hero-eyebrow">Step 1 · 2-Minute Pre-Reading Primer (Heads-Up)</div>
+          <div class="hero-eyebrow">Step 1 · 2-Minute Pre-Reading Primer</div>
           <div class="hero-title">${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)}</div>
           <div class="primer-meta-row">
-            <span class="primer-pill ${o.included ? 'hot' : ''}">
-              ${o.included ? `🎯 Oral 2027: ${escapeHtml(o.label)}` : '📚 Written Final Only (After Jan 3)'}
+            <span class="primer-pill ${state.examMode === 'oral' ? 'hot' : ''}">
+              ${state.examMode === 'oral' ? `🎯 Oral Scope: ${escapeHtml(o.label)}` : `📚 Full Written Scope (${lec.pages} slides)`}
             </span>
             <span class="primer-pill">${escapeHtml(lec.instructor)}</span>
-            <span class="primer-pill">${oralSlideCount} Slides · ~${estSkim}m Prime / ~${estDeep}m Deep</span>
+            <span class="primer-pill">${oralSlideCount} Slides · ~${estSkim}m Skim / ~${estDeep}m Deep</span>
             <span class="primer-pill">${eligCards.length} Anki Cards</span>
           </div>
         </div>
@@ -971,18 +1068,16 @@
       ${trapsHtml}
 
       <div class="section-bar" style="margin-top:4px;">
-        <h2>🗺️ Mental Skeleton — The Lecture's Main Flow</h2>
-        <span style="font-size:12px;color:var(--text-muted);">
-          ${state.examMode === 'oral' && o.excludeTreatment ? 'Treatment pillar hidden for Oral (Medical → Diagnosis only)' : `Scan these ${visibleTakeaways.length} pillars before opening Slide 1`}
-        </span>
+        <h2>🗺️ Mental Skeleton — ${state.examMode === 'oral' ? 'Oral Scope Flow' : 'Complete Lecture Flow'}</h2>
+        <span style="font-size:12px;color:var(--text-muted);">${visibleTakeaways.length} focused sections</span>
       </div>
       <div class="skeleton-track">
         ${skeletonHtml}
       </div>
 
       <div class="hunt-card">
-        <h3>🔎 Questions to Hunt For While Reading (No Spoilers)</h3>
-        <div class="hunt-sub">Keep these top exam questions in mind as you scroll — spotting answers actively doubles retention.</div>
+        <h3>🔎 Questions to Hunt For While Reading</h3>
+        <div class="hunt-sub">Keep these high-yield questions in mind as you scan the slides.</div>
         <div class="hunt-list">
           ${huntQuestions.map((c, i) => `
             <div class="hunt-item">
@@ -996,7 +1091,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:4px;">
         <button id="btnPrimerToHub" class="tb-btn" style="padding:9px 14px;">← Back to Hub</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="btnPrimerToSummary" class="tb-btn" style="padding:9px 14px;">✦ Skip to Summary</button>
+          <button id="btnPrimerToSummary" class="tb-btn" style="padding:9px 14px;">✦ Open Summary</button>
           <button id="btnPrimerToAnki" class="tb-btn active" style="padding:9px 14px;">⚡ Jump to Anki (${eligCards.length})</button>
           <button id="btnPrimerBottomPdf" class="btn-primary">${readBtnLabel}</button>
         </div>
@@ -1042,34 +1137,41 @@
     if (!o) { banner.classList.add('hidden'); return; }
 
     banner.classList.remove('hidden', 'dina', 'sahar', 'written');
-    if (o.type === 'slides') {
-      banner.classList.add('dina');
-      const filtering = state.examMode === 'oral' && state.readerOralSlidesOnly;
+    if (state.examMode === 'final') {
+      banner.classList.add('written');
       banner.innerHTML = `
-        <span>🎯 <strong>Dr. Dina Oral Scope:</strong> ${escapeHtml(o.label)} (${o.slides.length} of ${lec.pages} slides)</span>
+        <span>📚 <strong>Full Written Mode:</strong> Showing all ${lec.pages} slides (medical, diagnosis &amp; full treatment).</span>
+        <button id="btnBannerToOral" class="tb-btn" style="padding:3px 9px;font-size:11px;">Switch to Oral Mode</button>
+      `;
+      document.getElementById('btnBannerToOral').addEventListener('click', () => setExamMode('oral'));
+      return;
+    }
+
+    if (o.included && Array.isArray(o.slides) && o.slides.length) {
+      const isDina = o.type === 'slides';
+      banner.classList.add(isDina ? 'dina' : 'sahar');
+      const filtering = state.readerOralSlidesOnly;
+      const desc = isDina
+        ? `🎯 <strong>Dr. Dina Oral Scope:</strong> ${escapeHtml(o.label)} (${o.slides.length} of ${lec.pages} slides)`
+        : `🎯 <strong>Dr. Sahar Oral Scope:</strong> Med → Diagnosis ONLY (${o.slides.length} of ${lec.pages} slides · Treatment slides skipped)`;
+      banner.innerHTML = `
+        <span>${desc}</span>
         <button id="btnToggleOralSlides" class="tb-btn active" style="padding:3.5px 10px;font-size:11.5px;">
-          ${filtering ? `Showing ${o.slides.length} Oral Slides Only · Show All ${lec.pages}` : `Showing All ${lec.pages} Slides · Filter to ${o.slides.length} Oral Slides`}
+          ${filtering ? `Oral Slides Only (${o.slides.length}) · Show All ${lec.pages}` : `Showing All ${lec.pages} · Filter to ${o.slides.length} Oral Slides`}
         </button>
       `;
       document.getElementById('btnToggleOralSlides').addEventListener('click', () => {
-        if (state.examMode !== 'oral') state.examMode = 'oral';
         state.readerOralSlidesOnly = !state.readerOralSlidesOnly;
         pdfRenderedSliceKey = '';
         scheduleSave();
         updateTopbar();
         ensurePdfLoaded(false);
       });
-    } else if (o.type === 'med_to_dx') {
-      banner.classList.add('sahar');
-      banner.innerHTML = `
-        <span>🎯 <strong>Dr. Sahar Oral Scope:</strong> Study <strong>Medical &amp; General info up to Diagnosis ONLY</strong> — skip PT role &amp; Treatment slides until Written Final!</span>
-        <span style="font-size:11px;opacity:0.85;">All ${lec.pages} slides shown (multiple topics per deck)</span>
-      `;
     } else {
       banner.classList.add('written');
       banner.innerHTML = `
-        <span>📚 <strong>Written Final Only (Sun 10/1):</strong> Not included in Sun 3/1 Oral exam.</span>
-        <button id="btnBannerBackHub" class="tb-btn" style="padding:3px 9px;font-size:11px;">← Back to Oral Lectures</button>
+        <span>📚 <strong>Written Final Only:</strong> Not included in the Oral exam.</span>
+        <button id="btnBannerBackHub" class="tb-btn" style="padding:3px 9px;font-size:11px;">← Back to Oral Hub</button>
       `;
       document.getElementById('btnBannerBackHub').addEventListener('click', () => switchTab('hub'));
     }
@@ -1496,15 +1598,24 @@
   function renderSummary() {
     const lec = LEC_MAP[state.activeLecId];
     if (!lec) return;
+    const root = document.getElementById('summaryRoot');
+    if (state.examMode === 'oral' && !isOralIncluded(lec)) {
+      renderWrittenOnlyGuard(root, lec);
+      return;
+    }
+
     const ls = getLecState(lec.id);
     const o = lec.oral2027 || {};
+    const isOralMode = state.examMode === 'oral';
     const eligCards = getEligibleCardsForLecture(lec);
-    const root = document.getElementById('summaryRoot');
+    const eligMcqs = getEligibleMcqsForLecture(lec);
+    const visibleTakeaways = getVisibleTakeaways(lec);
+    const visibleTraps = getVisibleTraps(lec);
 
-    const trapsHtml = lec.examTraps && lec.examTraps.length ? `
+    const trapsHtml = visibleTraps.length ? `
       <div class="traps-banner">
-        <h3>⚠️ Examiner Oral Traps — High-Probability Questions</h3>
-        <ul>${lec.examTraps.map(t => `<li>${formatClinicalText(t)}</li>`).join('')}</ul>
+        <h3>⚠️ ${isOralMode ? 'Examiner Oral Traps — Strictly In-Scope' : 'High-Yield Exam Traps (Oral + Written)'}</h3>
+        <ul>${visibleTraps.map(t => `<li>${formatClinicalText(t)}</li>`).join('')}</ul>
       </div>
     ` : '';
 
@@ -1522,7 +1633,7 @@
 
     const rapidHtml = lec.summary.oralMustKnow && lec.summary.oralMustKnow.length ? `
       <div class="rapid-strip">
-        <h3>✦ Lock-In Rapid-Fire Facts (Say These Cold)</h3>
+        <h3>✦ Lock-In Rapid-Fire Facts (${isOralMode ? 'Say These Cold in Oral' : 'Core Must-Know Facts'})</h3>
         <div class="rapid-list">
           ${lec.summary.oralMustKnow.map((item, idx) => `
             <div class="rapid-item">
@@ -1534,19 +1645,63 @@
       </div>
     ` : '';
 
+    // Build summary cards; in Full Written mode, insert a clean divider before Written-Only sections
+    const oralSecs = visibleTakeaways.filter(s => s.scope === 'oral');
+    const writtenSecs = visibleTakeaways.filter(s => s.scope !== 'oral');
+    const renderCard = (sec) => {
+      const p = classifyPillar(sec.heading);
+      const isWr = sec.scope !== 'oral';
+      const chip = sec.slides
+        ? `<span class="slide-ref-chip ${isWr ? 'written' : ''}">${escapeHtml(sec.slides)}</span>`
+        : `<span class="pillar-tag">${isWr && !isOralMode ? 'Written Only' : p.label}</span>`;
+      return `
+        <div class="sum-card ${p.cls}">
+          <div class="sum-card-head">
+            <h3><span>${p.icon}</span><span>${escapeHtml(sec.heading)}</span></h3>
+            ${chip}
+          </div>
+          <div class="sum-card-body">
+            <ul>${sec.bullets.map(b => `<li>${formatClinicalText(b)}</li>`).join('')}</ul>
+          </div>
+        </div>
+      `;
+    };
+
+    let cardsGridHtml = '';
+    if (isOralMode) {
+      cardsGridHtml = oralSecs.map(renderCard).join('');
+    } else {
+      cardsGridHtml = oralSecs.map(renderCard).join('');
+      if (oralSecs.length && writtenSecs.length) {
+        cardsGridHtml += `
+          <div class="written-section-divider">
+            <span>📚 Written Final Only — Additional Slides &amp; PT Treatment Protocols</span>
+            <span style="font-size:11px;color:var(--text-muted);">Hidden automatically when you switch back to Oral Mode</span>
+          </div>
+        `;
+      }
+      cardsGridHtml += writtenSecs.map(renderCard).join('');
+    }
+
+    const slideCountLabel = isOralMode && o.slides && o.slides.length
+      ? `${o.slides.length} oral slides (of ${lec.pages})`
+      : `${lec.pages} slides`;
+
     root.innerHTML = `
       <div id="summaryContentWrap" class="${summaryBlurMode ? 'blur-active' : ''}">
         <div class="summary-hero">
           <div>
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-              <span class="tier-pill t${lec.tier}">${o.included ? `🎯 Oral 2027 · ${escapeHtml(o.label)}` : '📚 Written Final Only'}</span>
-              <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(lec.instructor)} · ${lec.pages} slides</span>
+              <span class="tier-pill ${isOralMode ? 't1' : 't4'}">
+                ${isOralMode ? `🎯 Oral Scope · ${escapeHtml(o.label)}` : `📚 Full Written · ${o.included ? 'Oral + Written' : 'Written Only'}`}
+              </span>
+              <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(lec.instructor)} · ${slideCountLabel}</span>
             </div>
             <h1 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)}</h1>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <button id="btnToggleBlur" class="tb-btn ${summaryBlurMode ? 'active' : ''}" title="Blur highlighted numbers, tests & red flags for instant self-testing">
-              ${summaryBlurMode ? '👁️ Blur: ON (Hover/Tap)' : '👁️ Recall Blur'}
+              ${summaryBlurMode ? '👁️ Blur: ON (Tap)' : '👁️ Recall Blur'}
             </button>
             <div class="mastery-pills">
               ${['red', 'yellow', 'green'].map(lvl => `
@@ -1563,33 +1718,18 @@
         ${trapsHtml}
 
         <div class="summary-grid">
-          ${lec.summary.coreTakeaways.map((sec, sIdx) => {
-            const p = classifyPillar(sec.heading);
-            const parkTx = state.examMode === 'oral' && o.excludeTreatment && p.isTx;
-            return `
-              <div class="sum-card ${p.cls} ${parkTx ? 'tx-parked' : ''}" data-sum-card="${sIdx}">
-                <div class="sum-card-head">
-                  <h3><span>${p.icon}</span><span>${escapeHtml(sec.heading)}</span></h3>
-                  ${
-                    parkTx
-                      ? `<button class="tb-btn" data-expand-tx="${sIdx}" style="padding:2px 8px;font-size:10.5px;">📚 Written Only (Show)</button>`
-                      : `<span class="pillar-tag">${p.label}</span>`
-                  }
-                </div>
-                <div class="sum-card-body">
-                  <ul>${sec.bullets.map(b => `<li>${formatClinicalText(b)}</li>`).join('')}</ul>
-                </div>
-              </div>
-            `;
-          }).join('')}
+          ${cardsGridHtml}
         </div>
 
         ${mnemonicsHtml}
         ${rapidHtml}
 
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;flex-wrap:wrap;gap:10px;">
-          <button id="btnSumBackPdf" class="tb-btn" style="padding:9px 14px;">← Back to PDF Reader</button>
-          <button id="btnSumBottomAnki" class="btn-primary">Start Active Recall (${eligCards.length} Anki Cards) →</button>
+          <button id="btnSumBackPdf" class="tb-btn" style="padding:9px 14px;">← Open Filtered PDF</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnSumToMcq" class="tb-btn" style="padding:9px 14px;">✅ Practice ${eligMcqs.length} MCQs</button>
+            <button id="btnSumBottomAnki" class="btn-primary">Start Active Recall (${eligCards.length} Anki Cards) →</button>
+          </div>
         </div>
       </div>
     `;
@@ -1597,15 +1737,6 @@
     document.getElementById('btnToggleBlur').addEventListener('click', () => {
       summaryBlurMode = !summaryBlurMode;
       renderSummary();
-    });
-    root.querySelectorAll('[data-expand-tx]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const card = root.querySelector(`[data-sum-card="${btn.dataset.expandTx}"]`);
-        if (card) {
-          const isExp = card.classList.toggle('expanded');
-          btn.textContent = isExp ? '📚 Written Only (Hide)' : '📚 Written Only (Show)';
-        }
-      });
     });
     root.querySelectorAll('.hl-num, .hl-test, .hl-warn').forEach(el => {
       el.addEventListener('click', () => {
@@ -1625,12 +1756,13 @@
     document.getElementById('btnSumToAnki').addEventListener('click', goAnki);
     document.getElementById('btnSumBottomAnki').addEventListener('click', goAnki);
     document.getElementById('btnSumBackPdf').addEventListener('click', () => switchTab('reader'));
+    document.getElementById('btnSumToMcq').addEventListener('click', () => switchTab('mcq'));
   }
 
   // ==================== TAB 4: ANKI & WEIGHTED SPINNER ====================
   function getActiveCardPool() {
     if (state.ankiScope === 'lecture') {
-      const lec = LEC_MAP[state.activeLecId] || LECTURES[0];
+      const lec = LEC_MAP[state.activeLecId] || getScopeLectures()[0] || LECTURES[0];
       return getEligibleCardsForLecture(lec);
     }
     return getEligibleCardsGlobal();
@@ -1714,14 +1846,23 @@
 
   function renderAnki() {
     const root = document.getElementById('ankiRoot');
-    const lec = LEC_MAP[state.activeLecId] || LECTURES[0];
+    const isOralMode = state.examMode === 'oral';
+    const scopeLecs = getScopeLectures();
+    const lec = LEC_MAP[state.activeLecId] || scopeLecs[0] || LECTURES[0];
+
+    if (isOralMode && state.ankiScope === 'lecture' && !isOralIncluded(lec)) {
+      renderWrittenOnlyGuard(root, lec);
+      return;
+    }
+
     const lecPool = getEligibleCardsForLecture(lec);
     const globalPool = getEligibleCardsGlobal();
     const pool = getActiveCardPool();
     const now = Date.now();
     const dueCount = pool.filter(c => isCardDue(c.id, now)).length;
     const masteredCount = pool.filter(c => isCardMastered(c.id)).length;
-    const hiddenTxCount = lec.cards.length - lecPool.length;
+    const hiddenCount = lec.cards.length - lecPool.length;
+    const oralLecCount = LECTURES.filter(isOralIncluded).length;
 
     if (state.ankiMode !== 'bank' && (!currentCard || !pool.some(c => c.id === currentCard.id))) {
       pickNextCard(state.ankiMode === 'spinner');
@@ -1735,11 +1876,16 @@
             const cLec = LEC_MAP[c.lecId];
             const cs = state.cards[c.id];
             const status = !cs ? 'Unseen' : cs.dueAt <= now ? 'Due Now' : `Next in ${formatInterval(cs.dueAt - now)}`;
+            const scopeTag = !isOralMode
+              ? `<span class="fc-tag ${c.oral ? 'hot' : ''}">${c.oral ? 'Oral + Written' : 'Written Only'}</span>`
+              : '';
             return `
               <div class="bank-item">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
                   <div class="fc-tags">
                     <span class="fc-tag">#${idx + 1} · ${escapeHtml(cLec.num)}</span>
+                    ${c.slides ? `<span class="slide-ref-chip ${c.oral ? '' : 'written'}">${escapeHtml(c.slides)}</span>` : ''}
+                    ${scopeTag}
                     <span class="fc-tag ${c.weight >= 5 ? 'hot' : ''}">${escapeHtml(c.tag || 'Core')}</span>
                   </div>
                   <span style="font-size:11px;color:var(--text-muted);font-weight:600;">${status}</span>
@@ -1764,7 +1910,7 @@
             </p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
               <button id="btnSwitchSpinner" class="btn-primary">🎲 Practice with Weighted Spinner</button>
-              ${state.ankiScope === 'lecture' ? `<button id="btnSwitchAllScope" class="tb-btn" style="padding:9px 14px;">Switch to All ${state.examMode === 'oral' ? '15 Oral Lectures' : '24 Lectures'}</button>` : ''}
+              ${state.ankiScope === 'lecture' ? `<button id="btnSwitchAllScope" class="tb-btn" style="padding:9px 14px;">Switch to All ${isOralMode ? `${oralLecCount} Oral Lectures` : `${LECTURES.length} Lectures`}</button>` : ''}
             </div>
           </div>
         </div>
@@ -1783,8 +1929,9 @@
             <div class="fc-meta">
               <div class="fc-tags">
                 <span class="fc-tag">${escapeHtml(cLec.num)} · ${escapeHtml(cLec.shortTitle)}</span>
+                ${currentCard.slides ? `<span class="slide-ref-chip ${currentCard.oral ? '' : 'written'}">${escapeHtml(currentCard.slides)}</span>` : ''}
                 <span class="fc-tag ${currentCard.weight >= 5 ? 'hot' : ''}">${escapeHtml(currentCard.tag || 'Oral Core')}</span>
-                ${cLec.oral2027 && cLec.oral2027.type === 'slides' ? `<span class="fc-tag">${escapeHtml(cLec.oral2027.label)}</span>` : ''}
+                ${!isOralMode ? `<span class="fc-tag">${currentCard.oral ? 'Oral + Written' : 'Written Only'}</span>` : ''}
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
                 ${state.ankiMode === 'spinner' ? `<button id="btnSpinAgain" class="tb-btn active">🎲 Spin Next</button>` : ''}
@@ -1830,8 +1977,8 @@
       `;
     }
 
-    const filterNote = (state.ankiScope === 'lecture' && hiddenTxCount > 0)
-      ? `<div style="font-size:11.5px;color:var(--purple);margin-bottom:10px;font-weight:600;">🎯 Oral 2027 Mode: ${hiddenTxCount} treatment card${hiddenTxCount > 1 ? 's' : ''} hidden for ${escapeHtml(lec.num)} (Dr. Sahar: Med → Diagnosis only). Flip to Full Final anytime to include them.</div>`
+    const filterNote = (isOralMode && state.ankiScope === 'lecture' && hiddenCount > 0)
+      ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:10px;font-weight:600;">🎯 Strict Oral Filter Active: ${hiddenCount} out-of-scope / written-only card${hiddenCount > 1 ? 's' : ''} hidden for ${escapeHtml(lec.num)}. Switch to Full Written mode anytime to study them.</div>`
       : '';
 
     root.innerHTML = `
@@ -1842,7 +1989,7 @@
               This Lecture (${lec.num} · ${lecPool.length})
             </button>
             <button class="seg-btn ${state.ankiScope === 'all' ? 'active' : ''}" data-scope="all">
-              ${state.examMode === 'oral' ? `All 15 Oral Lecs (${globalPool.length})` : `All 24 Lecs (${globalPool.length})`}
+              ${isOralMode ? `All ${oralLecCount} Oral Lecs (${globalPool.length})` : `All ${LECTURES.length} Written Lecs (${globalPool.length})`}
             </button>
           </div>
 
@@ -1910,7 +2057,7 @@
     });
   }
 
-  // ==================== TAB 5: 10-MCQ QUIZ ====================
+  // ==================== TAB 5: STRICT MODE-SCOPED MCQ QUIZ ====================
   function ensureMcqState() {
     if (!state.mcqAnswers || typeof state.mcqAnswers !== 'object') state.mcqAnswers = {};
     if (!state.mcqBest || typeof state.mcqBest !== 'object') state.mcqBest = {};
@@ -1918,48 +2065,62 @@
 
   function renderMcq() {
     ensureMcqState();
-    const lec = LEC_MAP[state.activeLecId] || LECTURES[0];
+    const isOralMode = state.examMode === 'oral';
+    const lec = LEC_MAP[state.activeLecId] || getScopeLectures()[0] || LECTURES[0];
     const root = document.getElementById('mcqRoot');
-    const allQs = MCQS[lec.id] || [];
-    if (!allQs.length) {
-      root.innerHTML = `<div class="mcq-card"><h3>No MCQs loaded for ${escapeHtml(lec.num)}.</h3></div>`;
+
+    if (isOralMode && !isOralIncluded(lec)) {
+      renderWrittenOnlyGuard(root, lec);
       return;
     }
 
-    const ansMap = state.mcqAnswers[lec.id] || {};
+    const allQs = getEligibleMcqsForLecture(lec);
+    const totalFullQs = (MCQS[lec.id] || []).length;
+    const hiddenQs = totalFullQs - allQs.length;
+
+    if (!allQs.length) {
+      root.innerHTML = `<div class="mcq-card"><h3>No MCQs available in this scope for ${escapeHtml(lec.num)}.</h3></div>`;
+      return;
+    }
+
+    const modeKey = `${state.examMode}:${lec.id}`;
+    const ansMap = state.mcqAnswers[modeKey] || {};
+    const revealAll = Boolean(mcqRevealedMap[modeKey]);
     const answeredCount = Object.keys(ansMap).length;
     const correctCount = allQs.reduce((s, q, i) => s + (ansMap[i] === q.answer ? 1 : 0), 0);
-    const best = state.mcqBest[lec.id];
+    const best = state.mcqBest[modeKey];
     const letters = ['A', 'B', 'C', 'D'];
-    const o = lec.oral2027 || {};
-    const saharOralNote = state.examMode === 'oral' && o.excludeTreatment;
 
     root.innerHTML = `
       <div class="mcq-header">
         <div>
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-            <span class="tier-pill t${lec.tier}">${escapeHtml(lec.num)} · 10 High-Yield MCQs</span>
+            <span class="tier-pill ${isOralMode ? 't1' : 't4'}">
+              ${escapeHtml(lec.num)} · ${allQs.length} ${isOralMode ? 'Oral-Only MCQs' : 'Full Written MCQs'}
+            </span>
             <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(lec.instructor)}</span>
             ${best !== undefined ? `<span class="tab-badge teal">Best: ${best}/${allQs.length}</span>` : ''}
           </div>
-          <h1 style="font-size:19px;font-weight:800;letter-spacing:-0.3px;">${escapeHtml(lec.shortTitle)} — Quick MCQ Check</h1>
+          <h1 style="font-size:19px;font-weight:800;letter-spacing:-0.3px;">${escapeHtml(lec.shortTitle)} — ${isOralMode ? 'Oral MCQ Check' : 'Full Final MCQ Check'}</h1>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <span class="mcq-score-pill">Score: ${correctCount}/${allQs.length} (${answeredCount} answered)</span>
-          <button id="btnMcqRevealAll" class="tb-btn">Show Answers</button>
+          <button id="btnMcqRevealAll" class="tb-btn ${revealAll ? 'active' : ''}">${revealAll ? 'Hide Key' : 'Show Answers'}</button>
           <button id="btnMcqReset" class="tb-btn">↺ Retry</button>
         </div>
       </div>
 
-      ${saharOralNote ? `<div class="scope-callout sahar" style="margin-bottom:14px;"><div>🎯 <strong>Dr. Sahar Oral Note:</strong> Any treatment question below is tagged <strong>Written Only</strong> so you can focus on Medical → Diagnosis first.</div></div>` : ''}
+      ${isOralMode && hiddenQs > 0 ? `<div class="scope-callout dina" style="margin-bottom:14px;"><div>🎯 <strong>Strict Oral Filter Active:</strong> ${hiddenQs} out-of-scope / written-only MCQ${hiddenQs > 1 ? 's' : ''} hidden. Every question below is strictly inside ${escapeHtml(lec.instructor)}’s official oral scope.</div></div>` : ''}
 
       <div class="mcq-list">
         ${allQs.map((q, qi) => {
           const picked = ansMap[qi];
           const isAnswered = picked !== undefined;
           const isRight = isAnswered && picked === q.answer;
-          const cardCls = isAnswered ? (isRight ? 'is-correct' : 'is-wrong') : '';
-          const txBadge = (saharOralNote && q.isTreatment)
+          const showKeyOnly = !isAnswered && revealAll;
+          const cardCls = isAnswered ? (isRight ? 'is-correct' : 'is-wrong') : (showKeyOnly ? 'is-revealed-only' : '');
+          const slideChip = q.slides ? `<span class="slide-ref-chip ${q.oral ? '' : 'written'}">${escapeHtml(q.slides)}</span>` : '';
+          const wrBadge = (!isOralMode && !q.oral)
             ? `<span class="oral-scope-tag written">Written Only</span>`
             : '';
 
@@ -1967,7 +2128,7 @@
             <div class="mcq-card ${cardCls}">
               <div class="mcq-q-row">
                 <div class="mcq-q"><span class="mcq-num">Q${qi + 1}</span>${escapeHtml(q.q)}</div>
-                ${txBadge}
+                <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;">${slideChip}${wrBadge}</div>
               </div>
               <div class="mcq-options">
                 ${q.options.map((opt, oi) => {
@@ -1975,6 +2136,8 @@
                   if (isAnswered) {
                     if (oi === q.answer) cls = 'correct';
                     else if (oi === picked) cls = 'wrong';
+                  } else if (showKeyOnly && oi === q.answer) {
+                    cls = 'revealed-correct';
                   }
                   return `
                     <button class="mcq-opt ${cls}" data-qi="${qi}" data-oi="${oi}" ${isAnswered ? 'disabled' : ''}>
@@ -1988,6 +2151,10 @@
                 <div class="mcq-exp">
                   <strong>${isRight ? '✓ Correct!' : `✗ Answer: ${letters[q.answer]}`}</strong> — ${escapeHtml(q.exp)}
                 </div>
+              ` : showKeyOnly ? `
+                <div class="mcq-exp">
+                  <strong>👁️ Key: ${letters[q.answer]}</strong> (unanswered — not counted in score) — ${escapeHtml(q.exp)}
+                </div>
               ` : ''}
             </div>
           `;
@@ -1996,7 +2163,7 @@
 
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <button id="btnMcqToAnki" class="tb-btn" style="padding:9px 14px;">← Back to Anki</button>
-        <button id="btnMcqBottomRetry" class="btn-primary">↺ Retry All 10 MCQs</button>
+        <button id="btnMcqBottomRetry" class="btn-primary">↺ Retry All ${allQs.length} MCQs</button>
       </div>
     `;
 
@@ -2004,13 +2171,13 @@
       btn.addEventListener('click', () => {
         const qi = Number(btn.dataset.qi);
         const oi = Number(btn.dataset.oi);
-        if (!state.mcqAnswers[lec.id]) state.mcqAnswers[lec.id] = {};
-        if (state.mcqAnswers[lec.id][qi] !== undefined) return;
-        state.mcqAnswers[lec.id][qi] = oi;
-        const ans = state.mcqAnswers[lec.id];
+        if (!state.mcqAnswers[modeKey]) state.mcqAnswers[modeKey] = {};
+        if (state.mcqAnswers[modeKey][qi] !== undefined) return;
+        state.mcqAnswers[modeKey][qi] = oi;
+        const ans = state.mcqAnswers[modeKey];
         if (Object.keys(ans).length === allQs.length) {
           const score = allQs.reduce((s, q, i) => s + (ans[i] === q.answer ? 1 : 0), 0);
-          state.mcqBest[lec.id] = Math.max(state.mcqBest[lec.id] || 0, score);
+          state.mcqBest[modeKey] = Math.max(state.mcqBest[modeKey] || 0, score);
         }
         scheduleSave();
         updateTopbar();
@@ -2019,17 +2186,13 @@
     });
 
     document.getElementById('btnMcqRevealAll').addEventListener('click', () => {
-      if (!state.mcqAnswers[lec.id]) state.mcqAnswers[lec.id] = {};
-      allQs.forEach((q, i) => {
-        if (state.mcqAnswers[lec.id][i] === undefined) state.mcqAnswers[lec.id][i] = q.answer;
-      });
-      scheduleSave();
-      updateTopbar();
+      mcqRevealedMap[modeKey] = !mcqRevealedMap[modeKey];
       renderMcq();
     });
 
     const resetQuiz = () => {
-      delete state.mcqAnswers[lec.id];
+      delete state.mcqAnswers[modeKey];
+      delete mcqRevealedMap[modeKey];
       scheduleSave();
       updateTopbar();
       renderMcq();
@@ -2088,7 +2251,8 @@
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
-    document.getElementById('btnQuickAnki').addEventListener('click', toggleQuickAnki);
+    const qAnki = document.getElementById('btnQuickAnki');
+    if (qAnki) qAnki.addEventListener('click', toggleQuickAnki);
     document.getElementById('savePill').addEventListener('click', promptCloudSyncKey);
     const sbSync = document.getElementById('btnSidebarSync');
     if (sbSync) sbSync.addEventListener('click', promptCloudSyncKey);

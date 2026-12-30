@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT Ortho Study Hub — BUC Level 4</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EPO%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="vendor/pdf_viewer.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -17,7 +18,7 @@
             <div class="brand-mark">PO</div>
             <div style="text-align:left;">
               <div class="brand-title">PT Ortho Hub</div>
-              <div class="brand-sub">24 Lectures · Oral &amp; Written</div>
+              <div id="brandSub" class="brand-sub">16 Oral · 25 Written Lectures</div>
             </div>
           </button>
           <button id="btnCollapseSidebar" class="icon-btn" title="Hide sidebar" aria-label="Hide sidebar">✕</button>
@@ -25,13 +26,13 @@
 
         <input id="sidebarSearch" class="sidebar-search" type="text" placeholder="Filter lectures..." />
 
-        <div class="sidebar-filters">
+        <div id="sidebarFilters" class="sidebar-filters">
           <button class="chip-btn active" data-filter="all">All</button>
-          <button class="chip-btn" data-filter="oral">🎯 Oral (15)</button>
-          <button class="chip-btn" data-filter="dina">Dina</button>
-          <button class="chip-btn" data-filter="sahar">Sahar</button>
+          <button class="chip-btn" data-filter="dina">Dr. Dina</button>
+          <button class="chip-btn" data-filter="sahar">Dr. Sahar</button>
           <button class="chip-btn" data-filter="due">Due</button>
-          <button class="chip-btn" data-filter="written">Written (9)</button>
+          <button class="chip-btn hidden" data-filter="oral" id="chipFilterOral">🎯 Oral (16)</button>
+          <button class="chip-btn hidden" data-filter="written" id="chipFilterWritten">📚 Written Only (9)</button>
         </div>
       </div>
 
@@ -68,37 +69,37 @@
         </div>
 
         <nav class="tab-nav" role="tablist">
-          <button class="tab-btn active" data-tab="hub" title="All 24 lectures & exam readiness dashboard">
+          <button class="tab-btn active" data-tab="hub" title="Dashboard & exam readiness">
             <span>🏠</span><span class="t-label">Hub</span>
           </button>
-          <button class="tab-btn" data-tab="overview" title="2-minute pre-reading heads-up for current lecture">
-            <span>🧭</span><span class="t-label">Overview</span>
+          <button class="tab-btn" data-tab="overview" title="2-minute pre-reading primer">
+            <span>🧭</span><span class="t-label">Primer</span>
           </button>
-          <button class="tab-btn" data-tab="reader" title="Selectable PDF viewer with live scroll progress">
-            <span>📄</span><span class="t-label">Reader</span>
+          <button class="tab-btn" data-tab="reader" title="Slide-filtered PDF viewer">
+            <span>📄</span><span class="t-label">PDF</span>
             <span id="tabReadPct" class="tab-badge teal">0%</span>
           </button>
-          <button class="tab-btn" data-tab="summary" title="High-yield visual summary & memory hooks">
+          <button class="tab-btn" data-tab="summary" title="High-yield exam summary">
             <span>✦</span><span class="t-label">Summary</span>
           </button>
-          <button class="tab-btn" data-tab="anki" title="Spaced repetition & weighted oral spinner">
+          <button class="tab-btn" data-tab="anki" title="Spaced repetition & oral spinner (Shortcut: A)">
             <span>⚡</span><span class="t-label">Anki</span>
             <span id="tabDueBadge" class="tab-badge due">0</span>
           </button>
-          <button class="tab-btn" data-tab="mcq" title="10 high-yield MCQs per lecture">
+          <button class="tab-btn" data-tab="mcq" title="High-yield MCQ quiz">
             <span>✅</span><span class="t-label">MCQs</span>
-            <span id="tabMcqBadge" class="tab-badge teal">10</span>
+            <span id="tabMcqBadge" class="tab-badge teal">0</span>
           </button>
         </nav>
 
         <div class="topbar-right">
-          <div class="mode-switch" title="Switch between Official 2027 Oral Scope and Full Written Final">
-            <button id="btnModeOral" class="mode-btn active">🎯 Oral 2027</button>
-            <button id="btnModeFinal" class="mode-btn">📚 Full Final</button>
+          <div class="mode-switch" title="Switch strictly between Official Oral Scope and Full Written Final">
+            <button id="btnModeOral" class="mode-btn active">🎯 Oral (16)</button>
+            <button id="btnModeFinal" class="mode-btn">📚 Written (25)</button>
           </div>
 
           <div class="timer-wrap">
-            <button id="btnTimerPill" class="timer-pill" title="Lecture Commit Timer (Shortcut: T)">
+            <button id="btnTimerPill" class="timer-pill" title="Focus Commit Timer (Shortcut: T)">
               <span id="timerIcon">⏱</span>
               <span id="timerDisplay" class="timer-display">25:00</span>
             </button>
@@ -130,11 +131,8 @@
             </div>
           </div>
 
-          <button id="btnQuickAnki" class="anki-toggle-btn" title="Toggle Anki for current lecture (Shortcut: A)">
-            <span>⚡</span><span id="quickAnkiLabel">Anki</span>
-          </button>
-          <button id="savePill" class="save-pill" style="cursor:pointer;" title="Click to set your personal Cloud Sync Code (syncs across phone & laptop)">Saved ✓</button>
-          <button id="btnTheme" class="icon-btn" title="Toggle Light / Dark mode">🌙</button>
+          <button id="savePill" class="save-pill" style="cursor:pointer;" title="Click to set your personal Cloud Sync Code">Saved ✓</button>
+          <button id="btnTheme" class="icon-btn" title="Toggle Light / Dark mode" aria-label="Toggle theme">🌙</button>
         </div>
       </header>
 
@@ -173,7 +171,7 @@
           </div>
         </div>
 
-        <!-- Official 2027 Oral Scope Strip (Dynamic per lecture) -->
+        <!-- Official Oral Scope Strip (Dynamic per lecture) -->
         <div id="pdfScopeBanner" class="pdf-scope-banner hidden"></div>
 
         <!-- Live Scroll Progress Bar -->
@@ -196,7 +194,7 @@
         <div class="container" id="ankiRoot"></div>
       </section>
 
-      <!-- TAB 5: 10-MCQ QUIZ -->
+      <!-- TAB 5: MCQ QUIZ -->
       <section id="viewMcq" class="view-panel hidden">
         <div class="container" id="mcqRoot"></div>
       </section>
@@ -207,9 +205,9 @@
   <script src="vendor/pdf.min.js"></script>
   <!-- Cross-device Cloud Sync (Supabase REST) -->
   <script src="cloud_sync.js"></script>
-  <!-- Slide-grounded data for all 24 PT Ortho lectures -->
+  <!-- Slide-grounded data for all 25 PT Ortho lectures -->
   <script src="lectures_data.js"></script>
-  <!-- 240 Slide-grounded MCQs (10 per lecture) -->
+  <!-- Slide-grounded MCQs (Oral + Written) -->
   <script src="mcqs_data.js"></script>
   <!-- App Logic -->
   <script src="app.js"></script>
