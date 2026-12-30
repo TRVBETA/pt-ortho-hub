@@ -28,6 +28,12 @@
   let mcqRevealedMap = {}; // modeKey -> boolean (Show Answers without faking score!)
   let masteredHideAnswers = false; // Toggle answer visibility in Mastered sub-page
 
+  // Highlighter ephemeral UI state (shared color across PDF Reader & Summary)
+  let hlActive = false;
+  let hlColor = 'yellow';
+  let hlEraser = false;
+  let hlDrag = null;
+
   // PDF viewer ephemeral state
   let pdfDoc = null;          // PDF.js doc (fallback) OR { mode: 'server', numPages, width, height, relPath }
   let pdfLoadSeq = 0;
@@ -57,6 +63,8 @@
       ankiMode: 'due',
       lectures: {},
       cards: {},
+      pdfHighlights: {},
+      summaryHighlights: {},
       timer: {
         mode: 'down',
         presetMin: 25,
@@ -71,6 +79,11 @@
         daily: {}
       }
     };
+  }
+
+  function ensureHighlightsState() {
+    if (!state.pdfHighlights || typeof state.pdfHighlights !== 'object') state.pdfHighlights = {};
+    if (!state.summaryHighlights || typeof state.summaryHighlights !== 'object') state.summaryHighlights = {};
   }
 
   function getLecState(id) {
@@ -1385,6 +1398,7 @@
 
     stack.innerHTML = '';
     stack.appendChild(frag);
+    syncPdfHlToolbarUI();
 
     document.getElementById('btnEndToSummary').addEventListener('click', () => switchTab('summary'));
     document.getElementById('btnEndToAnki').addEventListener('click', () => {
@@ -1457,6 +1471,7 @@
         slotEl.appendChild(img);
         slotEl.appendChild(textLayer);
         slotEl.appendChild(badge);
+        renderPdfPageHighlights(pdfLoadedLecId, pageNum, slotEl);
         pdfRendered.add(pageNum);
 
         // Fetch selectable text spans asynchronously (non-blocking)
@@ -1518,6 +1533,7 @@
       slotEl.appendChild(canvas);
       slotEl.appendChild(textLayerDiv);
       slotEl.appendChild(badge);
+      renderPdfPageHighlights(pdfLoadedLecId, pageNum, slotEl);
 
       try {
         const textContent = await page.getTextContent();
@@ -1607,7 +1623,325 @@
     });
   }
 
+  // ==================== LECTURE HIGHLIGHTER ENGINE (PDF SLIDES) ====================
+  function getPdfPageHighlights(lecId, pageNum) {
+    ensureHighlightsState();
+    const lecMap = state.pdfHighlights[lecId];
+    if (!lecMap || !Array.isArray(lecMap[pageNum])) return [];
+    return lecMap[pageNum];
+  }
+
+  function addPdfPageHighlights(lecId, pageNum, items) {
+    if (!lecId || !items.length) return;
+    ensureHighlightsState();
+    if (!state.pdfHighlights[lecId]) state.pdfHighlights[lecId] = {};
+    if (!Array.isArray(state.pdfHighlights[lecId][pageNum])) state.pdfHighlights[lecId][pageNum] = [];
+    state.pdfHighlights[lecId][pageNum].push(...items);
+  }
+
+  function countLecturePdfHighlights(lecId) {
+    ensureHighlightsState();
+    const lecMap = state.pdfHighlights[lecId];
+    if (!lecMap) return 0;
+    let count = 0;
+    for (const arr of Object.values(lecMap)) {
+      if (Array.isArray(arr)) count += arr.length;
+    }
+    return count;
+  }
+
+  function renderPdfPageHighlights(lecId, pageNum, slotEl) {
+    if (!slotEl) return;
+    let layer = slotEl.querySelector('.pdf-hl-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'pdf-hl-layer';
+      const badge = slotEl.querySelector('.pdf-page-num');
+      if (badge) slotEl.insertBefore(layer, badge);
+      else slotEl.appendChild(layer);
+    }
+    const items = lecId ? getPdfPageHighlights(lecId, pageNum) : [];
+    layer.innerHTML = '';
+    if (!items.length) return;
+    const frag = document.createDocumentFragment();
+    for (const hl of items) {
+      const box = document.createElement('div');
+      const color = ['yellow', 'green', 'pink', 'blue'].includes(hl.color) ? hl.color : 'yellow';
+      box.className = `pdf-hl-box hl-${color}`;
+      box.dataset.hlId = hl.id;
+      box.dataset.page = String(pageNum);
+      box.style.left = hl.x + '%';
+      box.style.top = hl.y + '%';
+      box.style.width = hl.w + '%';
+      box.style.height = hl.h + '%';
+      frag.appendChild(box);
+    }
+    layer.appendChild(frag);
+  }
+
+  function refreshAllVisiblePdfHighlights() {
+    if (!pdfLoadedLecId) return;
+    document.querySelectorAll('#pdfPagesStack .pdf-page-slot').forEach(slot => {
+      const pNum = Number(slot.dataset.page);
+      if (pNum && slot.querySelector('.pdf-hl-layer')) {
+        renderPdfPageHighlights(pdfLoadedLecId, pNum, slot);
+      }
+    });
+    syncPdfHlToolbarUI();
+  }
+
+  function syncPdfHlToolbarUI() {
+    const btnToggle = document.getElementById('btnPdfHighlight');
+    const tools = document.getElementById('pdfHlTools');
+    const btnEraser = document.getElementById('btnPdfHlEraser');
+    const btnUndo = document.getElementById('btnPdfHlUndo');
+    const stack = document.getElementById('pdfPagesStack');
+
+    if (btnToggle) {
+      btnToggle.classList.toggle('active', hlActive);
+      btnToggle.textContent = hlActive ? '🖍️ Highlight: ON' : '🖍️ Highlight';
+    }
+    if (tools) tools.classList.toggle('hidden', !hlActive);
+    document.querySelectorAll('#pdfHlTools [data-hl-color]').forEach(sw => {
+      sw.classList.toggle('active', !hlEraser && sw.dataset.hlColor === hlColor);
+    });
+    if (btnEraser) btnEraser.classList.toggle('active', hlActive && hlEraser);
+    if (btnUndo) {
+      const hasAny = Boolean(pdfLoadedLecId && countLecturePdfHighlights(pdfLoadedLecId) > 0);
+      btnUndo.disabled = !hasAny;
+      btnUndo.style.opacity = hasAny ? '1' : '0.45';
+    }
+    if (stack) {
+      stack.classList.toggle('hl-draw-mode', hlActive && !hlEraser);
+      stack.classList.toggle('hl-erase-mode', hlActive && hlEraser);
+    }
+  }
+
+  function highlightPdfSelection() {
+    if (!pdfLoadedLecId) return false;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return false;
+    const stack = document.getElementById('pdfPagesStack');
+    if (!stack) return false;
+    const range = sel.getRangeAt(0);
+    if (!stack.contains(range.commonAncestorContainer)) return false;
+
+    const rects = Array.from(range.getClientRects()).filter(r => r.width >= 3 && r.height >= 3);
+    if (!rects.length) return false;
+
+    const slots = Array.from(stack.querySelectorAll('.pdf-page-slot'));
+    const byPage = new Map();
+    const ts = Date.now();
+    const round2 = (v) => Math.round(v * 100) / 100;
+
+    for (const r of rects) {
+      const midX = (r.left + r.right) / 2;
+      const midY = (r.top + r.bottom) / 2;
+      const slot = slots.find(s => {
+        const sr = s.getBoundingClientRect();
+        return midX >= sr.left && midX <= sr.right && midY >= sr.top && midY <= sr.bottom;
+      });
+      if (!slot) continue;
+      const sr = slot.getBoundingClientRect();
+      if (sr.width <= 0 || sr.height <= 0) continue;
+      const x = Math.max(0, Math.min(100, ((r.left - sr.left) / sr.width) * 100));
+      const y = Math.max(0, Math.min(100, ((r.top - sr.top) / sr.height) * 100));
+      const w = Math.max(0, Math.min(100 - x, (r.width / sr.width) * 100));
+      const h = Math.max(0, Math.min(100 - y, (r.height / sr.height) * 100));
+      if (w < 0.5 || h < 0.4) continue;
+      const pNum = Number(slot.dataset.page);
+      if (!byPage.has(pNum)) byPage.set(pNum, { slot, items: [] });
+      byPage.get(pNum).items.push({
+        id: `h_${ts}_${Math.random().toString(36).slice(2, 6)}`,
+        x: round2(x), y: round2(y), w: round2(w), h: round2(h),
+        color: hlColor, ts
+      });
+    }
+
+    if (!byPage.size) return false;
+    for (const [pNum, entry] of byPage.entries()) {
+      addPdfPageHighlights(pdfLoadedLecId, pNum, entry.items);
+      renderPdfPageHighlights(pdfLoadedLecId, pNum, entry.slot);
+    }
+    sel.removeAllRanges();
+    scheduleSave();
+    syncPdfHlToolbarUI();
+    return true;
+  }
+
+  function undoLastPdfHighlight() {
+    if (!pdfLoadedLecId) return;
+    ensureHighlightsState();
+    const lecMap = state.pdfHighlights[pdfLoadedLecId];
+    if (!lecMap) return;
+
+    let maxTs = -1;
+    let fallbackPage = null;
+    for (const [pKey, arr] of Object.entries(lecMap)) {
+      if (!Array.isArray(arr) || !arr.length) continue;
+      fallbackPage = pKey;
+      for (const h of arr) {
+        if ((h.ts || 0) > maxTs) maxTs = h.ts || 0;
+      }
+    }
+    if (fallbackPage === null) return;
+
+    const touchedPages = new Set();
+    if (maxTs > 0) {
+      for (const [pKey, arr] of Object.entries(lecMap)) {
+        if (!Array.isArray(arr)) continue;
+        const before = arr.length;
+        const next = arr.filter(h => (h.ts || 0) !== maxTs);
+        if (next.length !== before) {
+          touchedPages.add(Number(pKey));
+          if (next.length) lecMap[pKey] = next;
+          else delete lecMap[pKey];
+        }
+      }
+    } else {
+      lecMap[fallbackPage].pop();
+      if (!lecMap[fallbackPage].length) delete lecMap[fallbackPage];
+      touchedPages.add(Number(fallbackPage));
+    }
+
+    for (const pNum of touchedPages) {
+      const slot = document.querySelector(`#pdfPagesStack .pdf-page-slot[data-page="${pNum}"]`);
+      if (slot) renderPdfPageHighlights(pdfLoadedLecId, pNum, slot);
+    }
+    scheduleSave();
+    syncPdfHlToolbarUI();
+  }
+
+  function bindPdfHighlighterPointerEvents() {
+    const stack = document.getElementById('pdfPagesStack');
+    if (!stack) return;
+    const clamp = (v) => Math.max(0, Math.min(100, v));
+    const round2 = (v) => Math.round(v * 100) / 100;
+
+    stack.addEventListener('pointerdown', (e) => {
+      if (!hlActive || !pdfLoadedLecId) return;
+
+      // Eraser mode: click any highlight box to delete it
+      if (hlEraser) {
+        const box = e.target.closest('.pdf-hl-box');
+        if (!box || box.classList.contains('pdf-hl-preview')) return;
+        e.preventDefault();
+        const pNum = Number(box.dataset.page);
+        const hlId = box.dataset.hlId;
+        ensureHighlightsState();
+        const lecMap = state.pdfHighlights[pdfLoadedLecId];
+        if (lecMap && Array.isArray(lecMap[pNum])) {
+          lecMap[pNum] = lecMap[pNum].filter(h => h.id !== hlId);
+          if (!lecMap[pNum].length) delete lecMap[pNum];
+          const slot = box.closest('.pdf-page-slot');
+          renderPdfPageHighlights(pdfLoadedLecId, pNum, slot);
+          scheduleSave();
+          syncPdfHlToolbarUI();
+        }
+        return;
+      }
+
+      // Draw mode: drag anywhere on a slide (works on both text & image slides)
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      const layer = e.target.closest('.pdf-hl-layer');
+      const slot = layer && layer.closest('.pdf-page-slot');
+      if (!layer || !slot) return;
+
+      e.preventDefault();
+      try { layer.setPointerCapture(e.pointerId); } catch (_) {}
+      const rect = slot.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const startX = clamp(((e.clientX - rect.left) / rect.width) * 100);
+      const startY = clamp(((e.clientY - rect.top) / rect.height) * 100);
+      const preview = document.createElement('div');
+      preview.className = `pdf-hl-box hl-${hlColor} pdf-hl-preview`;
+      preview.style.left = startX + '%';
+      preview.style.top = startY + '%';
+      preview.style.width = '0%';
+      preview.style.height = '0%';
+      layer.appendChild(preview);
+
+      hlDrag = {
+        pointerId: e.pointerId,
+        layer,
+        slot,
+        pageNum: Number(slot.dataset.page),
+        startX,
+        startY,
+        curX: startX,
+        curY: startY,
+        preview
+      };
+    });
+
+    stack.addEventListener('pointermove', (e) => {
+      if (!hlDrag || e.pointerId !== hlDrag.pointerId) return;
+      const rect = hlDrag.slot.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      hlDrag.curX = clamp(((e.clientX - rect.left) / rect.width) * 100);
+      hlDrag.curY = clamp(((e.clientY - rect.top) / rect.height) * 100);
+      const x = Math.min(hlDrag.startX, hlDrag.curX);
+      const y = Math.min(hlDrag.startY, hlDrag.curY);
+      const w = Math.abs(hlDrag.curX - hlDrag.startX);
+      const h = Math.abs(hlDrag.curY - hlDrag.startY);
+      hlDrag.preview.style.left = x + '%';
+      hlDrag.preview.style.top = y + '%';
+      hlDrag.preview.style.width = w + '%';
+      hlDrag.preview.style.height = h + '%';
+    });
+
+    const finishDrag = (e, commit) => {
+      if (!hlDrag || e.pointerId !== hlDrag.pointerId) return;
+      const drag = hlDrag;
+      hlDrag = null;
+      try { drag.layer.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (drag.preview && drag.preview.parentNode) drag.preview.parentNode.removeChild(drag.preview);
+
+      if (!commit || !pdfLoadedLecId) return;
+      const x = Math.min(drag.startX, drag.curX);
+      const y = Math.min(drag.startY, drag.curY);
+      const w = Math.abs(drag.curX - drag.startX);
+      const h = Math.abs(drag.curY - drag.startY);
+      if (w < 0.8 || h < 0.5) return;
+
+      const ts = Date.now();
+      addPdfPageHighlights(pdfLoadedLecId, drag.pageNum, [{
+        id: `h_${ts}_${Math.random().toString(36).slice(2, 6)}`,
+        x: round2(x), y: round2(y), w: round2(w), h: round2(h),
+        color: hlColor, ts
+      }]);
+      renderPdfPageHighlights(pdfLoadedLecId, drag.pageNum, drag.slot);
+      scheduleSave();
+      syncPdfHlToolbarUI();
+    };
+
+    stack.addEventListener('pointerup', (e) => finishDrag(e, true));
+    stack.addEventListener('pointercancel', (e) => finishDrag(e, false));
+  }
+
   // ==================== TAB 3: HIGH-YIELD VISUAL SUMMARY ====================
+  function slugKey(str) {
+    return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 28) || 'sec';
+  }
+
+  function syncSummaryHlUI() {
+    const wrap = document.getElementById('summaryContentWrap');
+    const btn = document.getElementById('btnSumHighlight');
+    const swatches = document.getElementById('sumHlSwatches');
+    if (wrap) wrap.classList.toggle('sum-hl-mode', hlActive);
+    if (btn) {
+      btn.classList.toggle('active', hlActive);
+      btn.textContent = hlActive ? '🖍️ Highlight: ON' : '🖍️ Highlight';
+    }
+    if (swatches) {
+      swatches.classList.toggle('hidden', !hlActive);
+      swatches.querySelectorAll('[data-sum-hl-color]').forEach(sw => {
+        sw.classList.toggle('active', sw.dataset.sumHlColor === hlColor);
+      });
+    }
+  }
+
   function renderSummary() {
     const lec = LEC_MAP[state.activeLecId];
     if (!lec) return;
@@ -1616,6 +1950,13 @@
       renderWrittenOnlyGuard(root, lec);
       return;
     }
+
+    ensureHighlightsState();
+    const sumHlMap = state.summaryHighlights[lec.id] || {};
+    const hlCls = (key) => {
+      const c = sumHlMap[key];
+      return ['yellow', 'green', 'pink', 'blue'].includes(c) ? `sum-hl-${c}` : '';
+    };
 
     const ls = getLecState(lec.id);
     const o = lec.oral2027 || {};
@@ -1628,19 +1969,25 @@
     const trapsHtml = visibleTraps.length ? `
       <div class="traps-banner">
         <h3>⚠️ ${isOralMode ? 'Examiner Oral Traps — Strictly In-Scope' : 'High-Yield Exam Traps (Oral + Written)'}</h3>
-        <ul>${visibleTraps.map(t => `<li>${formatClinicalText(t)}</li>`).join('')}</ul>
+        <ul>${visibleTraps.map((t, ti) => {
+          const key = `trap:${slugKey(t)}:${ti}`;
+          return `<li data-shl-key="${escapeHtml(key)}" class="${hlCls(key)}">${formatClinicalText(t)}</li>`;
+        }).join('')}</ul>
       </div>
     ` : '';
 
     const mnemonicsHtml = lec.summary.mnemonics && lec.summary.mnemonics.length ? `
       <div class="mnemonic-wrap">
         <h3>🧠 Memory Hooks &amp; Mnemonics</h3>
-        ${lec.summary.mnemonics.map(m => `
-          <div class="mnemonic-item">
-            <div class="mn-phrase">${escapeHtml(m.title)} — ${escapeHtml(m.phrase)}</div>
-            <div class="mn-meaning">${formatClinicalText(m.meaning)}</div>
-          </div>
-        `).join('')}
+        ${lec.summary.mnemonics.map((m, mi) => {
+          const key = `mn:${mi}`;
+          return `
+            <div class="mnemonic-item ${hlCls(key)}" data-shl-key="${key}">
+              <div class="mn-phrase">${escapeHtml(m.title)} — ${escapeHtml(m.phrase)}</div>
+              <div class="mn-meaning">${formatClinicalText(m.meaning)}</div>
+            </div>
+          `;
+        }).join('')}
       </div>
     ` : '';
 
@@ -1648,12 +1995,15 @@
       <div class="rapid-strip">
         <h3>✦ Lock-In Rapid-Fire Facts (${isOralMode ? 'Say These Cold in Oral' : 'Core Must-Know Facts'})</h3>
         <div class="rapid-list">
-          ${lec.summary.oralMustKnow.map((item, idx) => `
-            <div class="rapid-item">
-              <span class="rapid-num">${idx + 1}</span>
-              <span>${formatClinicalText(item)}</span>
-            </div>
-          `).join('')}
+          ${lec.summary.oralMustKnow.map((item, idx) => {
+            const key = `rapid:${idx}`;
+            return `
+              <div class="rapid-item ${hlCls(key)}" data-shl-key="${key}">
+                <span class="rapid-num">${idx + 1}</span>
+                <span>${formatClinicalText(item)}</span>
+              </div>
+            `;
+          }).join('')}
         </div>
       </div>
     ` : '';
@@ -1664,6 +2014,7 @@
     const renderCard = (sec) => {
       const p = classifyPillar(sec.heading);
       const isWr = sec.scope !== 'oral';
+      const secPrefix = `${isWr ? 'w' : 'o'}:${slugKey(sec.heading)}`;
       const chip = sec.slides
         ? `<span class="slide-ref-chip ${isWr ? 'written' : ''}">${escapeHtml(sec.slides)}</span>`
         : `<span class="pillar-tag">${isWr && !isOralMode ? 'Written Only' : p.label}</span>`;
@@ -1674,7 +2025,10 @@
             ${chip}
           </div>
           <div class="sum-card-body">
-            <ul>${sec.bullets.map(b => `<li>${formatClinicalText(b)}</li>`).join('')}</ul>
+            <ul>${sec.bullets.map((b, bi) => {
+              const key = `${secPrefix}:${bi}`;
+              return `<li data-shl-key="${escapeHtml(key)}" class="${hlCls(key)}">${formatClinicalText(b)}</li>`;
+            }).join('')}</ul>
           </div>
         </div>
       `;
@@ -1701,7 +2055,7 @@
       : `${lec.pages} slides`;
 
     root.innerHTML = `
-      <div id="summaryContentWrap" class="${summaryBlurMode ? 'blur-active' : ''}">
+      <div id="summaryContentWrap" class="${summaryBlurMode ? 'blur-active' : ''} ${hlActive ? 'sum-hl-mode' : ''}">
         <div class="summary-hero">
           <div>
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
@@ -1713,6 +2067,14 @@
             <h1 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)}</h1>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="sum-hl-bar">
+              <button id="btnSumHighlight" class="tb-btn ${hlActive ? 'active' : ''}" title="Highlight mode — click any bullet, trap, mnemonic, or fact (Shortcut: H)">
+                ${hlActive ? '🖍️ Highlight: ON' : '🖍️ Highlight'}
+              </button>
+              <div id="sumHlSwatches" class="hl-swatches ${hlActive ? '' : 'hidden'}">
+                ${['yellow', 'green', 'pink', 'blue'].map(c => `<button class="hl-swatch ${c} ${hlColor === c ? 'active' : ''}" data-sum-hl-color="${c}" title="${c[0].toUpperCase() + c.slice(1)} highlighter" aria-label="${c}"></button>`).join('')}
+              </div>
+            </div>
             <button id="btnToggleBlur" class="tb-btn ${summaryBlurMode ? 'active' : ''}" title="Blur highlighted numbers, tests & red flags for instant self-testing">
               ${summaryBlurMode ? '👁️ Blur: ON (Tap)' : '👁️ Recall Blur'}
             </button>
@@ -1747,13 +2109,46 @@
       </div>
     `;
 
+    document.getElementById('btnSumHighlight').addEventListener('click', () => {
+      hlActive = !hlActive;
+      hlEraser = false;
+      syncSummaryHlUI();
+      syncPdfHlToolbarUI();
+    });
+    root.querySelectorAll('[data-sum-hl-color]').forEach(sw => {
+      sw.addEventListener('click', () => {
+        hlColor = sw.dataset.sumHlColor;
+        hlActive = true;
+        hlEraser = false;
+        syncSummaryHlUI();
+        syncPdfHlToolbarUI();
+      });
+    });
+    root.querySelectorAll('[data-shl-key]').forEach(el => {
+      el.addEventListener('click', () => {
+        if (!hlActive) return;
+        const key = el.dataset.shlKey;
+        ensureHighlightsState();
+        if (!state.summaryHighlights[lec.id]) state.summaryHighlights[lec.id] = {};
+        const cur = state.summaryHighlights[lec.id][key];
+        el.classList.remove('sum-hl-yellow', 'sum-hl-green', 'sum-hl-pink', 'sum-hl-blue');
+        if (cur === hlColor) {
+          delete state.summaryHighlights[lec.id][key];
+        } else {
+          state.summaryHighlights[lec.id][key] = hlColor;
+          el.classList.add(`sum-hl-${hlColor}`);
+        }
+        scheduleSave();
+      });
+    });
+
     document.getElementById('btnToggleBlur').addEventListener('click', () => {
       summaryBlurMode = !summaryBlurMode;
       renderSummary();
     });
     root.querySelectorAll('.hl-num, .hl-test, .hl-warn').forEach(el => {
       el.addEventListener('click', () => {
-        if (summaryBlurMode) el.classList.toggle('revealed');
+        if (summaryBlurMode && !hlActive) el.classList.toggle('revealed');
       });
     });
     root.querySelectorAll('[data-sum-m]').forEach(btn => {
@@ -2334,7 +2729,10 @@
     updateTopbar();
     if (state.activeTab === 'hub') renderHub();
     else if (state.activeTab === 'overview') renderLectureOverview();
-    else if (state.activeTab === 'reader') ensurePdfLoaded(false);
+    else if (state.activeTab === 'reader') {
+      ensurePdfLoaded(false);
+      refreshAllVisiblePdfHighlights();
+    }
     else if (state.activeTab === 'summary') renderSummary();
     else if (state.activeTab === 'anki') renderAnki();
     else if (state.activeTab === 'mcq') renderMcq();
@@ -2425,6 +2823,45 @@
     });
     document.getElementById('btnReaderToSummary').addEventListener('click', () => switchTab('summary'));
 
+    // PDF Slide Highlighter controls
+    bindPdfHighlighterPointerEvents();
+    const btnPdfHl = document.getElementById('btnPdfHighlight');
+    if (btnPdfHl) {
+      btnPdfHl.addEventListener('mousedown', (e) => e.preventDefault()); // Preserve active text selection on slides
+      btnPdfHl.addEventListener('click', () => {
+        if (highlightPdfSelection()) return;
+        hlActive = !hlActive;
+        hlEraser = false;
+        syncPdfHlToolbarUI();
+        syncSummaryHlUI();
+      });
+    }
+    document.querySelectorAll('#pdfHlTools [data-hl-color]').forEach(sw => {
+      sw.addEventListener('mousedown', (e) => e.preventDefault());
+      sw.addEventListener('click', () => {
+        hlColor = sw.dataset.hlColor;
+        hlActive = true;
+        hlEraser = false;
+        if (!highlightPdfSelection()) {
+          syncPdfHlToolbarUI();
+          syncSummaryHlUI();
+        }
+      });
+    });
+    const btnPdfEraser = document.getElementById('btnPdfHlEraser');
+    if (btnPdfEraser) {
+      btnPdfEraser.addEventListener('click', () => {
+        hlActive = true;
+        hlEraser = !hlEraser;
+        syncPdfHlToolbarUI();
+      });
+    }
+    const btnPdfUndo = document.getElementById('btnPdfHlUndo');
+    if (btnPdfUndo) {
+      btnPdfUndo.addEventListener('click', undoLastPdfHighlight);
+    }
+    syncPdfHlToolbarUI();
+
     // Focus Timer events
     const pillBtn = document.getElementById('btnTimerPill');
     const pop = document.getElementById('timerPopover');
@@ -2462,9 +2899,27 @@
         updateTimerUI();
         return;
       }
-      if (e.key === 'Escape' && !pop.classList.contains('hidden')) {
-        pop.classList.add('hidden');
+      if (e.key.toLowerCase() === 'h' && (state.activeTab === 'reader' || state.activeTab === 'summary')) {
+        e.preventDefault();
+        if (state.activeTab === 'reader' && highlightPdfSelection()) return;
+        hlActive = !hlActive;
+        hlEraser = false;
+        syncPdfHlToolbarUI();
+        syncSummaryHlUI();
         return;
+      }
+      if (e.key === 'Escape') {
+        if (!pop.classList.contains('hidden')) {
+          pop.classList.add('hidden');
+          return;
+        }
+        if (hlActive) {
+          hlActive = false;
+          hlEraser = false;
+          syncPdfHlToolbarUI();
+          syncSummaryHlUI();
+          return;
+        }
       }
       if (state.activeTab === 'anki' && state.ankiMode !== 'bank' && state.ankiMode !== 'mastered' && currentCard) {
         if (e.code === 'Space') {

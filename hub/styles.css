@@ -2012,4 +2012,136 @@ kbd {
   user-select: text;
 }
 
+/* ==================== LECTURE HIGHLIGHTER (PDF + SUMMARY) ==================== */
+.hl-tb-group,
+.sum-hl-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.hl-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.hl-swatches.hidden {
+  display: none;
+}
+.hl-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 23, 42, 0.18);
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.hl-swatch:hover {
+  transform: scale(1.16);
+}
+.hl-swatch.active {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--text);
+}
+.hl-swatch.yellow { background: #fde047; }
+.hl-swatch.green { background: #4ade80; }
+.hl-swatch.pink { background: #f472b6; }
+.hl-swatch.blue { background: #60a5fa; }
+
+.pdf-hl-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.pdf-pages-stack.hl-draw-mode .pdf-hl-layer {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+.pdf-pages-stack.hl-draw-mode .textLayer,
+.pdf-pages-stack.hl-draw-mode .server-text-layer {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pdf-hl-box {
+  position: absolute;
+  border-radius: 3px;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.pdf-hl-box.hl-yellow { background: rgba(253, 224, 71, 0.52); }
+.pdf-hl-box.hl-green  { background: rgba(74, 222, 128, 0.44); }
+.pdf-hl-box.hl-pink   { background: rgba(244, 114, 182, 0.42); }
+.pdf-hl-box.hl-blue   { background: rgba(96, 165, 250, 0.44); }
+
+.pdf-hl-box.pdf-hl-preview {
+  outline: 1.5px dashed rgba(15, 23, 42, 0.55);
+}
+.pdf-pages-stack.hl-erase-mode .pdf-hl-layer {
+  pointer-events: none;
+}
+.pdf-pages-stack.hl-erase-mode .pdf-hl-box {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.pdf-pages-stack.hl-erase-mode .pdf-hl-box:hover {
+  outline: 2px dashed var(--red);
+  background: rgba(239, 68, 68, 0.28);
+}
+
+/* Summary bullet / trap / rapid-fire highlighter */
+.sum-hl-mode [data-shl-key] {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.sum-hl-mode [data-shl-key]:hover {
+  box-shadow: inset 0 0 0 1.5px var(--accent-border);
+}
+.sum-hl-yellow {
+  background: rgba(253, 224, 71, 0.34) !important;
+  border-radius: 6px;
+  padding: 3px 7px !important;
+  box-shadow: inset 3px 0 0 #eab308;
+}
+.sum-hl-green {
+  background: rgba(74, 222, 128, 0.24) !important;
+  border-radius: 6px;
+  padding: 3px 7px !important;
+  box-shadow: inset 3px 0 0 #16a34a;
+}
+.sum-hl-pink {
+  background: rgba(244, 114, 182, 0.22) !important;
+  border-radius: 6px;
+  padding: 3px 7px !important;
+  box-shadow: inset 3px 0 0 #db2777;
+}
+.sum-hl-blue {
+  background: rgba(96, 165, 250, 0.24) !important;
+  border-radius: 6px;
+  padding: 3px 7px !important;
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+[data-theme="dark"] .sum-hl-yellow {
+  background: rgba(250, 204, 21, 0.20) !important;
+}
+[data-theme="dark"] .sum-hl-green {
+  background: rgba(74, 222, 128, 0.18) !important;
+}
+[data-theme="dark"] .sum-hl-pink {
+  background: rgba(244, 114, 182, 0.18) !important;
+}
+[data-theme="dark"] .sum-hl-blue {
+  background: rgba(96, 165, 250, 0.20) !important;
+}
+
+
 

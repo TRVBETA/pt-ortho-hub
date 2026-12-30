@@ -164,6 +164,18 @@
             <span id="zoomLabel" style="font-size:11.5px;color:var(--text-muted);min-width:38px;text-align:center;">100%</span>
           </div>
 
+          <div class="pdf-tb-group hl-tb-group" id="pdfHlGroup">
+            <button id="btnPdfHighlight" class="tb-btn" title="Highlight slides — drag anywhere on a slide, or select text and press H (Shortcut: H)">🖍️ Highlight</button>
+            <div id="pdfHlTools" class="hl-swatches hidden">
+              <button class="hl-swatch yellow active" data-hl-color="yellow" title="Yellow highlighter" aria-label="Yellow"></button>
+              <button class="hl-swatch green" data-hl-color="green" title="Green highlighter" aria-label="Green"></button>
+              <button class="hl-swatch pink" data-hl-color="pink" title="Pink highlighter" aria-label="Pink"></button>
+              <button class="hl-swatch blue" data-hl-color="blue" title="Blue highlighter" aria-label="Blue"></button>
+              <button id="btnPdfHlEraser" class="tb-btn" style="padding:3px 7px;font-size:11px;" title="Eraser: click any highlight to delete it">🧹</button>
+              <button id="btnPdfHlUndo" class="tb-btn" style="padding:3px 7px;font-size:11px;" title="Undo last highlight on this lecture">↩</button>
+            </div>
+          </div>
+
           <div class="pdf-tb-group">
             <div id="readerMasteryPills" class="mastery-pills"></div>
             <button id="btnReaderToSummary" class="tb-btn active">Summary →</button>
