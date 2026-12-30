@@ -26,6 +26,7 @@
   let sessionCount = 0;
   let summaryBlurMode = false;
   let mcqRevealedMap = {}; // modeKey -> boolean (Show Answers without faking score!)
+  let masteredHideAnswers = false; // Toggle answer visibility in Mastered sub-page
 
   // PDF viewer ephemeral state
   let pdfDoc = null;          // PDF.js doc (fallback) OR { mode: 'server', numPages, width, height, relPath }
@@ -1856,6 +1857,24 @@
     renderAnki();
   }
 
+  function unmasterCard(cardId) {
+    const cs = state.cards[cardId];
+    if (!cs) return;
+    cs.lastRating = 1;
+    cs.intervalMs = 0;
+    cs.dueAt = Date.now();
+    // If lecture was green because all cards were mastered, downgrade to yellow
+    const card = ALL_CARDS.find(c => c.id === cardId);
+    if (card && LEC_MAP[card.lecId]) {
+      const ls = getLecState(card.lecId);
+      if (ls.mastery === 'green') ls.mastery = 'yellow';
+    }
+    scheduleSave();
+    renderSidebar();
+    updateTopbar();
+    renderAnki();
+  }
+
   function renderAnki() {
     const root = document.getElementById('ankiRoot');
     const isOralMode = state.examMode === 'oral';
@@ -1872,32 +1891,99 @@
     const pool = getActiveCardPool();
     const now = Date.now();
     const dueCount = pool.filter(c => isCardDue(c.id, now)).length;
-    const masteredCount = pool.filter(c => isCardMastered(c.id)).length;
+    const masteredPool = pool.filter(c => isCardMastered(c.id));
+    const masteredCount = masteredPool.length;
     const hiddenCount = lec.cards.length - lecPool.length;
     const oralLecCount = LECTURES.filter(isOralIncluded).length;
 
-    if (state.ankiMode !== 'bank' && (!currentCard || !pool.some(c => c.id === currentCard.id))) {
+    if (state.ankiMode !== 'bank' && state.ankiMode !== 'mastered' && (!currentCard || !pool.some(c => c.id === currentCard.id))) {
       pickNextCard(state.ankiMode === 'spinner');
     }
 
     let bodyHtml = '';
-    if (state.ankiMode === 'bank') {
+    if (state.ankiMode === 'mastered') {
+      if (!masteredPool.length) {
+        bodyHtml = `
+          <div class="flashcard" style="align-items:center;justify-content:center;text-align:center;">
+            <div>
+              <div style="font-size:32px;margin-bottom:8px;">🎯</div>
+              <h2 style="font-size:19px;font-weight:800;margin-bottom:6px;">No Mastered Questions Yet</h2>
+              <p style="color:var(--text-muted);margin-bottom:18px;max-width:440px;">
+                Rate any question <strong>3 · Good</strong> or <strong>4 · Easy</strong> in Spaced Rep or Weighted Spinner and it will show up here for quick review.
+              </p>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button id="btnMasteredGoSpin" class="btn-primary">🎲 Start Weighted Spinner</button>
+                <button id="btnMasteredGoDue" class="tb-btn" style="padding:9px 14px;">⚡ Start Spaced Rep (${dueCount} due)</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const pctMastered = Math.round((masteredCount / Math.max(1, pool.length)) * 100);
+        bodyHtml = `
+          <div class="mastered-toolbar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="mastered-badge">✓ ${masteredCount} of ${pool.length} Mastered (${pctMastered}%)</span>
+              <span style="font-size:12px;color:var(--text-muted);">
+                ${state.ankiScope === 'lecture' ? `${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)}` : (isOralMode ? `All ${oralLecCount} Official Oral Lectures` : `All ${LECTURES.length} Written Final Lectures`)}
+              </span>
+            </div>
+            <button id="btnToggleMasteredAns" class="tb-btn ${masteredHideAnswers ? 'active' : ''}">
+              ${masteredHideAnswers ? '👁️ Show All Answers' : '🙈 Hide Answers (Self-Test)'}
+            </button>
+          </div>
+          <div class="card-bank-list">
+            ${masteredPool.map((c, idx) => {
+              const cLec = LEC_MAP[c.lecId];
+              const cs = state.cards[c.id];
+              const ratingLabel = cs && cs.lastRating === 4 ? 'Easy' : 'Good';
+              const nextStr = cs && cs.dueAt > now ? `Next in ${formatInterval(cs.dueAt - now)}` : 'Due soon';
+              const scopeTag = !isOralMode
+                ? `<span class="fc-tag ${c.oral ? 'hot' : ''}">${c.oral ? 'Oral + Written' : 'Written Only'}</span>`
+                : '';
+              return `
+                <div class="bank-item mastered-item">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                    <div class="fc-tags">
+                      <span class="fc-tag">#${idx + 1} · ${escapeHtml(cLec.num)} · ${escapeHtml(cLec.shortTitle)}</span>
+                      ${c.slides ? `<span class="slide-ref-chip ${c.oral ? '' : 'written'}">${escapeHtml(c.slides)}</span>` : ''}
+                      ${scopeTag}
+                      <span class="mastered-pill-sm">✓ ${ratingLabel} · ${cs ? cs.reviews : 1}×</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="font-size:11px;color:var(--text-muted);font-weight:600;">${nextStr}</span>
+                      <button class="tb-btn btn-requeue" data-unmaster="${c.id}" title="Move this question back into your Due / Spinner review queue">↺ Re-queue</button>
+                    </div>
+                  </div>
+                  <div class="bank-q">${escapeHtml(c.q)}</div>
+                  <div class="bank-a ${masteredHideAnswers ? 'is-blurred-ans' : ''}" data-toggle-ans="${c.id}" title="${masteredHideAnswers ? 'Click to peek at answer' : ''}">
+                    ${formatClinicalText(c.a)}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+    } else if (state.ankiMode === 'bank') {
       bodyHtml = `
         <div class="card-bank-list">
           ${pool.map((c, idx) => {
             const cLec = LEC_MAP[c.lecId];
             const cs = state.cards[c.id];
+            const isM = isCardMastered(c.id);
             const status = !cs ? 'Unseen' : cs.dueAt <= now ? 'Due Now' : `Next in ${formatInterval(cs.dueAt - now)}`;
             const scopeTag = !isOralMode
               ? `<span class="fc-tag ${c.oral ? 'hot' : ''}">${c.oral ? 'Oral + Written' : 'Written Only'}</span>`
               : '';
             return `
-              <div class="bank-item">
+              <div class="bank-item ${isM ? 'mastered-item' : ''}">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
                   <div class="fc-tags">
                     <span class="fc-tag">#${idx + 1} · ${escapeHtml(cLec.num)}</span>
                     ${c.slides ? `<span class="slide-ref-chip ${c.oral ? '' : 'written'}">${escapeHtml(c.slides)}</span>` : ''}
                     ${scopeTag}
+                    ${isM ? `<span class="mastered-pill-sm">✓ Mastered</span>` : ''}
                     <span class="fc-tag ${c.weight >= 5 ? 'hot' : ''}">${escapeHtml(c.tag || 'Core')}</span>
                   </div>
                   <span style="font-size:11px;color:var(--text-muted);font-weight:600;">${status}</span>
@@ -1922,6 +2008,7 @@
             </p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
               <button id="btnSwitchSpinner" class="btn-primary">🎲 Practice with Weighted Spinner</button>
+              ${masteredCount > 0 ? `<button id="btnSwitchMastered" class="tb-btn" style="padding:9px 14px;">✓ View Mastered (${masteredCount})</button>` : ''}
               ${state.ankiScope === 'lecture' ? `<button id="btnSwitchAllScope" class="tb-btn" style="padding:9px 14px;">Switch to All ${isOralMode ? `${oralLecCount} Oral Lectures` : `${LECTURES.length} Lectures`}</button>` : ''}
             </div>
           </div>
@@ -2012,6 +2099,9 @@
             <button class="seg-btn ${state.ankiMode === 'spinner' ? 'active' : ''}" data-mode="spinner">
               🎲 Weighted Spinner
             </button>
+            <button class="seg-btn ${state.ankiMode === 'mastered' ? 'active' : ''}" data-mode="mastered">
+              ✓ Mastered (${masteredCount})
+            </button>
             <button class="seg-btn ${state.ankiMode === 'bank' ? 'active' : ''}" data-mode="bank">
               All Cards
             </button>
@@ -2019,7 +2109,9 @@
         </div>
 
         <div style="font-size:12px;color:var(--text-muted);font-weight:600;">
-          Mastered: <strong style="color:var(--green)">${masteredCount}/${pool.length}</strong> · Session: <strong>${sessionCount}</strong>
+          <button id="btnMasteredStatJump" style="font-size:12px;font-weight:600;color:var(--text-muted);padding:0;" title="Open Mastered questions list">
+            Mastered: <strong style="color:var(--green)">${masteredCount}/${pool.length}</strong>
+          </button> · Session: <strong>${sessionCount}</strong>
         </div>
       </div>
 
@@ -2046,6 +2138,23 @@
       });
     });
 
+    const btnJumpM = document.getElementById('btnMasteredStatJump');
+    if (btnJumpM) btnJumpM.addEventListener('click', () => { state.ankiMode = 'mastered'; scheduleSave(); renderAnki(); });
+    const btnMGoSpin = document.getElementById('btnMasteredGoSpin');
+    if (btnMGoSpin) btnMGoSpin.addEventListener('click', () => { state.ankiMode = 'spinner'; pickNextCard(true); scheduleSave(); renderAnki(); });
+    const btnMGoDue = document.getElementById('btnMasteredGoDue');
+    if (btnMGoDue) btnMGoDue.addEventListener('click', () => { state.ankiMode = 'due'; currentCard = null; scheduleSave(); renderAnki(); });
+    const btnToggleMAns = document.getElementById('btnToggleMasteredAns');
+    if (btnToggleMAns) btnToggleMAns.addEventListener('click', () => { masteredHideAnswers = !masteredHideAnswers; renderAnki(); });
+    root.querySelectorAll('[data-unmaster]').forEach(b => {
+      b.addEventListener('click', () => unmasterCard(b.dataset.unmaster));
+    });
+    root.querySelectorAll('[data-toggle-ans]').forEach(el => {
+      el.addEventListener('click', () => {
+        if (masteredHideAnswers) el.classList.toggle('is-peeked');
+      });
+    });
+
     const btnRev = document.getElementById('btnReveal');
     if (btnRev) btnRev.addEventListener('click', () => { answerRevealed = true; renderAnki(); });
     const btnSpin = document.getElementById('btnSpinAgain');
@@ -2059,6 +2168,10 @@
     const btnSwSpin = document.getElementById('btnSwitchSpinner');
     if (btnSwSpin) {
       btnSwSpin.addEventListener('click', () => { state.ankiMode = 'spinner'; pickNextCard(true); scheduleSave(); renderAnki(); });
+    }
+    const btnSwM = document.getElementById('btnSwitchMastered');
+    if (btnSwM) {
+      btnSwM.addEventListener('click', () => { state.ankiMode = 'mastered'; scheduleSave(); renderAnki(); });
     }
     const btnSwAll = document.getElementById('btnSwitchAllScope');
     if (btnSwAll) {
@@ -2353,7 +2466,7 @@
         pop.classList.add('hidden');
         return;
       }
-      if (state.activeTab === 'anki' && state.ankiMode !== 'bank' && currentCard) {
+      if (state.activeTab === 'anki' && state.ankiMode !== 'bank' && state.ankiMode !== 'mastered' && currentCard) {
         if (e.code === 'Space') {
           e.preventDefault();
           if (!answerRevealed) { answerRevealed = true; renderAnki(); }
