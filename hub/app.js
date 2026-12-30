@@ -233,6 +233,14 @@
       const localTs = Number(state.updatedAt || 0);
       if (forcePull || cloudTs > localTs) {
         state = { ...defaultState(), ...res.row.data };
+        if (state.timer && state.timer.running && state.timer.mode === 'down' && state.timer.endsAt && Date.now() >= state.timer.endsAt) {
+          state.timer.running = false;
+          state.timer.done = false;
+          state.timer.remainingMs = (state.timer.presetMin || 25) * 60 * 1000;
+          state.timer.startedAt = 0;
+          state.timer.endsAt = 0;
+          state.timer.lastResumeAt = 0;
+        }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
         applyTheme();
         renderAll();
@@ -2370,10 +2378,21 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
+  let lastChimeAt = 0;
+
   function ensureTimerState() {
     const def = defaultState().timer;
-    if (!state.timer || typeof state.timer !== 'object') state.timer = def;
-    else state.timer = { ...def, ...state.timer, daily: state.timer.daily || {} };
+    if (!state.timer || typeof state.timer !== 'object') {
+      state.timer = def;
+    } else {
+      // Mutate in-place so callers holding `const t = ensureTimerState()` NEVER become detached!
+      for (const k of Object.keys(def)) {
+        if (state.timer[k] === undefined) state.timer[k] = def[k];
+      }
+      if (!state.timer.daily || typeof state.timer.daily !== 'object') {
+        state.timer.daily = {};
+      }
+    }
     if (!Number.isFinite(state.timer.remainingMs) || state.timer.remainingMs < 0) {
       state.timer.remainingMs = (state.timer.presetMin || 25) * 60 * 1000;
     }
@@ -2401,6 +2420,9 @@
   }
 
   function playDoneChime() {
+    const now = Date.now();
+    if (now - lastChimeAt < 5000) return; // Hard guard: never ring more than once per completion
+    lastChimeAt = now;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -2419,6 +2441,7 @@
         osc.start(ctx.currentTime + idx * 0.14);
         osc.stop(ctx.currentTime + idx * 0.14 + 0.55);
       });
+      setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1000);
     } catch (_) {}
   }
 
@@ -2454,15 +2477,16 @@
           t.endsAt = now + Math.max(1000, t.remainingMs || (t.presetMin || 25) * 60 * 1000);
         }
         if (now >= t.endsAt) {
-          flushTimerLog(t.endsAt);
+          const endTs = t.endsAt;
+          flushTimerLog(endTs);
           t.running = false;
           t.done = true;
           t.remainingMs = 0;
           t.startedAt = 0;
           t.endsAt = 0;
           t.lastResumeAt = 0;
-          playDoneChime();
           scheduleSave();
+          playDoneChime();
           const pop = document.getElementById('timerPopover');
           if (pop) pop.classList.remove('hidden');
         } else {
