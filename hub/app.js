@@ -63,8 +63,13 @@
       ankiMode: 'due',
       lectures: {},
       cards: {},
+      mcqAnswers: {},
+      mcqBest: {},
+      mcqMeta: {},
       pdfHighlights: {},
+      deletedHighlights: {},
       summaryHighlights: {},
+      summaryHighlightsMeta: {},
       timer: {
         mode: 'down',
         presetMin: 25,
@@ -83,7 +88,9 @@
 
   function ensureHighlightsState() {
     if (!state.pdfHighlights || typeof state.pdfHighlights !== 'object') state.pdfHighlights = {};
+    if (!state.deletedHighlights || typeof state.deletedHighlights !== 'object') state.deletedHighlights = {};
     if (!state.summaryHighlights || typeof state.summaryHighlights !== 'object') state.summaryHighlights = {};
+    if (!state.summaryHighlightsMeta || typeof state.summaryHighlightsMeta !== 'object') state.summaryHighlightsMeta = {};
   }
 
   function getLecState(id) {
@@ -118,6 +125,13 @@
 
   function getEligibleCardsGlobal() {
     return getScopeLectures().flatMap(getEligibleCardsForLecture);
+  }
+
+  function getEligibleCardsByInstructor(instructorKey) {
+    const needle = String(instructorKey || '').toLowerCase();
+    return getScopeLectures()
+      .filter(l => (l.instructor || '').toLowerCase().includes(needle))
+      .flatMap(getEligibleCardsForLecture);
   }
 
   function getEligibleMcqsForLecture(lec) {
@@ -199,16 +213,439 @@
     `;
   }
 
-  // ==================== AUTO-SAVE (LOCAL + DISK) ====================
-  function setSaveStatus() {
-    // Keep sync completely silent on screen (zero moving/flashing pills in topbar)
-    const sbSync = document.getElementById('btnSidebarSync');
-    if (!sbSync) return;
+  // ==================== FORTIFIED AUTO-SAVE & SMART-MERGE CLOUD SYNC ====================
+  const STORAGE_DIRTY_KEY = 'pt_ortho_hub_dirty_v1';
+  const STORAGE_LAST_SYNC_KEY = 'pt_ortho_hub_last_sync_v1';
+  const TOMBSTONE_TTL_MS = 30 * DAY;
+
+  let syncStatus = 'off';       // 'off' | 'synced' | 'pending' | 'syncing' | 'offline' | 'error'
+  let syncInFlight = false;
+  let syncPendingOpts = null;
+  let syncRetryTimer = null;
+  let syncRetryAttempt = 0;
+  let cloudSaveTimer = null;
+  let lastCloudPullAt = 0;
+  let lastCloudSyncAt = 0;
+  let lastCloudError = '';
+  let syncDirty = false;
+  let isWritingLocalStorage = false;
+
+  try {
+    syncDirty = localStorage.getItem(STORAGE_DIRTY_KEY) === '1';
+    lastCloudSyncAt = Number(localStorage.getItem(STORAGE_LAST_SYNC_KEY) || 0) || 0;
+  } catch (_) {}
+
+  function setSyncDirty(val) {
+    syncDirty = Boolean(val);
+    try {
+      if (syncDirty) localStorage.setItem(STORAGE_DIRTY_KEY, '1');
+      else localStorage.removeItem(STORAGE_DIRTY_KEY);
+    } catch (_) {}
+  }
+
+  function recordLastSyncAt(ts = Date.now()) {
+    lastCloudSyncAt = ts;
+    try { localStorage.setItem(STORAGE_LAST_SYNC_KEY, String(ts)); } catch (_) {}
+  }
+
+  function writeStateLocal() {
+    isWritingLocalStorage = true;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    isWritingLocalStorage = false;
+  }
+
+  function normalizeState(raw) {
+    const base = defaultState();
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    const out = {
+      ...base,
+      ...src,
+      lectures: (src.lectures && typeof src.lectures === 'object') ? { ...src.lectures } : {},
+      cards: (src.cards && typeof src.cards === 'object') ? { ...src.cards } : {},
+      mcqAnswers: (src.mcqAnswers && typeof src.mcqAnswers === 'object') ? { ...src.mcqAnswers } : {},
+      mcqBest: (src.mcqBest && typeof src.mcqBest === 'object') ? { ...src.mcqBest } : {},
+      mcqMeta: (src.mcqMeta && typeof src.mcqMeta === 'object') ? { ...src.mcqMeta } : {},
+      pdfHighlights: (src.pdfHighlights && typeof src.pdfHighlights === 'object') ? { ...src.pdfHighlights } : {},
+      deletedHighlights: (src.deletedHighlights && typeof src.deletedHighlights === 'object') ? { ...src.deletedHighlights } : {},
+      summaryHighlights: (src.summaryHighlights && typeof src.summaryHighlights === 'object') ? { ...src.summaryHighlights } : {},
+      summaryHighlightsMeta: (src.summaryHighlightsMeta && typeof src.summaryHighlightsMeta === 'object') ? { ...src.summaryHighlightsMeta } : {},
+      timer: {
+        ...base.timer,
+        ...((src.timer && typeof src.timer === 'object') ? src.timer : {}),
+        daily: (src.timer && src.timer.daily && typeof src.timer.daily === 'object') ? { ...src.timer.daily } : {}
+      }
+    };
+    if (!['hub', 'overview', 'reader', 'summary', 'anki', 'mcq'].includes(out.activeTab)) out.activeTab = 'hub';
+    if (!['oral', 'final'].includes(out.examMode)) out.examMode = 'oral';
+    if (!['lecture', 'all', 'dina', 'sahar'].includes(out.ankiScope)) out.ankiScope = 'lecture';
+    if (!['due', 'spinner', 'mastered', 'bank'].includes(out.ankiMode)) out.ankiMode = 'due';
+    if (out.examMode === 'oral' && out.activeLecId && !isOralIncluded(LEC_MAP[out.activeLecId])) {
+      out.activeLecId = LECTURES.find(isOralIncluded)?.id || LECTURES[0]?.id || null;
+    }
+    if (out.timer.running && out.timer.mode === 'down' && out.timer.endsAt && Date.now() >= out.timer.endsAt) {
+      out.timer.running = false;
+      out.timer.done = false;
+      out.timer.remainingMs = (out.timer.presetMin || 25) * 60 * 1000;
+      out.timer.startedAt = 0;
+      out.timer.endsAt = 0;
+      out.timer.lastResumeAt = 0;
+    }
+    return out;
+  }
+
+  function hasMeaningfulProgress(st) {
+    if (!st || typeof st !== 'object') return false;
+    if (st.cards && Object.keys(st.cards).length > 0) return true;
+    if (st.mcqBest && Object.keys(st.mcqBest).length > 0) return true;
+    if (st.mcqAnswers && Object.values(st.mcqAnswers).some(m => m && Object.keys(m).length > 0)) return true;
+    if (st.pdfHighlights && Object.values(st.pdfHighlights).some(p => p && Object.values(p).some(a => Array.isArray(a) && a.length > 0))) return true;
+    if (st.summaryHighlights && Object.values(st.summaryHighlights).some(m => m && Object.keys(m).length > 0)) return true;
+    if (st.lectures && Object.values(st.lectures).some(l => l && ((l.mastery && l.mastery !== 'none') || (l.readPct || 0) > 0 || (l.studySec || 0) > 0))) return true;
+    if (st.timer && st.timer.daily && Object.values(st.timer.daily).some(sec => (sec || 0) > 0)) return true;
+    return false;
+  }
+
+  function countHighlightsSummary(st) {
+    let pdfCount = 0;
+    let sumCount = 0;
+    if (st && st.pdfHighlights) {
+      for (const pages of Object.values(st.pdfHighlights)) {
+        if (!pages || typeof pages !== 'object') continue;
+        for (const arr of Object.values(pages)) {
+          if (Array.isArray(arr)) pdfCount += arr.length;
+        }
+      }
+    }
+    if (st && st.summaryHighlights) {
+      for (const m of Object.values(st.summaryHighlights)) {
+        if (m && typeof m === 'object') sumCount += Object.keys(m).length;
+      }
+    }
+    return { pdfCount, sumCount, total: pdfCount + sumCount };
+  }
+
+  function mergeStates(localRaw, remoteRaw, opts = {}) {
+    const loc = normalizeState(localRaw);
+    const rem = normalizeState(remoteRaw);
+    const now = Date.now();
+    const locTs = Number(loc.updatedAt || 0);
+    const remTs = Number(rem.updatedAt || 0);
+
+    const merged = normalizeState(loc);
+
+    // 1. UI preferences: only adopt remote view/prefs on brand-new local device (never yank an active user!)
+    if (opts.adoptRemoteUi) {
+      merged.theme = rem.theme;
+      merged.examMode = rem.examMode;
+      merged.readerOralSlidesOnly = rem.readerOralSlidesOnly;
+      if (rem.activeLecId && LEC_MAP[rem.activeLecId]) merged.activeLecId = rem.activeLecId;
+    }
+
+    // 2. Cards (SRS): merge per cardId by latest explicit ts, falling back to higher reviews / dueAt
+    const allCardIds = new Set([...Object.keys(loc.cards), ...Object.keys(rem.cards)]);
+    const mergedCards = {};
+    for (const id of allCardIds) {
+      const lc = loc.cards[id];
+      const rc = rem.cards[id];
+      if (!lc) { mergedCards[id] = { ...rc }; continue; }
+      if (!rc) { mergedCards[id] = { ...lc }; continue; }
+      const lts = Number(lc.ts || 0);
+      const rts = Number(rc.ts || 0);
+      if (lts > 0 && rts > 0) {
+        mergedCards[id] = lts >= rts ? { ...lc } : { ...rc };
+      } else if (lts > 0 || rts > 0) {
+        // One side has explicit timestamp (e.g. newer app version or re-queue)
+        if ((rc.reviews || 0) > (lc.reviews || 0) && rts === 0) mergedCards[id] = { ...rc };
+        else if ((lc.reviews || 0) > (rc.reviews || 0) && lts === 0) mergedCards[id] = { ...lc };
+        else mergedCards[id] = lts >= rts ? { ...lc } : { ...rc };
+      } else {
+        const lRev = Number(lc.reviews || 0);
+        const rRev = Number(rc.reviews || 0);
+        if (rRev !== lRev) mergedCards[id] = rRev > lRev ? { ...rc } : { ...lc };
+        else mergedCards[id] = Number(rc.dueAt || 0) > Number(lc.dueAt || 0) ? { ...rc } : { ...lc };
+      }
+    }
+    merged.cards = mergedCards;
+
+    // 3. Lectures: preserve max studySec & maxPct; pick latest masteryTs and readTs
+    const allLecIds = new Set([...Object.keys(loc.lectures), ...Object.keys(rem.lectures)]);
+    const mergedLecs = {};
+    for (const id of allLecIds) {
+      const ll = loc.lectures[id];
+      const rl = rem.lectures[id];
+      if (!ll) { mergedLecs[id] = { ...rl }; continue; }
+      if (!rl) { mergedLecs[id] = { ...ll }; continue; }
+
+      const lMts = Number(ll.masteryTs || 0);
+      const rMts = Number(rl.masteryTs || 0);
+      let mastery = ll.mastery || 'none';
+      let masteryTs = lMts;
+      if (rMts > lMts) {
+        mastery = rl.mastery || 'none';
+        masteryTs = rMts;
+      } else if (rMts === lMts) {
+        if (mastery === 'none' && rl.mastery && rl.mastery !== 'none') mastery = rl.mastery;
+        else if (remTs > locTs && rl.mastery && rl.mastery !== 'none') mastery = rl.mastery;
+      }
+
+      const lRts = Number(ll.readTs || 0);
+      const rRts = Number(rl.readTs || 0);
+      const useRemoteRead = rRts > lRts || (rRts === lRts && (rl.readPct || 0) > (ll.readPct || 0));
+
+      mergedLecs[id] = {
+        mastery,
+        masteryTs,
+        readPct: useRemoteRead ? (rl.readPct || 0) : (ll.readPct || 0),
+        maxPct: Math.max(Number(ll.maxPct || 0), Number(rl.maxPct || 0), Number(ll.readPct || 0), Number(rl.readPct || 0)),
+        lastPage: useRemoteRead ? (rl.lastPage || 1) : (ll.lastPage || 1),
+        scrollTop: useRemoteRead ? (rl.scrollTop || 0) : (ll.scrollTop || 0),
+        readTs: Math.max(lRts, rRts),
+        studySec: Math.max(Number(ll.studySec || 0), Number(rl.studySec || 0))
+      };
+    }
+    merged.lectures = mergedLecs;
+
+    // 4. MCQs: best scores take Math.max; answers merge while respecting explicit quiz resets
+    const allBestKeys = new Set([...Object.keys(loc.mcqBest), ...Object.keys(rem.mcqBest)]);
+    const mergedBest = {};
+    for (const k of allBestKeys) {
+      mergedBest[k] = Math.max(Number(loc.mcqBest[k] || 0), Number(rem.mcqBest[k] || 0));
+    }
+    merged.mcqBest = mergedBest;
+
+    const allMcqKeys = new Set([
+      ...Object.keys(loc.mcqAnswers),
+      ...Object.keys(rem.mcqAnswers),
+      ...Object.keys(loc.mcqMeta),
+      ...Object.keys(rem.mcqMeta)
+    ]);
+    const mergedAns = {};
+    const mergedMcqMeta = {};
+    for (const k of allMcqKeys) {
+      const lm = loc.mcqMeta[k] || {};
+      const rm = rem.mcqMeta[k] || {};
+      const lTs = Number(lm.ts || 0);
+      const rTs = Number(rm.ts || 0);
+      const lReset = Number(lm.resetAt || 0);
+      const rReset = Number(rm.resetAt || 0);
+      const maxReset = Math.max(lReset, rReset);
+
+      mergedMcqMeta[k] = { ts: Math.max(lTs, rTs), resetAt: maxReset };
+
+      const la = (lTs >= maxReset || maxReset === 0) ? (loc.mcqAnswers[k] || null) : null;
+      const ra = (rTs >= maxReset || maxReset === 0) ? (rem.mcqAnswers[k] || null) : null;
+      if (la && ra) {
+        mergedAns[k] = rTs > lTs ? { ...la, ...ra } : { ...ra, ...la };
+      } else if (la) {
+        mergedAns[k] = { ...la };
+      } else if (ra) {
+        mergedAns[k] = { ...ra };
+      }
+    }
+    merged.mcqAnswers = mergedAns;
+    merged.mcqMeta = mergedMcqMeta;
+
+    // 5. PDF Highlights + deletion tombstones (union by id, exclude deleted, prune old tombstones)
+    const mergedDeleted = {};
+    for (const srcDel of [loc.deletedHighlights, rem.deletedHighlights]) {
+      for (const [id, ts] of Object.entries(srcDel || {})) {
+        const numTs = Number(ts || 0);
+        if (numTs > 0 && now - numTs <= TOMBSTONE_TTL_MS) {
+          mergedDeleted[id] = Math.max(mergedDeleted[id] || 0, numTs);
+        }
+      }
+    }
+    merged.deletedHighlights = mergedDeleted;
+
+    const allPdfLecIds = new Set([...Object.keys(loc.pdfHighlights), ...Object.keys(rem.pdfHighlights)]);
+    const mergedPdfHl = {};
+    for (const lecId of allPdfLecIds) {
+      const lPages = loc.pdfHighlights[lecId] || {};
+      const rPages = rem.pdfHighlights[lecId] || {};
+      const allPages = new Set([...Object.keys(lPages), ...Object.keys(rPages)]);
+      const pageMap = {};
+      for (const pNum of allPages) {
+        const byId = new Map();
+        const combined = [
+          ...(Array.isArray(rPages[pNum]) ? rPages[pNum] : []),
+          ...(Array.isArray(lPages[pNum]) ? lPages[pNum] : [])
+        ];
+        for (const h of combined) {
+          if (!h || !h.id || mergedDeleted[h.id]) continue;
+          if (!byId.has(h.id)) byId.set(h.id, { ...h });
+        }
+        const arr = Array.from(byId.values()).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        if (arr.length) pageMap[pNum] = arr;
+      }
+      if (Object.keys(pageMap).length) mergedPdfHl[lecId] = pageMap;
+    }
+    merged.pdfHighlights = mergedPdfHl;
+
+    // 6. Summary Highlights + per-key timestamps (supports both highlight & unhighlight sync)
+    const allSumLecIds = new Set([
+      ...Object.keys(loc.summaryHighlights),
+      ...Object.keys(rem.summaryHighlights),
+      ...Object.keys(loc.summaryHighlightsMeta),
+      ...Object.keys(rem.summaryHighlightsMeta)
+    ]);
+    const mergedSumHl = {};
+    const mergedSumMeta = {};
+    for (const lecId of allSumLecIds) {
+      const lh = loc.summaryHighlights[lecId] || {};
+      const rh = rem.summaryHighlights[lecId] || {};
+      const lm = loc.summaryHighlightsMeta[lecId] || {};
+      const rm = rem.summaryHighlightsMeta[lecId] || {};
+      const allKeys = new Set([...Object.keys(lh), ...Object.keys(rh), ...Object.keys(lm), ...Object.keys(rm)]);
+      const outH = {};
+      const outM = {};
+      for (const k of allKeys) {
+        const lts = Number(lm[k] || 0);
+        const rts = Number(rm[k] || 0);
+        let chosenColor = '';
+        if (lts > 0 || rts > 0) {
+          chosenColor = lts >= rts ? (lh[k] || '') : (rh[k] || '');
+          outM[k] = Math.max(lts, rts);
+        } else {
+          chosenColor = lh[k] || rh[k] || '';
+        }
+        if (chosenColor) outH[k] = chosenColor;
+      }
+      if (Object.keys(outH).length) mergedSumHl[lecId] = outH;
+      if (Object.keys(outM).length) mergedSumMeta[lecId] = outM;
+    }
+    merged.summaryHighlights = mergedSumHl;
+    merged.summaryHighlightsMeta = mergedSumMeta;
+
+    // 7. Timer daily logs: always Math.max per date; never interrupt an active local timer
+    const allDays = new Set([...Object.keys(loc.timer.daily || {}), ...Object.keys(rem.timer.daily || {})]);
+    const mergedDaily = {};
+    for (const d of allDays) {
+      const sec = Math.max(Number(loc.timer.daily[d] || 0), Number(rem.timer.daily[d] || 0));
+      if (sec > 0) mergedDaily[d] = sec;
+    }
+    merged.timer = { ...loc.timer, daily: mergedDaily };
+
+    merged.updatedAt = Math.max(locTs, remTs);
+    return merged;
+  }
+
+  function getProgressFingerprint(st) {
+    try {
+      return JSON.stringify({
+        c: st.cards || {},
+        l: st.lectures || {},
+        ma: st.mcqAnswers || {},
+        mb: st.mcqBest || {},
+        ph: st.pdfHighlights || {},
+        dh: st.deletedHighlights || {},
+        sh: st.summaryHighlights || {},
+        td: (st.timer && st.timer.daily) || {}
+      });
+    } catch (_) {
+      return String(st.updatedAt || 0);
+    }
+  }
+
+  function formatRelativeSyncTime(ts) {
+    if (!ts) return 'Never synced';
+    const diff = Math.max(0, Date.now() - ts);
+    if (diff < 15000) return 'Just now';
+    if (diff < 60000) return `${Math.floor(diff / 1000)}s ago`;
+    if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
+    if (diff < DAY) return `${Math.floor(diff / 3600000)}h ago`;
+    return new Date(ts).toLocaleDateString();
+  }
+
+  function updateSyncUI() {
     const key = window.PTCloudSync && window.PTCloudSync.getSyncKey();
-    sbSync.textContent = key ? `☁️ Cloud Sync · On` : `☁️ Cloud Sync Code`;
-    sbSync.title = key
-      ? `Cloud Sync active (code: ${key}). Click to change or disable.`
-      : 'Set a personal Cloud Sync Code to sync across phone & laptop';
+    const effectiveStatus = !key
+      ? 'off'
+      : (typeof navigator !== 'undefined' && navigator.onLine === false)
+        ? 'offline'
+        : syncStatus === 'off'
+          ? (syncDirty ? 'pending' : 'synced')
+          : syncStatus;
+
+    const statusMeta = {
+      off:     { short: 'Cloud Sync · Off',     pill: 'Disconnected (Local Only)' },
+      synced:  { short: 'Cloud Sync · On',      pill: 'Synced ✓' },
+      pending: { short: 'Cloud Sync · Pending', pill: 'Saving pending changes…' },
+      syncing: { short: 'Cloud Sync · Syncing', pill: 'Syncing & merging…' },
+      offline: { short: 'Cloud Sync · Offline', pill: 'Offline (queued locally)' },
+      error:   { short: 'Cloud Sync · Retry',   pill: 'Sync error — retrying' }
+    }[effectiveStatus] || { short: 'Cloud Sync · Off', pill: 'Off' };
+
+    const sbBtn = document.getElementById('btnSidebarSync');
+    const sbDot = document.getElementById('sidebarSyncDot');
+    const sbLabel = document.getElementById('sidebarSyncLabel');
+    if (sbDot) sbDot.className = `sync-dot ${effectiveStatus}`;
+    if (sbLabel) sbLabel.textContent = statusMeta.short;
+    if (sbBtn) {
+      sbBtn.title = key
+        ? `Cloud Sync (${key}) — ${statusMeta.pill}${lastCloudSyncAt ? ' · Last: ' + formatRelativeSyncTime(lastCloudSyncAt) : ''}`
+        : 'Connect a personal Cloud Sync Code to safely merge progress across phone & laptop';
+    }
+
+    // Update Cloud Sync Modal if present
+    const modal = document.getElementById('syncModal');
+    if (modal && !modal.classList.contains('hidden')) {
+      const mDot = document.getElementById('syncModalDot');
+      const mTxt = document.getElementById('syncModalStateText');
+      const mTime = document.getElementById('syncModalLastTime');
+      const mStats = document.getElementById('syncModalStats');
+      const mErr = document.getElementById('syncModalError');
+      const btnNow = document.getElementById('btnSyncNow');
+      const btnDisc = document.getElementById('btnSyncDisconnect');
+
+      if (mDot) mDot.className = `sync-dot ${effectiveStatus}`;
+      if (mTxt) mTxt.textContent = key ? `${statusMeta.pill} (${key})` : statusMeta.pill;
+      if (mTime) mTime.textContent = key ? `Last synced: ${formatRelativeSyncTime(lastCloudSyncAt)}` : 'Not connected';
+
+      if (mStats) {
+        const cardCnt = Object.keys(state.cards || {}).length;
+        const hlCnt = countHighlightsSummary(state).total;
+        const totalMin = Math.floor(Object.values((state.timer && state.timer.daily) || {}).reduce((s, v) => s + (v || 0), 0) / 60);
+        mStats.textContent = `Local data: ${cardCnt} cards reviewed · ${hlCnt} highlights · ${totalMin}m logged${syncDirty && key ? ' · Unsynced changes queued' : ''}`;
+      }
+      if (mErr) {
+        if (lastCloudError && key) {
+          mErr.textContent = lastCloudError;
+          mErr.classList.remove('hidden');
+        } else {
+          mErr.textContent = '';
+          mErr.classList.add('hidden');
+        }
+      }
+      if (btnNow) {
+        btnNow.disabled = !key || syncInFlight;
+        btnNow.textContent = syncInFlight ? 'Syncing…' : '↻ Sync Now';
+      }
+      if (btnDisc) btnDisc.classList.toggle('hidden', !key);
+    }
+  }
+
+  function setSaveStatus() {
+    updateSyncUI();
+  }
+
+  function openSyncModal() {
+    const modal = document.getElementById('syncModal');
+    if (!modal) return;
+    const inp = document.getElementById('syncCodeInput');
+    const curKey = window.PTCloudSync ? window.PTCloudSync.getSyncKey() : '';
+    if (inp) inp.value = curKey || '';
+    modal.classList.remove('hidden');
+    updateSyncUI();
+    if (inp) setTimeout(() => inp.focus(), 30);
+  }
+
+  function closeSyncModal() {
+    const modal = document.getElementById('syncModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function promptCloudSyncKey() {
+    openSyncModal();
   }
 
   function loadLocal() {
@@ -217,14 +654,7 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
-          state = { ...defaultState(), ...parsed };
-          if (!['hub', 'overview', 'reader', 'summary', 'anki', 'mcq'].includes(state.activeTab)) {
-            state.activeTab = 'hub';
-          }
-          if (!['oral', 'final'].includes(state.examMode)) state.examMode = 'oral';
-          if (state.examMode === 'oral' && state.activeLecId && !isOralIncluded(LEC_MAP[state.activeLecId])) {
-            state.activeLecId = LECTURES.find(isOralIncluded)?.id || LECTURES[0]?.id || null;
-          }
+          state = normalizeState(parsed);
         }
       }
     } catch (e) {
@@ -232,72 +662,153 @@
     }
   }
 
-  async function syncWithCloud(forcePull = false) {
-    if (!window.PTCloudSync) return;
+  function scheduleSyncRetry() {
+    clearTimeout(syncRetryTimer);
+    if (!window.PTCloudSync || !window.PTCloudSync.getSyncKey()) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    const backoff = [3000, 8000, 20000, 45000, 60000];
+    const delay = backoff[Math.min(syncRetryAttempt, backoff.length - 1)];
+    syncRetryAttempt += 1;
+    syncRetryTimer = setTimeout(() => {
+      requestCloudSync({ reason: 'retry', pullFirst: true });
+    }, delay);
+  }
+
+  async function requestCloudSync(opts = {}) {
+    if (!window.PTCloudSync) return { ok: false, reason: 'no_client' };
     const key = window.PTCloudSync.getSyncKey();
-    if (!key) return;
-    setSaveStatus('☁️ Syncing…', true);
-    const res = await window.PTCloudSync.pull('pt_ortho_hub', key);
-    if (!res.ok) {
-      setSaveStatus(serverOnline ? 'Saved to disk ✓' : '☁️ Sync err', false);
-      return;
+    if (!key) {
+      syncStatus = 'off';
+      lastCloudError = '';
+      updateSyncUI();
+      return { ok: false, reason: 'no_key' };
     }
-    if (res.row && res.row.data && typeof res.row.data === 'object') {
-      const cloudTs = Number(res.row.updated_at || res.row.data.updatedAt || 0);
-      const localTs = Number(state.updatedAt || 0);
-      if (forcePull || cloudTs > localTs) {
-        state = { ...defaultState(), ...res.row.data };
-        if (state.timer && state.timer.running && state.timer.mode === 'down' && state.timer.endsAt && Date.now() >= state.timer.endsAt) {
-          state.timer.running = false;
-          state.timer.done = false;
-          state.timer.remainingMs = (state.timer.presetMin || 25) * 60 * 1000;
-          state.timer.startedAt = 0;
-          state.timer.endsAt = 0;
-          state.timer.lastResumeAt = 0;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      syncStatus = 'offline';
+      lastCloudError = 'You are offline — changes are safely stored locally and will sync automatically when online.';
+      updateSyncUI();
+      return { ok: false, reason: 'offline' };
+    }
+
+    // Serialize all sync cycles so pushes NEVER race or overwrite out-of-order
+    if (syncInFlight) {
+      syncPendingOpts = {
+        reason: opts.reason || 'queued',
+        pullFirst: Boolean((syncPendingOpts && syncPendingOpts.pullFirst) || opts.pullFirst),
+        adoptRemoteUi: Boolean((syncPendingOpts && syncPendingOpts.adoptRemoteUi) || opts.adoptRemoteUi)
+      };
+      return { ok: true, queued: true };
+    }
+
+    syncInFlight = true;
+    clearTimeout(syncRetryTimer);
+    syncStatus = 'syncing';
+    updateSyncUI();
+
+    try {
+      const now = Date.now();
+      const shouldPull = Boolean(opts.pullFirst || opts.forcePull || lastCloudPullAt === 0 || (now - lastCloudPullAt) > 25000);
+      let remoteRow = null;
+      let remoteData = null;
+      let remoteFp = '';
+
+      if (shouldPull) {
+        const pullRes = await window.PTCloudSync.pull('pt_ortho_hub', key);
+        if (!pullRes.ok) {
+          syncStatus = pullRes.reason === 'offline' ? 'offline' : 'error';
+          lastCloudError = window.PTCloudSync.formatError(pullRes);
+          updateSyncUI();
+          scheduleSyncRetry();
+          return pullRes;
         }
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-        applyTheme();
-        renderAll();
-        if (serverOnline) pushToDisk();
-        setSaveStatus('☁️ Synced ✓', false);
-        return;
+        lastCloudPullAt = Date.now();
+        remoteRow = pullRes.row;
+        remoteData = (remoteRow && remoteRow.data && typeof remoteRow.data === 'object') ? remoteRow.data : null;
+
+        if (remoteData) {
+          const normRemote = normalizeState(remoteData);
+          remoteFp = getProgressFingerprint(normRemote);
+          const beforeFp = getProgressFingerprint(state);
+          const localHasData = hasMeaningfulProgress(state);
+          const adoptUi = Boolean(opts.adoptRemoteUi || !localHasData);
+
+          const merged = mergeStates(state, normRemote, { adoptRemoteUi: adoptUi });
+          const afterFp = getProgressFingerprint(merged);
+          const remoteChangedLocal = afterFp !== beforeFp || (adoptUi && (merged.theme !== state.theme || merged.examMode !== state.examMode));
+
+          state = merged;
+          if (remoteChangedLocal) {
+            writeStateLocal();
+            applyTheme();
+            renderAll();
+            if (serverOnline) pushToDisk();
+          }
+        }
       }
-    }
-    if (state.updatedAt > 0) {
-      const pushRes = await window.PTCloudSync.push('pt_ortho_hub', state, state.updatedAt, key);
-      setSaveStatus(pushRes.ok ? '☁️ Synced ✓' : '☁️ Sync err', false);
-    } else {
-      setSaveStatus('☁️ Synced ✓', false);
+
+      const localFp = getProgressFingerprint(state);
+      const localHasData = hasMeaningfulProgress(state);
+      const remoteHasData = Boolean(remoteData && hasMeaningfulProgress(remoteData));
+
+      // Empty-state wipe protection: NEVER overwrite a non-empty cloud row with an empty local state
+      const mustPush = (syncDirty || (shouldPull && localHasData && (!remoteData || localFp !== remoteFp)))
+        && !(remoteHasData && !localHasData);
+
+      if (mustPush) {
+        const pushTs = Math.max(Date.now(), Number(state.updatedAt || 0));
+        state.updatedAt = pushTs;
+        writeStateLocal();
+        const pushRes = await window.PTCloudSync.push('pt_ortho_hub', state, pushTs, key);
+        if (!pushRes.ok) {
+          setSyncDirty(true);
+          syncStatus = pushRes.reason === 'offline' ? 'offline' : 'error';
+          lastCloudError = window.PTCloudSync.formatError(pushRes);
+          updateSyncUI();
+          scheduleSyncRetry();
+          return pushRes;
+        }
+        setSyncDirty(false);
+      } else if (!localHasData && remoteHasData) {
+        setSyncDirty(false);
+      }
+
+      syncRetryAttempt = 0;
+      lastCloudError = '';
+      syncStatus = 'synced';
+      recordLastSyncAt(Date.now());
+      updateSyncUI();
+      return { ok: true };
+    } finally {
+      syncInFlight = false;
+      updateSyncUI();
+      if (syncPendingOpts) {
+        const nextOpts = syncPendingOpts;
+        syncPendingOpts = null;
+        requestCloudSync(nextOpts);
+      }
     }
   }
 
-  function promptCloudSyncKey() {
-    if (!window.PTCloudSync) return;
-    const cur = window.PTCloudSync.getSyncKey();
-    const msg = cur
-      ? `Current Cloud Sync Code: "${cur}"\n\nEnter the SAME code on your phone & laptop to auto-sync across devices.\nLeave empty to disable Cloud Sync:`
-      : 'Enter a personal Cloud Sync Code (min 4 chars, e.g. "my-study-code").\nUse the SAME code on your phone & laptop to auto-save across every device:';
-    const raw = window.prompt(msg, cur || '');
-    if (raw === null) return;
-    const clean = window.PTCloudSync.setSyncKey(raw);
-    if (!clean) {
-      setSaveStatus(serverOnline ? 'Saved to disk ✓' : 'Saved locally ✓', false);
-      return;
-    }
-    if (clean.length < 4) {
-      alert('Sync Code must be at least 4 characters.');
-      window.PTCloudSync.setSyncKey(cur);
-      return;
-    }
-    syncWithCloud(false);
+  function flushCloudSyncKeepalive() {
+    if (!syncDirty || !window.PTCloudSync) return;
+    const key = window.PTCloudSync.getSyncKey();
+    if (!key) return;
+    // Only send direct keepalive push if we've already merged with cloud this session (prevents blind overwrite!)
+    if (lastCloudPullAt === 0 || !hasMeaningfulProgress(state)) return;
+    clearTimeout(cloudSaveTimer);
+    window.PTCloudSync.push('pt_ortho_hub', state, state.updatedAt || Date.now(), key, { keepalive: true, noRetry: true });
+  }
+
+  async function syncWithCloud(forcePull = false) {
+    return requestCloudSync({ reason: forcePull ? 'manual' : 'boot', pullFirst: true, forcePull });
   }
 
   async function syncWithDiskOnBoot() {
     const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
     if (!isLocalHost) {
       serverOnline = false;
-      setSaveStatus(window.PTCloudSync && window.PTCloudSync.getSyncKey() ? '☁️ Syncing…' : 'Saved · ☁️ Off', false);
-      syncWithCloud(false);
+      updateSyncUI();
+      requestCloudSync({ reason: 'boot', pullFirst: true });
       return;
     }
     try {
@@ -306,65 +817,52 @@
       const json = await res.json();
       serverOnline = true;
       if (json.ok && json.data && typeof json.data === 'object') {
-        const diskTs = json.data.updatedAt || 0;
-        const localTs = state.updatedAt || 0;
-        if (diskTs > localTs) {
-          state = { ...defaultState(), ...json.data };
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        const beforeFp = getProgressFingerprint(state);
+        const adoptUi = !hasMeaningfulProgress(state);
+        state = mergeStates(state, json.data, { adoptRemoteUi: adoptUi });
+        if (getProgressFingerprint(state) !== beforeFp) {
+          writeStateLocal();
           applyTheme();
           renderAll();
-        } else if (localTs > diskTs) {
-          await pushToDisk();
         }
-      } else if (state.updatedAt > 0) {
+        if (hasMeaningfulProgress(state)) await pushToDisk();
+      } else if (hasMeaningfulProgress(state)) {
         await pushToDisk();
       }
-      setSaveStatus('Saved to disk ✓', false);
     } catch (_) {
       serverOnline = false;
-      setSaveStatus('Saved locally ✓', false);
     }
-    syncWithCloud(false);
+    updateSyncUI();
+    requestCloudSync({ reason: 'boot', pullFirst: true });
   }
 
   async function pushToDisk() {
     if (!serverOnline) return;
     try {
-      const res = await fetch('/api/progress', {
+      await fetch('/api/progress', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(state)
       });
-      if (res.ok && !(window.PTCloudSync && window.PTCloudSync.getSyncKey())) {
-        setSaveStatus('Saved to disk ✓', false);
-      }
-    } catch (_) {
-      if (!(window.PTCloudSync && window.PTCloudSync.getSyncKey())) {
-        setSaveStatus('Saved locally ✓', false);
-      }
-    }
+    } catch (_) {}
   }
 
-  let cloudSaveTimer = null;
   function scheduleSave() {
     state.updatedAt = Date.now();
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    writeStateLocal();
     const hasCloud = Boolean(window.PTCloudSync && window.PTCloudSync.getSyncKey());
     if (serverOnline) {
-      setSaveStatus(hasCloud ? '☁️ Saving…' : 'Saving…', true);
       clearTimeout(saveTimer);
       saveTimer = setTimeout(pushToDisk, 350);
-    } else if (hasCloud) {
-      setSaveStatus('☁️ Saving…', true);
-    } else {
-      setSaveStatus('Saved · ☁️ Off', false);
     }
     if (hasCloud) {
+      setSyncDirty(true);
+      if (syncStatus !== 'syncing') syncStatus = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'pending';
+      updateSyncUI();
       clearTimeout(cloudSaveTimer);
-      cloudSaveTimer = setTimeout(async () => {
-        const res = await window.PTCloudSync.push('pt_ortho_hub', state, state.updatedAt);
-        setSaveStatus(res.ok ? '☁️ Synced ✓' : '☁️ Sync err', false);
-      }, 650);
+      cloudSaveTimer = setTimeout(() => {
+        requestCloudSync({ reason: 'autosave', pullFirst: false });
+      }, 900);
     }
   }
 
@@ -384,10 +882,13 @@
       try {
         const parsed = JSON.parse(reader.result);
         if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-        state = { ...defaultState(), ...parsed };
-        scheduleSave();
+        state = normalizeState(parsed);
+        state.updatedAt = Date.now();
+        writeStateLocal();
+        setSyncDirty(true);
         applyTheme();
         renderAll();
+        requestCloudSync({ reason: 'import', pullFirst: false });
         alert('Progress restored successfully!');
       } catch (err) {
         alert('Could not import backup: ' + err.message);
@@ -395,6 +896,14 @@
     };
     reader.readAsText(file);
   }
+
+  // Expose merge helpers for automated testing & diagnostics
+  window.PTOrthoSyncMerge = {
+    mergeStates,
+    normalizeState,
+    hasMeaningfulProgress,
+    getEligibleCardsByInstructor
+  };
 
   // ==================== SPACED REPETITION ENGINE ====================
   function computeNextSchedule(cs, rating) {
@@ -613,6 +1122,7 @@
     const ls = getLecState(lecId);
     const order = ['none', 'red', 'yellow', 'green'];
     ls.mastery = order[(order.indexOf(ls.mastery) + 1) % order.length];
+    ls.masteryTs = Date.now();
     scheduleSave();
     renderSidebar();
     updateTopbar();
@@ -625,6 +1135,7 @@
   function setMastery(lecId, level) {
     const ls = getLecState(lecId);
     ls.mastery = ls.mastery === level ? 'none' : level;
+    ls.masteryTs = Date.now();
     scheduleSave();
     renderSidebar();
     if (state.activeTab === 'hub') renderHub();
@@ -841,17 +1352,25 @@
     const dinaOralSlides = dinaOral.reduce((s, l) => s + (l.oral2027?.slides?.length || 0), 0);
     const saharOralSlides = saharOral.reduce((s, l) => s + (l.oral2027?.slides?.length || 0), 0);
     const totalAllSlides = LECTURES.reduce((s, l) => s + (l.pages || 0), 0);
+    const dinaScopeCardsCount = getEligibleCardsByInstructor('dina').length;
+    const saharScopeCardsCount = getEligibleCardsByInstructor('sahar').length;
 
     const groups = isOralMode
       ? [
           {
             pill: 't1',
+            instKey: 'dina',
+            instLabel: 'Dr. Dina',
+            cardCount: dinaScopeCardsCount,
             badge: `Dr. Dina · ${dinaOral.length} Lectures · ${dinaOralSlides} Exact Slides`,
             title: 'Filtered Strictly to Her Assigned Oral Slides (Zero Out-of-Scope Questions)',
             lecs: dinaOral
           },
           {
             pill: 't2',
+            instKey: 'sahar',
+            instLabel: 'Dr. Sahar',
+            cardCount: saharScopeCardsCount,
             badge: `Dr. Sahar · ${saharOral.length} Lectures · Med → Diagnosis ONLY`,
             title: 'From Deformities through Heel Pain (All Treatment Hidden in Oral Mode)',
             lecs: saharOral
@@ -860,12 +1379,18 @@
       : [
           {
             pill: 't1',
+            instKey: 'dina',
+            instLabel: 'Dr. Dina',
+            cardCount: dinaScopeCardsCount,
             badge: `Dr. Dina · ${LECTURES.filter(l => l.instructor.includes('Dina')).length} Lectures`,
             title: 'Complete Written Final Scope (All Slides, Summaries, Anki & MCQs)',
             lecs: LECTURES.filter(l => l.instructor.includes('Dina'))
           },
           {
             pill: 't2',
+            instKey: 'sahar',
+            instLabel: 'Dr. Sahar',
+            cardCount: saharScopeCardsCount,
             badge: `Dr. Sahar · ${LECTURES.filter(l => l.instructor.includes('Sahar')).length} Lectures`,
             title: 'Complete Written Final Scope (Medical, Diagnosis & Full PT Treatment)',
             lecs: LECTURES.filter(l => l.instructor.includes('Sahar'))
@@ -877,6 +1402,9 @@
       sectionsHtml += `
         <div class="section-bar">
           <h2><span class="tier-pill ${grp.pill}">${grp.badge}</span> ${grp.title}</h2>
+          <button class="btn-inst-spin ${grp.instKey}" data-spin-inst="${grp.instKey}" title="Launch weighted spinner with ${grp.instLabel} lectures only">
+            🎲 Spin ${grp.instLabel} Only (${grp.cardCount})
+          </button>
         </div>
         <div class="priority-grid">
           ${grp.lecs.map(l => {
@@ -943,7 +1471,9 @@
         </div>
         <div class="hero-actions">
           <button id="btnHeroContinue" class="btn-primary">Study ${escapeHtml(activeLec.num)} →</button>
-          <button id="btnHeroSpin" class="btn-ghost-light">⚡ ${isOralMode ? `Oral Spinner (${scopeCards.length})` : `Written Spinner (${scopeCards.length})`}</button>
+          <button id="btnHeroSpin" class="btn-ghost-light">⚡ ${isOralMode ? `All Oral Spinner (${scopeCards.length})` : `All Written Spinner (${scopeCards.length})`}</button>
+          <button id="btnHeroSpinDina" class="btn-ghost-light" data-spin-inst="dina">🎲 Dr. Dina Spinner (${dinaScopeCardsCount})</button>
+          <button id="btnHeroSpinSahar" class="btn-ghost-light" data-spin-inst="sahar">🎲 Dr. Sahar Spinner (${saharScopeCardsCount})</button>
         </div>
       </div>
 
@@ -982,6 +1512,15 @@
       currentCard = null;
       answerRevealed = false;
       switchTab('anki');
+    });
+    root.querySelectorAll('[data-spin-inst]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.ankiScope = btn.dataset.spinInst;
+        state.ankiMode = 'spinner';
+        currentCard = null;
+        answerRevealed = false;
+        switchTab('anki');
+      });
     });
     root.querySelectorAll('[data-open-lec]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1585,9 +2124,10 @@
     if (persist && !pdfRestoringScroll) {
       const ls = getLecState(pdfLoadedLecId);
       ls.readPct = pct;
-      ls.maxPct = pct;
+      ls.maxPct = Math.max(ls.maxPct || 0, pct);
       ls.lastPage = curIdx;
       ls.scrollTop = Math.round(scrollArea.scrollTop);
+      ls.readTs = Date.now();
       scheduleSave();
       const sideRow = document.querySelector(`.lec-item[data-lec="${pdfLoadedLecId}"]`);
       if (sideRow) {
@@ -1786,20 +2326,26 @@
     }
     if (fallbackPage === null) return;
 
+    const nowDel = Date.now();
     const touchedPages = new Set();
     if (maxTs > 0) {
       for (const [pKey, arr] of Object.entries(lecMap)) {
         if (!Array.isArray(arr)) continue;
         const before = arr.length;
+        const removed = arr.filter(h => (h.ts || 0) === maxTs);
         const next = arr.filter(h => (h.ts || 0) !== maxTs);
         if (next.length !== before) {
+          for (const r of removed) {
+            if (r && r.id) state.deletedHighlights[r.id] = nowDel;
+          }
           touchedPages.add(Number(pKey));
           if (next.length) lecMap[pKey] = next;
           else delete lecMap[pKey];
         }
       }
     } else {
-      lecMap[fallbackPage].pop();
+      const popped = lecMap[fallbackPage].pop();
+      if (popped && popped.id) state.deletedHighlights[popped.id] = nowDel;
       if (!lecMap[fallbackPage].length) delete lecMap[fallbackPage];
       touchedPages.add(Number(fallbackPage));
     }
@@ -1832,6 +2378,7 @@
         const lecMap = state.pdfHighlights[pdfLoadedLecId];
         if (lecMap && Array.isArray(lecMap[pNum])) {
           lecMap[pNum] = lecMap[pNum].filter(h => h.id !== hlId);
+          if (hlId) state.deletedHighlights[hlId] = Date.now();
           if (!lecMap[pNum].length) delete lecMap[pNum];
           const slot = box.closest('.pdf-page-slot');
           renderPdfPageHighlights(pdfLoadedLecId, pNum, slot);
@@ -2130,6 +2677,7 @@
         const key = el.dataset.shlKey;
         ensureHighlightsState();
         if (!state.summaryHighlights[lec.id]) state.summaryHighlights[lec.id] = {};
+        if (!state.summaryHighlightsMeta[lec.id]) state.summaryHighlightsMeta[lec.id] = {};
         const cur = state.summaryHighlights[lec.id][key];
         el.classList.remove('sum-hl-yellow', 'sum-hl-green', 'sum-hl-pink', 'sum-hl-blue');
         if (cur === hlColor) {
@@ -2138,6 +2686,7 @@
           state.summaryHighlights[lec.id][key] = hlColor;
           el.classList.add(`sum-hl-${hlColor}`);
         }
+        state.summaryHighlightsMeta[lec.id][key] = Date.now();
         scheduleSave();
       });
     });
@@ -2173,6 +2722,8 @@
       const lec = LEC_MAP[state.activeLecId] || getScopeLectures()[0] || LECTURES[0];
       return getEligibleCardsForLecture(lec);
     }
+    if (state.ankiScope === 'dina') return getEligibleCardsByInstructor('dina');
+    if (state.ankiScope === 'sahar') return getEligibleCardsByInstructor('sahar');
     return getEligibleCardsGlobal();
   }
 
@@ -2224,15 +2775,17 @@
 
   function rateCurrentCard(rating) {
     if (!currentCard) return;
+    const now = Date.now();
     const cs = getCardState(currentCard.id);
     const next = computeNextSchedule(cs, rating);
     state.cards[currentCard.id] = {
       reps: next.reps,
       ease: next.ease,
       intervalMs: next.intervalMs,
-      dueAt: Date.now() + next.intervalMs,
+      dueAt: now + next.intervalMs,
       lastRating: rating,
-      reviews: (cs.reviews || 0) + 1
+      reviews: (cs.reviews || 0) + 1,
+      ts: now
     };
     sessionCount += 1;
 
@@ -2241,8 +2794,13 @@
       const ls = getLecState(lec.id);
       const elig = getEligibleCardsForLecture(lec);
       const allMastered = elig.length > 0 && elig.every(c => isCardMastered(c.id));
-      if (allMastered && ls.mastery !== 'green') ls.mastery = 'green';
-      else if (ls.mastery === 'none') ls.mastery = rating <= 2 ? 'red' : 'yellow';
+      if (allMastered && ls.mastery !== 'green') {
+        ls.mastery = 'green';
+        ls.masteryTs = now;
+      } else if (ls.mastery === 'none') {
+        ls.mastery = rating <= 2 ? 'red' : 'yellow';
+        ls.masteryTs = now;
+      }
     }
 
     scheduleSave();
@@ -2255,14 +2813,19 @@
   function unmasterCard(cardId) {
     const cs = state.cards[cardId];
     if (!cs) return;
+    const now = Date.now();
     cs.lastRating = 1;
     cs.intervalMs = 0;
-    cs.dueAt = Date.now();
+    cs.dueAt = now;
+    cs.ts = now;
     // If lecture was green because all cards were mastered, downgrade to yellow
     const card = ALL_CARDS.find(c => c.id === cardId);
     if (card && LEC_MAP[card.lecId]) {
       const ls = getLecState(card.lecId);
-      if (ls.mastery === 'green') ls.mastery = 'yellow';
+      if (ls.mastery === 'green') {
+        ls.mastery = 'yellow';
+        ls.masteryTs = now;
+      }
     }
     scheduleSave();
     renderSidebar();
@@ -2283,6 +2846,8 @@
 
     const lecPool = getEligibleCardsForLecture(lec);
     const globalPool = getEligibleCardsGlobal();
+    const dinaPool = getEligibleCardsByInstructor('dina');
+    const saharPool = getEligibleCardsByInstructor('sahar');
     const pool = getActiveCardPool();
     const now = Date.now();
     const dueCount = pool.filter(c => isCardDue(c.id, now)).length;
@@ -2290,6 +2855,16 @@
     const masteredCount = masteredPool.length;
     const hiddenCount = lec.cards.length - lecPool.length;
     const oralLecCount = LECTURES.filter(isOralIncluded).length;
+    const dinaLecCount = scopeLecs.filter(l => (l.instructor || '').includes('Dina')).length;
+    const saharLecCount = scopeLecs.filter(l => (l.instructor || '').includes('Sahar')).length;
+
+    const scopeSubtitle = state.ankiScope === 'lecture'
+      ? `${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)}`
+      : state.ankiScope === 'dina'
+        ? `Dr. Dina Only · ${dinaLecCount} ${isOralMode ? 'Oral' : 'Written'} Lectures`
+        : state.ankiScope === 'sahar'
+          ? `Dr. Sahar Only · ${saharLecCount} ${isOralMode ? 'Oral (Med → Dx)' : 'Written'} Lectures`
+          : (isOralMode ? `All ${oralLecCount} Official Oral Lectures` : `All ${LECTURES.length} Written Final Lectures`);
 
     if (state.ankiMode !== 'bank' && state.ankiMode !== 'mastered' && (!currentCard || !pool.some(c => c.id === currentCard.id))) {
       pickNextCard(state.ankiMode === 'spinner');
@@ -2319,9 +2894,7 @@
           <div class="mastered-toolbar">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               <span class="mastered-badge">✓ ${masteredCount} of ${pool.length} Mastered (${pctMastered}%)</span>
-              <span style="font-size:12px;color:var(--text-muted);">
-                ${state.ankiScope === 'lecture' ? `${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)}` : (isOralMode ? `All ${oralLecCount} Official Oral Lectures` : `All ${LECTURES.length} Written Final Lectures`)}
-              </span>
+              <span style="font-size:12px;color:var(--text-muted);">${scopeSubtitle}</span>
             </div>
             <button id="btnToggleMasteredAns" class="tb-btn ${masteredHideAnswers ? 'active' : ''}">
               ${masteredHideAnswers ? '👁️ Show All Answers' : '🙈 Hide Answers (Self-Test)'}
@@ -2375,7 +2948,7 @@
               <div class="bank-item ${isM ? 'mastered-item' : ''}">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
                   <div class="fc-tags">
-                    <span class="fc-tag">#${idx + 1} · ${escapeHtml(cLec.num)}</span>
+                    <span class="fc-tag">#${idx + 1} · ${escapeHtml(cLec.num)} · ${escapeHtml(cLec.instructor)}</span>
                     ${c.slides ? `<span class="slide-ref-chip ${c.oral ? '' : 'written'}">${escapeHtml(c.slides)}</span>` : ''}
                     ${scopeTag}
                     ${isM ? `<span class="mastered-pill-sm">✓ Mastered</span>` : ''}
@@ -2398,7 +2971,7 @@
             <div style="font-size:32px;margin-bottom:8px;">✓</div>
             <h2 style="font-size:19px;font-weight:800;margin-bottom:6px;">All caught up on this deck!</h2>
             <p style="color:var(--text-muted);margin-bottom:18px;">
-              ${masteredCount}/${pool.length} cards mastered.
+              ${masteredCount}/${pool.length} cards mastered (${scopeSubtitle}).
               ${isFinite(nextDueMs) && nextDueMs > 0 ? `Next spaced review in <strong>${formatInterval(nextDueMs)}</strong>.` : ''}
             </p>
             <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
@@ -2423,6 +2996,7 @@
             <div class="fc-meta">
               <div class="fc-tags">
                 <span class="fc-tag">${escapeHtml(cLec.num)} · ${escapeHtml(cLec.shortTitle)}</span>
+                <span class="fc-tag">${escapeHtml(cLec.instructor)}</span>
                 ${currentCard.slides ? `<span class="slide-ref-chip ${currentCard.oral ? '' : 'written'}">${escapeHtml(currentCard.slides)}</span>` : ''}
                 <span class="fc-tag ${currentCard.weight >= 5 ? 'hot' : ''}">${escapeHtml(currentCard.tag || 'Oral Core')}</span>
                 ${!isOralMode ? `<span class="fc-tag">${currentCard.oral ? 'Oral + Written' : 'Written Only'}</span>` : ''}
@@ -2473,7 +3047,9 @@
 
     const filterNote = (isOralMode && state.ankiScope === 'lecture' && hiddenCount > 0)
       ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:10px;font-weight:600;">🎯 Strict Oral Filter Active: ${hiddenCount} out-of-scope / written-only card${hiddenCount > 1 ? 's' : ''} hidden for ${escapeHtml(lec.num)}. Switch to Full Written mode anytime to study them.</div>`
-      : '';
+      : (state.ankiScope === 'dina' || state.ankiScope === 'sahar')
+        ? `<div style="font-size:11.5px;color:${state.ankiScope === 'dina' ? 'var(--accent)' : 'var(--purple)'};margin-bottom:10px;font-weight:700;">🎲 ${scopeSubtitle} (${pool.length} cards)</div>`
+        : '';
 
     root.innerHTML = `
       <div class="anki-controls">
@@ -2483,7 +3059,13 @@
               This Lecture (${lec.num} · ${lecPool.length})
             </button>
             <button class="seg-btn ${state.ankiScope === 'all' ? 'active' : ''}" data-scope="all">
-              ${isOralMode ? `All ${oralLecCount} Oral Lecs (${globalPool.length})` : `All ${LECTURES.length} Written Lecs (${globalPool.length})`}
+              ${isOralMode ? `All ${oralLecCount} Oral (${globalPool.length})` : `All ${LECTURES.length} Written (${globalPool.length})`}
+            </button>
+            <button class="seg-btn scope-dina ${state.ankiScope === 'dina' ? 'active' : ''}" data-scope="dina" title="Dr. Dina lectures only">
+              Dr. Dina (${dinaPool.length})
+            </button>
+            <button class="seg-btn scope-sahar ${state.ankiScope === 'sahar' ? 'active' : ''}" data-scope="sahar" title="Dr. Sahar lectures only">
+              Dr. Sahar (${saharPool.length})
             </button>
           </div>
 
@@ -2692,8 +3274,11 @@
         const qi = Number(btn.dataset.qi);
         const oi = Number(btn.dataset.oi);
         if (!state.mcqAnswers[modeKey]) state.mcqAnswers[modeKey] = {};
+        if (!state.mcqMeta || typeof state.mcqMeta !== 'object') state.mcqMeta = {};
         if (state.mcqAnswers[modeKey][qi] !== undefined) return;
         state.mcqAnswers[modeKey][qi] = oi;
+        const prevMeta = state.mcqMeta[modeKey] || {};
+        state.mcqMeta[modeKey] = { ts: Date.now(), resetAt: prevMeta.resetAt || 0 };
         const ans = state.mcqAnswers[modeKey];
         if (Object.keys(ans).length === allQs.length) {
           const score = allQs.reduce((s, q, i) => s + (ans[i] === q.answer ? 1 : 0), 0);
@@ -2711,8 +3296,11 @@
     });
 
     const resetQuiz = () => {
+      const nowReset = Date.now();
       delete state.mcqAnswers[modeKey];
       delete mcqRevealedMap[modeKey];
+      if (!state.mcqMeta || typeof state.mcqMeta !== 'object') state.mcqMeta = {};
+      state.mcqMeta[modeKey] = { ts: nowReset, resetAt: nowReset };
       scheduleSave();
       updateTopbar();
       renderMcq();
@@ -2909,6 +3497,11 @@
         return;
       }
       if (e.key === 'Escape') {
+        const syncModal = document.getElementById('syncModal');
+        if (syncModal && !syncModal.classList.contains('hidden')) {
+          closeSyncModal();
+          return;
+        }
         if (!pop.classList.contains('hidden')) {
           pop.classList.add('hidden');
           return;
@@ -2933,6 +3526,110 @@
         const cur = Number(document.getElementById('pageJumpInput').value) || 1;
         if (e.key === '[') { e.preventDefault(); jumpToPdfSlot(cur - 1); }
         if (e.key === ']') { e.preventDefault(); jumpToPdfSlot(cur + 1); }
+      }
+    });
+
+    // Cloud Sync Modal Controls
+    const syncModal = document.getElementById('syncModal');
+    const btnCloseSync = document.getElementById('btnCloseSyncModal');
+    const btnSyncConnect = document.getElementById('btnSyncConnect');
+    const btnSyncNow = document.getElementById('btnSyncNow');
+    const btnSyncDisconnect = document.getElementById('btnSyncDisconnect');
+    const syncCodeInp = document.getElementById('syncCodeInput');
+
+    if (btnCloseSync) btnCloseSync.addEventListener('click', closeSyncModal);
+    if (syncModal) {
+      syncModal.addEventListener('click', (e) => {
+        if (e.target === syncModal) closeSyncModal();
+      });
+    }
+    const handleSyncConnect = () => {
+      if (!window.PTCloudSync || !syncCodeInp) return;
+      const clean = window.PTCloudSync.normalizeKey(syncCodeInp.value);
+      if (clean.length < 4) {
+        lastCloudError = 'Sync Code must be at least 4 characters (e.g. "boudi-ortho-2027").';
+        const mErr = document.getElementById('syncModalError');
+        if (mErr) { mErr.textContent = lastCloudError; mErr.classList.remove('hidden'); }
+        return;
+      }
+      const prevKey = window.PTCloudSync.getSyncKey();
+      window.PTCloudSync.setSyncKey(clean);
+      syncCodeInp.value = clean;
+      lastCloudError = '';
+      if (clean !== prevKey) lastCloudPullAt = 0; // Force fresh pull + smart merge before any push!
+      syncRetryAttempt = 0;
+      requestCloudSync({ reason: 'connect', pullFirst: true, adoptRemoteUi: !hasMeaningfulProgress(state) });
+    };
+    if (btnSyncConnect) btnSyncConnect.addEventListener('click', handleSyncConnect);
+    if (syncCodeInp) {
+      syncCodeInp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handleSyncConnect(); }
+      });
+    }
+    if (btnSyncNow) {
+      btnSyncNow.addEventListener('click', () => {
+        syncRetryAttempt = 0;
+        requestCloudSync({ reason: 'manual', pullFirst: true, forcePull: true });
+      });
+    }
+    if (btnSyncDisconnect) {
+      btnSyncDisconnect.addEventListener('click', () => {
+        if (!window.PTCloudSync) return;
+        window.PTCloudSync.setSyncKey('');
+        clearTimeout(cloudSaveTimer);
+        clearTimeout(syncRetryTimer);
+        setSyncDirty(false);
+        syncStatus = 'off';
+        lastCloudError = '';
+        lastCloudPullAt = 0;
+        if (syncCodeInp) syncCodeInp.value = '';
+        updateSyncUI();
+      });
+    }
+
+    // Lifecycle Sync Guards: online/offline recovery, tab resume merge, tab close keepalive, cross-tab merge
+    window.addEventListener('online', () => {
+      syncRetryAttempt = 0;
+      if (window.PTCloudSync && window.PTCloudSync.getSyncKey()) {
+        requestCloudSync({ reason: 'online', pullFirst: true });
+      } else {
+        updateSyncUI();
+      }
+    });
+    window.addEventListener('offline', () => {
+      if (window.PTCloudSync && window.PTCloudSync.getSyncKey()) {
+        syncStatus = 'offline';
+        updateSyncUI();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        flushCloudSyncKeepalive();
+      } else if (document.visibilityState === 'visible') {
+        if (window.PTCloudSync && window.PTCloudSync.getSyncKey() && (syncDirty || Date.now() - lastCloudPullAt > 15000)) {
+          requestCloudSync({ reason: 'resume', pullFirst: true });
+        }
+      }
+    });
+    window.addEventListener('pagehide', () => {
+      flushCloudSyncKeepalive();
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue && !isWritingLocalStorage) {
+        try {
+          const other = JSON.parse(e.newValue);
+          if (other && typeof other === 'object') {
+            const beforeFp = getProgressFingerprint(state);
+            state = mergeStates(state, other, { adoptRemoteUi: false });
+            if (getProgressFingerprint(state) !== beforeFp) {
+              applyTheme();
+              renderAll();
+            }
+          }
+        } catch (_) {}
+      } else if (e.key === 'pt_study_sync_key_v1') {
+        lastCloudPullAt = 0;
+        updateSyncUI();
       }
     });
   }

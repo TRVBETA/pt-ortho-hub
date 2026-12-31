@@ -40,7 +40,10 @@
 
       <div class="sidebar-footer" style="flex-direction:column;gap:8px;align-items:stretch;">
         <a href="../surgery/" class="chip-btn" style="text-decoration:none;text-align:center;font-weight:700;padding:6px 8px;">🔥 Surgery Oral Anki →</a>
-        <button id="btnSidebarSync" class="chip-btn" style="text-align:center;font-weight:700;padding:5px 8px;" title="Set your personal Cloud Sync Code">☁️ Cloud Sync Code</button>
+        <button id="btnSidebarSync" class="chip-btn sidebar-sync-btn" style="text-align:center;font-weight:700;padding:6px 8px;" title="Manage Cross-Device Cloud Sync">
+          <span id="sidebarSyncDot" class="sync-dot off"></span>
+          <span id="sidebarSyncLabel">Cloud Sync · Off</span>
+        </button>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div class="mastery-counts">
             <span class="mc-item" title="Mastered (Green)"><span class="m-dot green"></span><span id="cntGreen">0</span></span>
@@ -209,6 +212,39 @@
       <section id="viewMcq" class="view-panel hidden">
         <div class="container" id="mcqRoot"></div>
       </section>
+    </div>
+  </div>
+
+  <!-- Cloud Sync Modal -->
+  <div id="syncModal" class="sync-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="sync-modal">
+      <div class="sync-modal-head">
+        <div>
+          <h3 id="syncModalTitle">☁️ Cross-Device Cloud Sync</h3>
+          <p class="sync-modal-sub">Smart-merges Anki cards, highlights, MCQs &amp; study time across phone and laptop without overwriting.</p>
+        </div>
+        <button id="btnCloseSyncModal" class="icon-btn" title="Close" aria-label="Close">✕</button>
+      </div>
+
+      <div id="syncStatusBox" class="sync-status-box">
+        <div class="sync-status-row">
+          <span class="sync-status-pill" id="syncModalPill"><span class="sync-dot off" id="syncModalDot"></span><span id="syncModalStateText">Off</span></span>
+          <span id="syncModalLastTime" class="sync-last-time">Never synced</span>
+        </div>
+        <div id="syncModalStats" class="sync-stats-line"></div>
+        <div id="syncModalError" class="sync-error-line hidden"></div>
+      </div>
+
+      <label class="sync-field-label" for="syncCodeInput">Personal Sync Code (min 4 characters)</label>
+      <div class="sync-input-row">
+        <input id="syncCodeInput" class="sync-code-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. boudi-ortho-2027" />
+        <button id="btnSyncConnect" class="btn-primary" style="padding:8px 14px;white-space:nowrap;">Save &amp; Merge</button>
+      </div>
+
+      <div class="sync-modal-actions">
+        <button id="btnSyncNow" class="tb-btn active" style="padding:8px 14px;">↻ Sync Now</button>
+        <button id="btnSyncDisconnect" class="tb-btn" style="padding:8px 12px;color:var(--red);">Disconnect</button>
+      </div>
     </div>
   </div>
 
