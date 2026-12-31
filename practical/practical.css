@@ -1,0 +1,241 @@
+/* ==================== PT PRACTICAL HUB EXTENSIONS ==================== */
+.brand-mark.prac-mark {
+  background: linear-gradient(135deg, #7c3aed, #0d9488);
+}
+
+.prac-hero-card {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0f766e 100%);
+}
+
+/* Practical Summary Structured Cards */
+.prac-section-block {
+  margin-bottom: 22px;
+}
+.prac-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.prac-section-title h2 {
+  font-size: 15.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.prac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.prac-item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.prac-item-card.palp { border-top: 3px solid var(--blue); }
+.prac-item-card.test { border-top: 3px solid var(--accent); }
+.prac-item-card.mob  { border-top: 3px solid var(--purple); }
+
+.prac-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.prac-item-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
+.prac-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.survey-hit-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  white-space: nowrap;
+}
+[data-theme="dark"] .survey-hit-badge {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.prac-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prac-kv {
+  font-size: 12.75px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+.prac-kv-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 6px;
+  background: var(--surface-subtle);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.prac-kv-label.aim  { color: var(--blue); border-color: var(--blue-border); background: var(--blue-soft); }
+.prac-kv-label.pos  { color: var(--red); border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.08); }
+.prac-kv-label.goal { color: var(--purple); border-color: rgba(139, 92, 246, 0.35); background: rgba(139, 92, 246, 0.10); }
+.prac-kv-label.how  { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+
+/* Recall Blur support on Practical Summary key answers */
+.blur-active .prac-blur-val {
+  filter: blur(5.5px);
+  user-select: none;
+  cursor: pointer;
+  background: var(--surface-subtle);
+  border-radius: 4px;
+  padding: 0 3px;
+  transition: filter 0.14s ease;
+}
+.blur-active .prac-blur-val.revealed,
+.blur-active .prac-blur-val:hover {
+  filter: none;
+  user-select: text;
+}
+
+/* Optional Collapsible YouTube & Class Video Drawer */
+.vid-drawer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.vid-drawer-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.vid-drawer-toggle:hover {
+  background: var(--surface-subtle);
+}
+.vid-drawer-body {
+  padding: 12px 15px 15px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.vid-drawer-body.hidden {
+  display: none;
+}
+.vid-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 10px;
+}
+.vid-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.vid-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vid-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.vid-channel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.vid-tests {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.vid-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vid-embed-wrap {
+  margin-top: 6px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+.vid-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.vid-drive-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 12px;
+}
+
+/* Practical Anki category badges */
+.cat-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cat-pill.palpation    { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
+.cat-pill.test         { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.cat-pill.mobilization { background: rgba(139, 92, 246, 0.12); color: var(--purple); border: 1px solid rgba(139, 92, 246, 0.35); }

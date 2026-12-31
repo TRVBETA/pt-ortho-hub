@@ -39,7 +39,10 @@
       <div id="sidebarList" class="sidebar-list"></div>
 
       <div class="sidebar-footer" style="flex-direction:column;gap:8px;align-items:stretch;">
-        <a href="../surgery/" class="chip-btn" style="text-decoration:none;text-align:center;font-weight:700;padding:6px 8px;">🔥 Surgery Oral Anki →</a>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <a href="../practical/" class="chip-btn" style="text-decoration:none;text-align:center;font-weight:700;padding:6px 6px;border-color:var(--accent-border);color:var(--accent);">🦴 Practical →</a>
+          <a href="../surgery/" class="chip-btn" style="text-decoration:none;text-align:center;font-weight:700;padding:6px 6px;">🔥 Surgery →</a>
+        </div>
         <button id="btnSidebarSync" class="chip-btn sidebar-sync-btn" style="text-align:center;font-weight:700;padding:6px 8px;" title="Manage Cross-Device Cloud Sync">
           <span id="sidebarSyncDot" class="sync-dot off"></span>
           <span id="sidebarSyncLabel">Cloud Sync · Off</span>

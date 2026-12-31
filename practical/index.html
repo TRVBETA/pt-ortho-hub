@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Ortho Practical Hub — 9 Sections · BUC Level 4</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Ctext x='32' y='42' font-family='system-ui,sans-serif' font-size='27' font-weight='800' fill='white' text-anchor='middle'%3EPP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../hub/vendor/pdf_viewer.min.css" />
+  <link rel="stylesheet" href="../hub/styles.css" />
+  <link rel="stylesheet" href="practical.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <button id="btnBrandHub" class="brand" title="Go to Practical Hub dashboard">
+            <div class="brand-mark prac-mark">PP</div>
+            <div style="text-align:left;">
+              <div class="brand-title">PT Practical Hub</div>
+              <div id="brandSub" class="brand-sub">9 Sections · 2023 Survey Weighted</div>
+            </div>
+          </button>
+          <button id="btnCollapseSidebar" class="icon-btn" title="Hide sidebar" aria-label="Hide sidebar">✕</button>
+        </div>
+
+        <input id="sidebarSearch" class="sidebar-search" type="text" placeholder="Filter sections, tests, glides..." />
+
+        <div id="sidebarFilters" class="sidebar-filters">
+          <button class="chip-btn active" data-filter="all">All (9)</button>
+          <button class="chip-btn" data-filter="upper">Upper Limb</button>
+          <button class="chip-btn" data-filter="lower">Lower Limb</button>
+          <button class="chip-btn" data-filter="spine">Spine &amp; SIJ</button>
+          <button class="chip-btn" data-filter="top">🔥 Top Survey</button>
+          <button class="chip-btn" data-filter="due">Due</button>
+        </div>
+      </div>
+
+      <div id="sidebarList" class="sidebar-list"></div>
+
+      <div class="sidebar-footer" style="flex-direction:column;gap:8px;align-items:stretch;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <a href="../hub/" class="chip-btn" style="text-decoration:none;text-align:center;font-weight:700;padding:6px 6px;">← Oral Hub</a>
+          <a href="../surgery/" class="chip-btn" style="text-decoration:none;text-align:center;font-weight:700;padding:6px 6px;">🔥 Surgery →</a>
+        </div>
+        <button id="btnSidebarSync" class="chip-btn sidebar-sync-btn" style="text-align:center;font-weight:700;padding:6px 8px;" title="Uses the same Cloud Sync Code as PT Ortho Oral Hub">
+          <span id="sidebarSyncDot" class="sync-dot off"></span>
+          <span id="sidebarSyncLabel">Cloud Sync · Off</span>
+        </button>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="mastery-counts">
+            <span class="mc-item" title="Mastered (Green)"><span class="m-dot green"></span><span id="cntGreen">0</span></span>
+            <span class="mc-item" title="Shaky (Yellow)"><span class="m-dot yellow"></span><span id="cntYellow">0</span></span>
+            <span class="mc-item" title="Need Review (Red)"><span class="m-dot red"></span><span id="cntRed">0</span></span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="btnExport" class="chip-btn" title="Export JSON backup">Export</button>
+            <button id="btnImport" class="chip-btn" title="Import JSON backup">Import</button>
+            <input id="importInput" type="file" accept=".json" class="hidden" />
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnToggleSidebar" class="icon-btn" title="Toggle section sidebar" aria-label="Toggle sidebar">☰</button>
+          <div class="active-lec-crumb">
+            <div id="crumbTitle" class="crumb-title">PT Ortho Practical Hub</div>
+            <div id="crumbSub" class="crumb-sub">Palpation · Special Tests · Mobilization (2023 Survey Weighted)</div>
+          </div>
+        </div>
+
+        <nav class="tab-nav" role="tablist">
+          <button class="tab-btn active" data-tab="hub" title="Practical Dashboard & 2023 Survey Hotspots">
+            <span>🏠</span><span class="t-label">Hub</span>
+          </button>
+          <button class="tab-btn" data-tab="overview" title="2-minute Practical Exam Blueprint">
+            <span>🧭</span><span class="t-label">Primer</span>
+          </button>
+          <button class="tab-btn" data-tab="reader" title="Full Section PDF Viewer + Highlighter">
+            <span>📄</span><span class="t-label">PDF</span>
+            <span id="tabReadPct" class="tab-badge teal">0%</span>
+          </button>
+          <button class="tab-btn" data-tab="summary" title="Direct Practical Summary (Tests, Palpation, Mobilization + Optional Videos)">
+            <span>✦</span><span class="t-label">Summary</span>
+          </button>
+          <button class="tab-btn" data-tab="anki" title="2023-Survey-Weighted Practical Anki & Spinner (Shortcut: A)">
+            <span>⚡</span><span class="t-label">Anki</span>
+            <span id="tabDueBadge" class="tab-badge due">0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-right">
+          <a href="../hub/" class="tb-btn" style="text-decoration:none;font-size:11.5px;padding:5px 10px;" title="Switch to PT Ortho Oral & Written Lectures Hub">📚 Oral Hub</a>
+
+          <div class="timer-wrap">
+            <button id="btnTimerPill" class="timer-pill" title="Focus Timer (Shortcut: T)">
+              <span id="timerDot" class="timer-dot"></span>
+              <span id="timerDisplay" class="timer-display">25:00</span>
+            </button>
+            <div id="timerPopover" class="timer-popover hidden">
+              <div class="tp-header">
+                <span class="tp-title">⏱️ Practical Focus Timer</span>
+                <span id="tpLecTag" class="tp-lec-tag">Ready</span>
+              </div>
+              <div id="tpBigTime" class="tp-big-time">25:00</div>
+              <div class="tp-presets">
+                <button class="tp-preset" data-preset="15">15m</button>
+                <button class="tp-preset active" data-preset="25">25m</button>
+                <button class="tp-preset" data-preset="45">45m</button>
+                <button class="tp-preset" data-preset="60">60m</button>
+                <button class="tp-preset" data-preset="up">⏱ Up</button>
+              </div>
+              <div class="tp-actions">
+                <button id="btnTimerStartPause" class="btn-primary" style="flex:1;padding:8px 10px;">Start</button>
+                <button id="btnTimerAdd5" class="tb-btn" style="padding:8px 10px;">+5m</button>
+                <button id="btnTimerReset" class="tb-btn" style="padding:8px 10px;" title="Reset timer">↺</button>
+              </div>
+              <label class="tp-lock-row">
+                <input type="checkbox" id="chkTimerLock" />
+                <span>Warn me if I switch sections while timer runs</span>
+              </label>
+              <div class="tp-stats">
+                <span>Today: <strong id="tpTodayMin">0m</strong></span>
+                <span>This sec: <strong id="tpLecMin">0m</strong></span>
+              </div>
+            </div>
+          </div>
+          <button id="btnTheme" class="icon-btn" title="Toggle dark/light mode" aria-label="Toggle theme">◐</button>
+        </div>
+      </header>
+
+      <!-- TAB 0: HUB DASHBOARD -->
+      <section id="viewHub" class="view-panel">
+        <div class="container" id="hubRoot"></div>
+      </section>
+
+      <!-- TAB 1: 2-MIN PRACTICAL PRIMER -->
+      <section id="viewOverview" class="view-panel hidden">
+        <div class="container" id="overviewRoot"></div>
+      </section>
+
+      <!-- TAB 2: PDF READER + HIGHLIGHTER -->
+      <section id="viewReader" class="view-panel reader-view hidden">
+        <div class="pdf-toolbar">
+          <div class="pdf-tb-group">
+            <button id="btnPrevPage" class="tb-btn" title="Previous slide ([)">←</button>
+            <span style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:5px;">
+              Slide <input id="pageJumpInput" class="page-jump" type="number" min="1" value="1" /> / <span id="pdfTotalPages">—</span>
+            </span>
+            <button id="btnNextPage" class="tb-btn" title="Next slide (])">→</button>
+            <button id="btnJumpPractical" class="tb-btn active" title="Skip anatomy intro slides and jump straight to Palpation / Tests">⚡ Practical Start</button>
+            <span id="pdfPctLabel" class="tab-badge teal" style="font-size:11.5px;padding:3px 9px;">0% read</span>
+          </div>
+
+          <div class="pdf-tb-group">
+            <button id="btnZoomOut" class="tb-btn" title="Zoom out">−</button>
+            <button id="btnFitWidth" class="tb-btn active" title="Fit width">Fit</button>
+            <button id="btnZoomIn" class="tb-btn" title="Zoom in">+</button>
+            <span id="zoomLabel" style="font-size:11.5px;color:var(--text-muted);min-width:38px;text-align:center;">100%</span>
+          </div>
+
+          <div class="pdf-tb-group hl-tb-group" id="pdfHlGroup">
+            <button id="btnPdfHighlight" class="tb-btn" title="Highlight slides — drag anywhere on a slide, or select text and press H (Shortcut: H)">🖍️ Highlight</button>
+            <div id="pdfHlTools" class="hl-swatches hidden">
+              <button class="hl-swatch yellow active" data-hl-color="yellow" title="Yellow highlighter" aria-label="Yellow"></button>
+              <button class="hl-swatch green" data-hl-color="green" title="Green highlighter" aria-label="Green"></button>
+              <button class="hl-swatch pink" data-hl-color="pink" title="Pink highlighter" aria-label="Pink"></button>
+              <button class="hl-swatch blue" data-hl-color="blue" title="Blue highlighter" aria-label="Blue"></button>
+              <button id="btnPdfHlEraser" class="tb-btn" style="padding:3px 7px;font-size:11px;" title="Eraser: click any highlight to delete it">🧹</button>
+              <button id="btnPdfHlUndo" class="tb-btn" style="padding:3px 7px;font-size:11px;" title="Undo last highlight on this section">↩</button>
+            </div>
+          </div>
+
+          <div class="pdf-tb-group">
+            <div id="readerMasteryPills" class="mastery-pills"></div>
+            <button id="btnReaderToSummary" class="tb-btn active">Summary →</button>
+          </div>
+        </div>
+
+        <!-- Practical Scope Strip -->
+        <div id="pdfScopeBanner" class="pdf-scope-banner hidden"></div>
+
+        <!-- Live Scroll Progress Bar -->
+        <div class="reader-progress-track">
+          <div id="readerProgressFill" class="reader-progress-fill"></div>
+        </div>
+
+        <div id="pdfScrollArea" class="pdf-scroll-area">
+          <div id="pdfPagesStack" class="pdf-pages-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRACTICAL SUMMARY + OPTIONAL VIDEOS -->
+      <section id="viewSummary" class="view-panel hidden">
+        <div class="container" id="summaryRoot"></div>
+      </section>
+
+      <!-- TAB 4: 2023 SURVEY-WEIGHTED ANKI & SPINNER -->
+      <section id="viewAnki" class="view-panel hidden">
+        <div class="container" id="ankiRoot"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Cloud Sync Modal (Shared Sync Code with Oral Hub) -->
+  <div id="syncModal" class="sync-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="sync-modal">
+      <div class="sync-modal-head">
+        <div>
+          <h3 id="syncModalTitle">☁️ Practical Hub Cloud Sync</h3>
+          <p class="sync-modal-sub">Automatically shares your same Cloud Sync Code with the Oral Hub, smart-merging your Practical Anki, highlights &amp; study time separately without overwriting.</p>
+        </div>
+        <button id="btnCloseSyncModal" class="icon-btn" title="Close" aria-label="Close">✕</button>
+      </div>
+
+      <div id="syncStatusBox" class="sync-status-box">
+        <div class="sync-status-row">
+          <span class="sync-status-pill" id="syncModalPill"><span class="sync-dot off" id="syncModalDot"></span><span id="syncModalStateText">Off</span></span>
+          <span id="syncModalLastTime" class="sync-last-time">Never synced</span>
+        </div>
+        <div id="syncModalStats" class="sync-stats-line"></div>
+        <div id="syncModalError" class="sync-error-line hidden"></div>
+      </div>
+
+      <label class="sync-field-label" for="syncCodeInput">Personal Sync Code (same code as Oral Hub)</label>
+      <div class="sync-input-row">
+        <input id="syncCodeInput" class="sync-code-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. boudi-ortho-2027" />
+        <button id="btnSyncConnect" class="btn-primary" style="padding:8px 14px;white-space:nowrap;">Save &amp; Merge</button>
+      </div>
+
+      <div class="sync-modal-actions">
+        <button id="btnSyncNow" class="tb-btn active" style="padding:8px 14px;">↻ Sync Now</button>
+        <button id="btnSyncDisconnect" class="tb-btn" style="padding:8px 12px;color:var(--red);">Disconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offline PDF.js -->
+  <script src="../hub/vendor/pdf.min.js"></script>
+  <!-- Shared Fortified Cross-Device Cloud Sync -->
+  <script src="../hub/cloud_sync.js"></script>
+  <!-- Slide-grounded Practical Data for all 9 Sections -->
+  <script src="sections_data.js"></script>
+  <!-- Practical Hub Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
