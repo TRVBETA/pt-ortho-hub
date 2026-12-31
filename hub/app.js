@@ -66,6 +66,8 @@
       mcqAnswers: {},
       mcqBest: {},
       mcqMeta: {},
+      mcqOrderV2: true,
+      mcqLegacyAnswered: {},
       pdfHighlights: {},
       deletedHighlights: {},
       summaryHighlights: {},
@@ -265,6 +267,8 @@
       mcqAnswers: (src.mcqAnswers && typeof src.mcqAnswers === 'object') ? { ...src.mcqAnswers } : {},
       mcqBest: (src.mcqBest && typeof src.mcqBest === 'object') ? { ...src.mcqBest } : {},
       mcqMeta: (src.mcqMeta && typeof src.mcqMeta === 'object') ? { ...src.mcqMeta } : {},
+      mcqOrderV2: true,
+      mcqLegacyAnswered: (src.mcqLegacyAnswered && typeof src.mcqLegacyAnswered === 'object') ? { ...src.mcqLegacyAnswered } : {},
       pdfHighlights: (src.pdfHighlights && typeof src.pdfHighlights === 'object') ? { ...src.pdfHighlights } : {},
       deletedHighlights: (src.deletedHighlights && typeof src.deletedHighlights === 'object') ? { ...src.deletedHighlights } : {},
       summaryHighlights: (src.summaryHighlights && typeof src.summaryHighlights === 'object') ? { ...src.summaryHighlights } : {},
@@ -275,6 +279,15 @@
         daily: (src.timer && src.timer.daily && typeof src.timer.daily === 'object') ? { ...src.timer.daily } : {}
       }
     };
+    // Preserve already-answered MCQs from pre-v2 saves in their original option order
+    if (!src.mcqOrderV2 && out.mcqAnswers) {
+      for (const [mk, ansObj] of Object.entries(out.mcqAnswers)) {
+        if (!ansObj || typeof ansObj !== 'object') continue;
+        for (const qi of Object.keys(ansObj)) {
+          if (ansObj[qi] !== undefined) out.mcqLegacyAnswered[`${mk}:${qi}`] = true;
+        }
+      }
+    }
     if (!['hub', 'overview', 'reader', 'summary', 'anki', 'mcq'].includes(out.activeTab)) out.activeTab = 'hub';
     if (!['oral', 'final'].includes(out.examMode)) out.examMode = 'oral';
     if (!['lecture', 'all', 'dina', 'sahar'].includes(out.ankiScope)) out.ankiScope = 'lecture';
@@ -444,6 +457,23 @@
     }
     merged.mcqAnswers = mergedAns;
     merged.mcqMeta = mergedMcqMeta;
+
+    // Merge legacy-answered flags, keeping only questions that remain answered after any resets
+    const mergedLegacy = {};
+    for (const srcLeg of [loc.mcqLegacyAnswered, rem.mcqLegacyAnswered]) {
+      for (const legKey of Object.keys(srcLeg || {})) {
+        if (!srcLeg[legKey]) continue;
+        const lastColon = legKey.lastIndexOf(':');
+        if (lastColon <= 0) continue;
+        const mk = legKey.slice(0, lastColon);
+        const qi = legKey.slice(lastColon + 1);
+        if (mergedAns[mk] && mergedAns[mk][qi] !== undefined) {
+          mergedLegacy[legKey] = true;
+        }
+      }
+    }
+    merged.mcqLegacyAnswered = mergedLegacy;
+    merged.mcqOrderV2 = true;
 
     // 5. PDF Highlights + deletion tombstones (union by id, exclude deleted, prune old tombstones)
     const mergedDeleted = {};
@@ -3218,6 +3248,12 @@
         ${allQs.map((q, qi) => {
           const picked = ansMap[qi];
           const isAnswered = picked !== undefined;
+          const legacyKey = `${modeKey}:${qi}`;
+          const useLegacyOrder = Boolean(isAnswered && state.mcqLegacyAnswered && state.mcqLegacyAnswered[legacyKey]);
+          const displayOrder = (!useLegacyOrder && Array.isArray(q.order) && q.order.length === q.options.length)
+            ? q.order
+            : q.options.map((_, idx) => idx);
+          const correctDisplayIdx = displayOrder.indexOf(q.answer);
           const isRight = isAnswered && picked === q.answer;
           const showKeyOnly = !isAnswered && revealAll;
           const cardCls = isAnswered ? (isRight ? 'is-correct' : 'is-wrong') : (showKeyOnly ? 'is-revealed-only' : '');
@@ -3233,17 +3269,18 @@
                 <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;">${slideChip}${wrBadge}</div>
               </div>
               <div class="mcq-options">
-                ${q.options.map((opt, oi) => {
+                ${displayOrder.map((origIdx, dispPos) => {
+                  const opt = q.options[origIdx];
                   let cls = '';
                   if (isAnswered) {
-                    if (oi === q.answer) cls = 'correct';
-                    else if (oi === picked) cls = 'wrong';
-                  } else if (showKeyOnly && oi === q.answer) {
+                    if (origIdx === q.answer) cls = 'correct';
+                    else if (origIdx === picked) cls = 'wrong';
+                  } else if (showKeyOnly && origIdx === q.answer) {
                     cls = 'revealed-correct';
                   }
                   return `
-                    <button class="mcq-opt ${cls}" data-qi="${qi}" data-oi="${oi}" ${isAnswered ? 'disabled' : ''}>
-                      <span class="mcq-opt-key">${letters[oi]}</span>
+                    <button class="mcq-opt ${cls}" data-qi="${qi}" data-oi="${origIdx}" ${isAnswered ? 'disabled' : ''}>
+                      <span class="mcq-opt-key">${letters[dispPos]}</span>
                       <span>${escapeHtml(opt)}</span>
                     </button>
                   `;
@@ -3251,11 +3288,11 @@
               </div>
               ${isAnswered ? `
                 <div class="mcq-exp">
-                  <strong>${isRight ? '✓ Correct!' : `✗ Answer: ${letters[q.answer]}`}</strong> — ${escapeHtml(q.exp)}
+                  <strong>${isRight ? '✓ Correct!' : `✗ Answer: ${letters[correctDisplayIdx]}`}</strong> — ${escapeHtml(q.exp)}
                 </div>
               ` : showKeyOnly ? `
                 <div class="mcq-exp">
-                  <strong>👁️ Key: ${letters[q.answer]}</strong> (unanswered — not counted in score) — ${escapeHtml(q.exp)}
+                  <strong>👁️ Key: ${letters[correctDisplayIdx]}</strong> (unanswered — not counted in score) — ${escapeHtml(q.exp)}
                 </div>
               ` : ''}
             </div>
@@ -3299,6 +3336,12 @@
       const nowReset = Date.now();
       delete state.mcqAnswers[modeKey];
       delete mcqRevealedMap[modeKey];
+      if (state.mcqLegacyAnswered && typeof state.mcqLegacyAnswered === 'object') {
+        const prefix = `${modeKey}:`;
+        for (const k of Object.keys(state.mcqLegacyAnswered)) {
+          if (k.startsWith(prefix)) delete state.mcqLegacyAnswered[k];
+        }
+      }
       if (!state.mcqMeta || typeof state.mcqMeta !== 'object') state.mcqMeta = {};
       state.mcqMeta[modeKey] = { ts: nowReset, resetAt: nowReset };
       scheduleSave();
