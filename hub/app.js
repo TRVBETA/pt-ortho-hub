@@ -116,24 +116,36 @@
     return state.examMode === 'oral' ? LECTURES.filter(isOralIncluded) : LECTURES;
   }
 
+  function sortCardsByFreq(cards) {
+    return cards.slice().sort((a, b) =>
+      ((b.surveyHits || 0) - (a.surveyHits || 0)) || ((b.weight || 1) - (a.weight || 1))
+    );
+  }
+
   function getEligibleCardsForLecture(lec) {
     if (!lec) return [];
     if (state.examMode === 'oral') {
       if (!isOralIncluded(lec)) return [];
-      return (lec.cards || []).filter(c => c.oral === true).map(c => ({ ...c, lecId: lec.id }));
+      return sortCardsByFreq((lec.cards || []).filter(c => c.oral === true).map(c => ({ ...c, lecId: lec.id })));
     }
-    return (lec.cards || []).map(c => ({ ...c, lecId: lec.id }));
+    return sortCardsByFreq((lec.cards || []).map(c => ({ ...c, lecId: lec.id })));
   }
 
   function getEligibleCardsGlobal() {
-    return getScopeLectures().flatMap(getEligibleCardsForLecture);
+    return sortCardsByFreq(getScopeLectures().flatMap(getEligibleCardsForLecture));
+  }
+
+  function getEligibleCardsSurvey() {
+    return sortCardsByFreq(getEligibleCardsGlobal().filter(c => (c.surveyHits || 0) > 0));
   }
 
   function getEligibleCardsByInstructor(instructorKey) {
     const needle = String(instructorKey || '').toLowerCase();
-    return getScopeLectures()
-      .filter(l => (l.instructor || '').toLowerCase().includes(needle))
-      .flatMap(getEligibleCardsForLecture);
+    return sortCardsByFreq(
+      getScopeLectures()
+        .filter(l => (l.instructor || '').toLowerCase().includes(needle))
+        .flatMap(getEligibleCardsForLecture)
+    );
   }
 
   function getEligibleMcqsForLecture(lec) {
@@ -290,7 +302,7 @@
     }
     if (!['hub', 'overview', 'reader', 'summary', 'anki', 'mcq'].includes(out.activeTab)) out.activeTab = 'hub';
     if (!['oral', 'final'].includes(out.examMode)) out.examMode = 'oral';
-    if (!['lecture', 'all', 'dina', 'sahar'].includes(out.ankiScope)) out.ankiScope = 'lecture';
+    if (!['lecture', 'survey', 'all', 'dina', 'sahar'].includes(out.ankiScope)) out.ankiScope = 'lecture';
     if (!['due', 'spinner', 'mastered', 'bank'].includes(out.ankiMode)) out.ankiMode = 'due';
     if (out.examMode === 'oral' && out.activeLecId && !isOralIncluded(LEC_MAP[out.activeLecId])) {
       out.activeLecId = LECTURES.find(isOralIncluded)?.id || LECTURES[0]?.id || null;
@@ -2747,11 +2759,40 @@
   }
 
   // ==================== TAB 4: ANKI & WEIGHTED SPINNER ====================
+  function pickByRealExamFreq(candidates, excludeCardId) {
+    if (!candidates.length) return null;
+    if (candidates.length === 1) return candidates[0];
+    const weights = candidates.map(c => {
+      if (excludeCardId && c.id === excludeCardId) return 0;
+      const hits = Number(c.surveyHits) || 0;
+      // Direct real-exam frequency: survey hits use exact appearance count;
+      // 0-hit syllabus cards get a small tail weight (0.25) so survey cards match real exam odds.
+      return hits > 0 ? hits : 0.25;
+    });
+    const total = weights.reduce((a, b) => a + b, 0);
+    if (total <= 0) return candidates[0];
+    let r = Math.random() * total;
+    for (let i = 0; i < candidates.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return candidates[i];
+    }
+    return candidates[candidates.length - 1];
+  }
+
+  function renderHitBadge(card, verbose = false) {
+    const h = Number(card.surveyHits) || 0;
+    if (h > 0) {
+      return `<span class="survey-hit-badge" title="Appeared ${h} time${h === 1 ? '' : 's'} in the 105-station oral exam survey">${verbose ? `🔥 Appeared ${h}× in oral` : `🔥 ${h}× oral`}</span>`;
+    }
+    return `<span class="survey-hit-zero" title="Not directly reported in the 105-station oral survey (syllabus topic)">0× in survey</span>`;
+  }
+
   function getActiveCardPool() {
     if (state.ankiScope === 'lecture') {
       const lec = LEC_MAP[state.activeLecId] || getScopeLectures()[0] || LECTURES[0];
       return getEligibleCardsForLecture(lec);
     }
+    if (state.ankiScope === 'survey') return getEligibleCardsSurvey();
     if (state.ankiScope === 'dina') return getEligibleCardsByInstructor('dina');
     if (state.ankiScope === 'sahar') return getEligibleCardsByInstructor('sahar');
     return getEligibleCardsGlobal();
@@ -2761,43 +2802,29 @@
     const pool = getActiveCardPool();
     if (!pool.length) { currentCard = null; return; }
     const now = Date.now();
+    const isSingleLecture = state.ankiScope === 'lecture';
 
     if (state.ankiMode === 'spinner' || forceSpin) {
-      const weights = pool.map(c => {
-        const lec = LEC_MAP[c.lecId];
-        const cs = state.cards[c.id];
-        let w = Math.max(1, (lec.oralHits || 1)) * (c.weight || 1);
-        if (cs) {
-          if (cs.lastRating === 1) w *= 2.8;
-          else if (cs.lastRating === 2) w *= 1.8;
-          else if (cs.dueAt > now) w *= 0.3;
-        } else {
-          w *= 1.3;
-        }
-        if (currentCard && c.id === currentCard.id && pool.length > 1) w *= 0.05;
-        return w;
-      });
-      const total = weights.reduce((a, b) => a + b, 0);
-      let r = Math.random() * total;
-      for (let i = 0; i < pool.length; i++) {
-        r -= weights[i];
-        if (r <= 0) { currentCard = pool[i]; answerRevealed = false; return; }
-      }
-      currentCard = pool[0];
+      currentCard = pickByRealExamFreq(pool, currentCard && currentCard.id);
       answerRevealed = false;
       return;
     }
 
     const overdue = pool.filter(c => state.cards[c.id] && state.cards[c.id].dueAt <= now)
-      .sort((a, b) => state.cards[a.id].dueAt - state.cards[b.id].dueAt);
+      .sort((a, b) => isSingleLecture
+        ? (((b.surveyHits || 0) - (a.surveyHits || 0)) || (state.cards[a.id].dueAt - state.cards[b.id].dueAt))
+        : (state.cards[a.id].dueAt - state.cards[b.id].dueAt));
     if (overdue.length) { currentCard = overdue[0]; answerRevealed = false; return; }
 
-    const unseen = pool.filter(c => !state.cards[c.id])
-      .sort((a, b) => {
-        const la = LEC_MAP[a.lecId], lb = LEC_MAP[b.lecId];
-        return (lb.oralHits - la.oralHits) || ((b.weight || 1) - (a.weight || 1));
-      });
-    if (unseen.length) { currentCard = unseen[0]; answerRevealed = false; return; }
+    const unseen = pool.filter(c => !state.cards[c.id]);
+    if (unseen.length) {
+      // In-lecture: strictly most frequent first; All-hits/global: real exam frequency odds
+      currentCard = isSingleLecture
+        ? sortCardsByFreq(unseen)[0]
+        : pickByRealExamFreq(unseen, currentCard && currentCard.id);
+      answerRevealed = false;
+      return;
+    }
 
     currentCard = null;
     answerRevealed = false;
@@ -2875,6 +2902,7 @@
     }
 
     const lecPool = getEligibleCardsForLecture(lec);
+    const surveyPool = getEligibleCardsSurvey();
     const globalPool = getEligibleCardsGlobal();
     const dinaPool = getEligibleCardsByInstructor('dina');
     const saharPool = getEligibleCardsByInstructor('sahar');
@@ -2890,11 +2918,13 @@
 
     const scopeSubtitle = state.ankiScope === 'lecture'
       ? `${escapeHtml(lec.num)} — ${escapeHtml(lec.shortTitle)}`
-      : state.ankiScope === 'dina'
-        ? `Dr. Dina Only · ${dinaLecCount} ${isOralMode ? 'Oral' : 'Written'} Lectures`
-        : state.ankiScope === 'sahar'
-          ? `Dr. Sahar Only · ${saharLecCount} ${isOralMode ? 'Oral (Med → Dx)' : 'Written'} Lectures`
-          : (isOralMode ? `All ${oralLecCount} Official Oral Lectures` : `All ${LECTURES.length} Written Final Lectures`);
+      : state.ankiScope === 'survey'
+        ? `🔥 All Exam Survey Hits · ${surveyPool.length} ${isOralMode ? 'Oral' : 'Oral+Written'} Cards`
+        : state.ankiScope === 'dina'
+          ? `Dr. Dina Only · ${dinaLecCount} ${isOralMode ? 'Oral' : 'Written'} Lectures`
+          : state.ankiScope === 'sahar'
+            ? `Dr. Sahar Only · ${saharLecCount} ${isOralMode ? 'Oral (Med → Dx)' : 'Written'} Lectures`
+            : (isOralMode ? `All ${oralLecCount} Official Oral Lectures` : `All ${LECTURES.length} Written Final Lectures`);
 
     if (state.ankiMode !== 'bank' && state.ankiMode !== 'mastered' && (!currentCard || !pool.some(c => c.id === currentCard.id))) {
       pickNextCard(state.ankiMode === 'spinner');
@@ -2945,6 +2975,7 @@
                     <div class="fc-tags">
                       <span class="fc-tag">#${idx + 1} · ${escapeHtml(cLec.num)} · ${escapeHtml(cLec.shortTitle)}</span>
                       ${c.slides ? `<span class="slide-ref-chip ${c.oral ? '' : 'written'}">${escapeHtml(c.slides)}</span>` : ''}
+                      ${renderHitBadge(c, false)}
                       ${scopeTag}
                       <span class="mastered-pill-sm">✓ ${ratingLabel} · ${cs ? cs.reviews : 1}×</span>
                     </div>
@@ -2980,6 +3011,7 @@
                   <div class="fc-tags">
                     <span class="fc-tag">#${idx + 1} · ${escapeHtml(cLec.num)} · ${escapeHtml(cLec.instructor)}</span>
                     ${c.slides ? `<span class="slide-ref-chip ${c.oral ? '' : 'written'}">${escapeHtml(c.slides)}</span>` : ''}
+                    ${renderHitBadge(c, false)}
                     ${scopeTag}
                     ${isM ? `<span class="mastered-pill-sm">✓ Mastered</span>` : ''}
                     <span class="fc-tag ${c.weight >= 5 ? 'hot' : ''}">${escapeHtml(c.tag || 'Core')}</span>
@@ -3028,6 +3060,7 @@
                 <span class="fc-tag">${escapeHtml(cLec.num)} · ${escapeHtml(cLec.shortTitle)}</span>
                 <span class="fc-tag">${escapeHtml(cLec.instructor)}</span>
                 ${currentCard.slides ? `<span class="slide-ref-chip ${currentCard.oral ? '' : 'written'}">${escapeHtml(currentCard.slides)}</span>` : ''}
+                ${renderHitBadge(currentCard, true)}
                 <span class="fc-tag ${currentCard.weight >= 5 ? 'hot' : ''}">${escapeHtml(currentCard.tag || 'Oral Core')}</span>
                 ${!isOralMode ? `<span class="fc-tag">${currentCard.oral ? 'Oral + Written' : 'Written Only'}</span>` : ''}
               </div>
@@ -3075,10 +3108,16 @@
       `;
     }
 
+    const rollModeHint = state.ankiMode === 'due' && state.ankiScope === 'lecture'
+      ? `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;font-weight:600;">📋 In-lecture order: most frequent oral exam cards roll out first.</div>`
+      : (state.ankiMode === 'spinner' || (state.ankiMode === 'due' && state.ankiScope !== 'lecture'))
+        ? `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;font-weight:600;">🎲 Roll chances matched directly to real 105-station oral exam frequency.</div>`
+        : '';
+
     const filterNote = (isOralMode && state.ankiScope === 'lecture' && hiddenCount > 0)
-      ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:10px;font-weight:600;">🎯 Strict Oral Filter Active: ${hiddenCount} out-of-scope / written-only card${hiddenCount > 1 ? 's' : ''} hidden for ${escapeHtml(lec.num)}. Switch to Full Written mode anytime to study them.</div>`
+      ? `<div style="font-size:11.5px;color:var(--accent);margin-bottom:6px;font-weight:600;">🎯 Strict Oral Filter Active: ${hiddenCount} out-of-scope / written-only card${hiddenCount > 1 ? 's' : ''} hidden for ${escapeHtml(lec.num)}. Switch to Full Written mode anytime to study them.</div>`
       : (state.ankiScope === 'dina' || state.ankiScope === 'sahar')
-        ? `<div style="font-size:11.5px;color:${state.ankiScope === 'dina' ? 'var(--accent)' : 'var(--purple)'};margin-bottom:10px;font-weight:700;">🎲 ${scopeSubtitle} (${pool.length} cards)</div>`
+        ? `<div style="font-size:11.5px;color:${state.ankiScope === 'dina' ? 'var(--accent)' : 'var(--purple)'};margin-bottom:6px;font-weight:700;">🎲 ${scopeSubtitle} (${pool.length} cards)</div>`
         : '';
 
     root.innerHTML = `
@@ -3087,6 +3126,9 @@
           <div class="seg-group" title="Choose deck scope">
             <button class="seg-btn ${state.ankiScope === 'lecture' ? 'active' : ''}" data-scope="lecture">
               This Lecture (${lec.num} · ${lecPool.length})
+            </button>
+            <button class="seg-btn ${state.ankiScope === 'survey' ? 'active' : ''}" data-scope="survey" title="All cards that directly appeared in the 105-station oral survey">
+              🔥 All Hits (${surveyPool.length})
             </button>
             <button class="seg-btn ${state.ankiScope === 'all' ? 'active' : ''}" data-scope="all">
               ${isOralMode ? `All ${oralLecCount} Oral (${globalPool.length})` : `All ${LECTURES.length} Written (${globalPool.length})`}
@@ -3123,6 +3165,7 @@
       </div>
 
       ${filterNote}
+      ${rollModeHint}
       ${bodyHtml}
     `;
 

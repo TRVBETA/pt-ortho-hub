@@ -112,7 +112,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 10–13"
+        "slides": "Sl. 10–13",
+        "surveyHits": 4
       },
       {
         "id": "lec01_oral_02",
@@ -121,7 +122,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 12–14"
+        "slides": "Sl. 12–14",
+        "surveyHits": 5
       },
       {
         "id": "lec01_oral_03",
@@ -130,7 +132,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 15–17"
+        "slides": "Sl. 15–17",
+        "surveyHits": 4
       },
       {
         "id": "lec01_oral_04",
@@ -139,7 +142,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 18–20, 26–27"
+        "slides": "Sl. 18–20, 26–27",
+        "surveyHits": 4
       },
       {
         "id": "lec01_oral_05",
@@ -148,7 +152,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 21–23"
+        "slides": "Sl. 21–23",
+        "surveyHits": 2
       },
       {
         "id": "lec01_oral_06",
@@ -157,7 +162,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 24–25"
+        "slides": "Sl. 24–25",
+        "surveyHits": 3
       },
       {
         "id": "lec01_oral_07",
@@ -166,7 +172,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 44–48"
+        "slides": "Sl. 44–48",
+        "surveyHits": 3
       },
       {
         "id": "lec01_oral_08",
@@ -175,7 +182,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 49–50"
+        "slides": "Sl. 49–50",
+        "surveyHits": 3
       },
       {
         "id": "lec01_oral_09",
@@ -184,7 +192,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Oral Table",
         "oral": true,
-        "slides": "Sl. 57"
+        "slides": "Sl. 57",
+        "surveyHits": 0
       },
       {
         "id": "lec01_05",
@@ -192,7 +201,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• PT program: Neutral/loose-packed cock-up volar splint (day & night 4–6 wks, wean 4 wks); ergonomic modifications; ice/contrast baths (10 min), US, laser, TENS, taping; carpal bone mobilization & flexor retinaculum stretch; median nerve gliding (hand & full UE/neck) + tendon gliding; flexor stretches (15–30s); neutral-wrist isometrics progressing to grip, pinch, and thenar strengthening.\n• AVOID: Prolonged/repetitive extreme wrist flexion or extension, vibratory tools, and forceful repetitive gripping.",
         "weight": 5,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec01_11",
@@ -200,7 +210,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Rest/Immobilization: Radial thumb-spica splint constantly for 2–4 weeks, then night/aggravating activities only + kinesiology taping.\n• Activity modification: Avoid wrist twisting, thumb pinching, ulnar deviation with thumb adducted/flexed.\n• Modalities & manual: US + friction massage (3–5×/wk for 1–2 wks), laser, steroid iontophoresis, TENS, ice/contrast; thenar myofascial massage; CMC/radiocarpal mob.\n• Exercises: APL/EPB tendon glides & gentle stretches, isometric -> progressive strengthening -> eccentric training of APL/EPB.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec01_12",
@@ -208,7 +219,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• CTS-6 score (0–26): <5 = low, 5–11.5 = moderate (25–79%), ≥12 = high probability (~80%).\n• Surgery indicated: Failed conservative care or severe entrapment (severe NCS, thenar atrophy, motor weakness).\n• Post-op digit blocking (for PIP/DIP stiffness): Block the joint immediately proximal to the stiff joint with the other hand and actively flex/move the stiff joint (5 reps × 5s hold), alongside volar splint (10–20° ext), RICE, gentle scar massage, and nerve/tendon glides.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -343,7 +355,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 14–18"
+        "slides": "Sl. 14–18",
+        "surveyHits": 6
       },
       {
         "id": "lec08_oral_02",
@@ -352,7 +365,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 20–21"
+        "slides": "Sl. 20–21",
+        "surveyHits": 2
       },
       {
         "id": "lec08_oral_03",
@@ -361,7 +375,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 22–27"
+        "slides": "Sl. 22–27",
+        "surveyHits": 4
       },
       {
         "id": "lec08_oral_04",
@@ -370,7 +385,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 28–33"
+        "slides": "Sl. 28–33",
+        "surveyHits": 0
       },
       {
         "id": "lec08_oral_05",
@@ -379,7 +395,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 34–41"
+        "slides": "Sl. 34–41",
+        "surveyHits": 2
       },
       {
         "id": "lec08_oral_06",
@@ -388,7 +405,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 54–56, 63–64"
+        "slides": "Sl. 54–56, 63–64",
+        "surveyHits": 2
       },
       {
         "id": "lec08_oral_07",
@@ -397,7 +415,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 57–61"
+        "slides": "Sl. 57–61",
+        "surveyHits": 0
       },
       {
         "id": "lec08_oral_08",
@@ -406,7 +425,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 62"
+        "slides": "Sl. 62",
+        "surveyHits": 2
       },
       {
         "id": "lec08_10",
@@ -414,7 +434,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Allman: Group I middle third (80%), Group II distal third (12–15%, Neer subtypes, common site for non-union due to CC ligament instability), Group III proximal third (5–6%).\n• Midshaft displacement forces: SCM pulls medial fragment superiorly & posteriorly; pec major, deltoid & gravity pull lateral fragment inferiorly & anteriorly.\n• Surgery indicated: Shortening/displacement >2 cm, skin tenting/open fracture, neurovascular injury, or non-union.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec08_11",
@@ -422,7 +443,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Neer 4 segments: Anatomic neck, surgical neck, greater tuberosity, lesser tuberosity.\n• Most common complication: Adhesive capsulitis (frozen shoulder); multi-part fractures risk humeral head AVN.\n• Key 6-week PT restriction: AVOID shoulder EXTENSION and INTERNAL ROTATION for the first 6 weeks to prevent shear/rotational displacement of the fracture; also avoid prolonged immobilization (start early pendulums).",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec08_12",
@@ -430,7 +452,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "A spiral fracture of the distal (lower) third of the humeral shaft; classically associated with radial nerve injury leading to wrist drop (altered scapulohumeral rhythm is also common after humeral shaft fractures).",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -583,7 +606,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 3, 5, 7"
+        "slides": "Sl. 3, 5, 7",
+        "surveyHits": 4
       },
       {
         "id": "lec06_oral_02",
@@ -592,7 +616,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 6, 9"
+        "slides": "Sl. 6, 9",
+        "surveyHits": 4
       },
       {
         "id": "lec06_oral_03",
@@ -601,7 +626,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 10–16"
+        "slides": "Sl. 10–16",
+        "surveyHits": 2
       },
       {
         "id": "lec06_oral_04",
@@ -610,7 +636,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Practical",
         "oral": true,
-        "slides": "Sl. 18"
+        "slides": "Sl. 18",
+        "surveyHits": 3
       },
       {
         "id": "lec06_oral_05",
@@ -619,7 +646,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 21–22"
+        "slides": "Sl. 21–22",
+        "surveyHits": 0
       },
       {
         "id": "lec06_oral_06",
@@ -628,7 +656,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 23"
+        "slides": "Sl. 23",
+        "surveyHits": 1
       },
       {
         "id": "lec06_oral_07",
@@ -637,7 +666,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 24–30"
+        "slides": "Sl. 24–30",
+        "surveyHits": 1
       },
       {
         "id": "lec06_oral_08",
@@ -646,7 +676,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 48–50"
+        "slides": "Sl. 48–50",
+        "surveyHits": 1
       },
       {
         "id": "lec06_09",
@@ -654,7 +685,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Setup: Seated with spine supported, cervical spine retracted and laterally flexed away; sheet strap placed on cranial surface of 1st rib (1 inch lateral to T1 TP); patient pulls strap caudally and contralaterally (toward opposite hip).\n• Key distinction: Ipsilateral head rotation emphasizes SCALENE STRETCH; contralateral head rotation emphasizes 1st RIB MOBILIZATION.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec06_11",
@@ -662,7 +694,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• NCS pattern: Decreased ulnar sensory potentials + decreased median motor action potentials, with normal/near-normal ulnar motor and median sensory potentials.\n• Sleep ergonomics: Avoid stomach or affected-side sleeping; sleep on uninvolved side with pillows supporting arm; pin pajama sleeve to pajama leg if arm drifts overhead.\n• Surgery (after failed PT): Supraclavicular scalenectomy or transaxillary 1st rib resection (avoid overhead/lifting 2–4 wks post-op).",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -825,7 +858,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 5–10"
+        "slides": "Sl. 5–10",
+        "surveyHits": 3
       },
       {
         "id": "lec19_oral_02",
@@ -834,7 +868,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 12–22"
+        "slides": "Sl. 12–22",
+        "surveyHits": 2
       },
       {
         "id": "lec19_oral_03",
@@ -843,7 +878,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 28–44"
+        "slides": "Sl. 28–44",
+        "surveyHits": 1
       },
       {
         "id": "lec19_oral_04",
@@ -852,7 +888,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 60–68, 72–73"
+        "slides": "Sl. 60–68, 72–73",
+        "surveyHits": 1
       },
       {
         "id": "lec19_oral_05",
@@ -861,7 +898,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 74–79, 86–88"
+        "slides": "Sl. 74–79, 86–88",
+        "surveyHits": 2
       },
       {
         "id": "lec19_oral_06",
@@ -870,7 +908,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 91–92"
+        "slides": "Sl. 91–92",
+        "surveyHits": 2
       },
       {
         "id": "lec19_02",
@@ -879,7 +918,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 2
       },
       {
         "id": "lec19_03",
@@ -888,7 +928,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 2
       },
       {
         "id": "lec19_06",
@@ -897,7 +938,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec19_11",
@@ -906,7 +948,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 3,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -1097,7 +1140,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 9–10, 14"
+        "slides": "Sl. 9–10, 14",
+        "surveyHits": 4
       },
       {
         "id": "lec22_oral_02",
@@ -1106,7 +1150,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 13–14, 17"
+        "slides": "Sl. 13–14, 17",
+        "surveyHits": 7
       },
       {
         "id": "lec22_oral_03",
@@ -1115,7 +1160,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 15–16"
+        "slides": "Sl. 15–16",
+        "surveyHits": 0
       },
       {
         "id": "lec22_oral_04",
@@ -1124,7 +1170,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 18–19"
+        "slides": "Sl. 18–19",
+        "surveyHits": 0
       },
       {
         "id": "lec22_oral_05",
@@ -1133,7 +1180,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 23–26"
+        "slides": "Sl. 23–26",
+        "surveyHits": 0
       },
       {
         "id": "lec22_oral_06",
@@ -1142,7 +1190,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 27–28"
+        "slides": "Sl. 27–28",
+        "surveyHits": 0
       },
       {
         "id": "lec22_08",
@@ -1150,7 +1199,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Gluteus medius often becomes inhibited after ankle injury. Weak hip abductors allow the leg to posture in greater adduction, placing the foot directly under the body's midline plumb in an inverted position — markedly increasing the risk of recurrent inversion sprains.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec22_09",
@@ -1158,7 +1208,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Restricted posterior glide of talus -> limits dorsiflexion -> treat with posterior talar glide mobilization & Mulligan MWM.\n• Anterior positional fault of distal fibula -> treat with posterior and upward mobilization of the distal fibula.\n• Also check/mobilize medial talus, inferior cuboid, and 1st MTP joint (becomes hypomobile during non-weight-bearing). Grades I–II for pain, III–IV for ROM.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec22_10",
@@ -1166,7 +1217,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Timelines: Grade I = 1–2 wks; Grade II = 4–8 wks; Grade III = 12–16 wks (high ankle sprains take ~2× longer than lateral).\n• Functional RTS criteria (not time alone): Pain-free sport-specific running/cutting/jumping/landing, full ROM (especially dorsiflexion), normal peroneal & DF strength, ≥90% hop-test limb symmetry, normal dynamic balance (Y-Balance Test), and psychological readiness/confidence.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec22_11",
@@ -1174,7 +1226,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Cryokinetics: Immersing the ankle in a cold whirlpool for 15–20 minutes until numb so hesitant patients can safely begin weight-bearing, mobility, or stretching exercises.\n• Acute compression: Firm, even wet elastic wrap applied distal-to-proximal (enhances cold transfer) with a horseshoe-shaped felt pad over the area of maximal swelling, plus elevation above heart level (first 24–48 hrs).",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -1316,7 +1369,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 3, 8"
+        "slides": "Sl. 3, 8",
+        "surveyHits": 2
       },
       {
         "id": "lec15_oral_02",
@@ -1325,7 +1379,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 6–8"
+        "slides": "Sl. 6–8",
+        "surveyHits": 0
       },
       {
         "id": "lec15_oral_03",
@@ -1334,7 +1389,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 11"
+        "slides": "Sl. 11",
+        "surveyHits": 2
       },
       {
         "id": "lec15_oral_04",
@@ -1343,7 +1399,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 19–20"
+        "slides": "Sl. 19–20",
+        "surveyHits": 2
       },
       {
         "id": "lec15_oral_05",
@@ -1352,7 +1409,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 21"
+        "slides": "Sl. 21",
+        "surveyHits": 3
       },
       {
         "id": "lec15_oral_06",
@@ -1361,7 +1419,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 53–54"
+        "slides": "Sl. 53–54",
+        "surveyHits": 0
       },
       {
         "id": "lec15_06",
@@ -1369,7 +1428,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "1) Primary (idiopathic): occurs independently without other pathologies. 2) Secondary: associated with another condition—either Extrinsic to the GH joint (trauma/humeral fracture, surgery, systemic diabetes or thyroid disease) or Intrinsic to the GH joint (rotator cuff tear, biceps tendinitis). It is also classified by irritability level (high, moderate, low).",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec15_07",
@@ -1377,7 +1437,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "The Shoulder Shrug Sign is compensatory upward migration of the scapula occurring BEFORE 60 deg of glenohumeral abduction. The 'Shoulder Sling' exercise ('rotator cuff set') places an elastic loop under the elbow and around the neck/opposite shoulder; the patient pushes down-and-out against the upward-and-inward band vector without moving the arm away, facilitating humeral head depression/stabilization and reducing early upper trapezius activation.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec15_08",
@@ -1385,7 +1446,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Based on the 'Capsular Constraint Mechanism' (Roubal/Norotny): tight capsular tissue—rather than convex-on-concave joint surface geometry—controls humeral head translation. Posterior and inferior glides are less irritating and more effective at restoring ER than anterior glides. Inferior glide with the arm at the side in ER specifically stresses the RCI.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec15_10",
@@ -1393,7 +1455,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Low-Load Prolonged Stretching (LLPS) produces plastic elongation of fibrotic capsular tissue (whereas high-load brief stretching only produces elastic stretch and high tensile resistance). TERT = frequency x duration spent at end range daily, targeting 60 minutes/day. Patients can transition mainly to a supervised HEP once they reach ~120 deg abduction, 140 deg flexion, and 60 deg external rotation.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -1511,7 +1574,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Gelling phenomenon: Joint stiffness occurring after periods of inactivity/rest that resolves within minutes (approx. 15 minutes) of resuming movement.\n• Morning stiffness in OA lasts NO LONGER than 30 minutes (unlike RA >1 hour).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 3
       },
       {
         "id": "lec18_02",
@@ -1519,7 +1583,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Definition: Also known as arthrogenic muscle inhibition (AMI) — a neuromuscular mechanism where the quadriceps is not merely weak, but is unable to fully activate and contract efficiently despite maximal effort.\n• Cause: Pain (and joint effusion/nociceptive reflex inhibition from the damaged joint), compounded later by disuse and reduced activity.",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 3
       },
       {
         "id": "lec18_03",
@@ -1527,7 +1592,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Definition: The loss of proprioceptive afferent input in older adults, combined with joint instability, speeds up articular cartilage degeneration and OA progression.\n• How to improve proprioception: Proprioceptive & balance exercises, closed kinetic chain (CKC) exercises, underwater walking, and elastic knee bandages/taping (enhance joint position sense via cutaneous receptor afferent feedback).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 3
       },
       {
         "id": "lec18_04",
@@ -1535,7 +1601,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Definition: Chronic, progressive, irreversible degenerative joint disease (osteoarthrosis — non-inflammatory) involving progressive articular cartilage loss plus subchondral bone, capsule, synovial, ligament, and muscle degeneration.\n• Most affected compartment: Medial tibiofemoral (and patellofemoral) -> medial wear produces GENU VARUM ('bowlegged') deformity.\n• Q-angle change: Genu varum DECREASES the Q-angle (and increases knee adduction moment); rare lateral OA causes genu valgum (increased Q-angle).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 2
       },
       {
         "id": "lec18_05",
@@ -1543,7 +1610,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• X-ray signs (LOSS): (1) Loss/narrowing of joint space, (2) Osteophyte formation, (3) Subchondral sclerosis & eburnation (polishing), (4) Subchondral cysts. (X-ray severity correlates poorly with pain; cartilage is avascular/aneural).\n• Classification: Primary (idiopathic — aging, post-menopausal women, ↓proteoglycans/water, hereditary) vs Secondary (trauma: intra-articular fracture/extra-articular malunion/repetitive microtrauma; infection; inflammatory arthritis like RA/gout; deformities like genu varum/coxa valga; metabolic like rickets).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec18_06",
@@ -1551,7 +1619,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Pathology: OA = non-inflammatory degenerative wear-and-tear; RA = systemic autoimmune inflammatory synovitis.\n• Joints: OA = asymmetric, weight-bearing (knees, hips, spine); RA = symmetric small joints (MCP/PIP, wrists).\n• Pain & stiffness: OA = mechanical (worse with activity/end of day, relieved by rest), morning stiffness <30 min + gelling; RA = inflammatory (worse at rest/morning, improves with activity), morning stiffness >1 hr.\n• X-ray & labs: OA = asymmetric narrowing, osteophytes, sclerosis/cysts, normal labs; RA = symmetric narrowing, periarticular osteopenia, marginal erosions, ↑ESR/CRP, +RF/anti-CCP.",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec18_07",
@@ -1559,7 +1628,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Strong hip abductors (gluteus medius) reduce contralateral pelvic drop during single-leg stance. This shortens the ground reaction force (GRF) moment arm at the knee, directly reducing the knee adduction moment (KAM) and unloading the medial tibiofemoral compartment.",
         "weight": 4,
         "tag": "High Yield",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_08",
@@ -1567,7 +1637,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Weight loss: Every 1 lb gained adds 3–4 lbs across knee (3–5× BW during walking); target BMI 18.5–25.\n• Walking aid: Hold cane in CONTRALATERAL hand moving together with affected limb.\n• Orthoses: Valgus unloader brace (selected moderate-severe medial OA; avoid prolonged 'rest' braces); lateral wedge insole paired with medial arch support.\n• Acute temporary gait retraining: Voluntary toe-out gait (shifts GRF vector closer to knee center -> ↓KAM) and slower walking speed.",
         "weight": 4,
         "tag": "High Yield",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_09",
@@ -1575,7 +1646,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Isometric exercises strengthen antigravity muscles (quadriceps, glutes, calf) without painful joint surface movement, and OKC exercises limit compressive joint loading initially. Once strength improves and pain settles, CKC exercises are added to build functional stability and proprioception.",
         "weight": 4,
         "tag": "High Yield",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_10",
@@ -1583,7 +1655,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Hip mobilizations (caudal, AP, PA, FABER PA glides) benefit knee OA patients meeting ≥2 of 5 criteria:\n1. Hip or groin pain/paresthesia\n2. Anterior thigh pain\n3. Passive knee flexion <122°\n4. Passive hip internal rotation <17°\n5. Pain with hip distraction.",
         "weight": 3,
         "tag": "Written/Oral",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_11",
@@ -1591,7 +1664,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Pain source: Articular cartilage lacks blood vessels and nerves; pain arises from non-cartilaginous joint structures (capsule, synovium/effusion, subchondral bone/osteophytes, lax ligaments, periarticular muscles/bursae like pes anserine).\n• Antalgic gait: Short stance phase on the affected leg relative to swing phase, longer step taken by the affected leg, and shorter step by the sound/less affected leg.",
         "weight": 4,
         "tag": "High Yield",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_12",
@@ -1599,7 +1673,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• No clinical benefit: Electromagnetic field and laser.\n• Limited/inconsistent evidence (not standard standalone care): Therapeutic ultrasound, massage therapy, TENS, and cold/heat (used only as short-term adjuncts; medial patellar taping helps PF OA short-term).\n• Exercise adherence: Supervised + home exercise is first-line care, but its clinical benefits are LOST after 6 months if exercises are stopped.",
         "weight": 3,
         "tag": "Written/Oral",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -1707,7 +1782,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "By components: Total Hip Replacement (THR: femoral head + acetabular surface) vs Hemiarthroplasty (femoral head only). By constraint: Constrained (linked, restricts all planes), Semi-constrained (some motion in all planes), Unconstrained (free motion in all planes; prone to dislocation until 6 wks post-op). By fixation: Cemented (PMMA) vs Cementless/press-fit (porous/HA coating for bony ingrowth).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 2
       },
       {
         "id": "lec04_02",
@@ -1715,7 +1791,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Complications: aseptic loosening, infection, deep vein thrombosis (DVT), heterotopic bone formation, urinary tract infections, dislocations, and neurological deficits. Over 50% develop DVT without intervention, so surgeons use DVT prophylaxis plus TED hose (worn during waking hours, removed at night, for 6 weeks) and POD 1 circulatory exercises (ankle pumps, quad sets, gluteal sets).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec04_03",
@@ -1723,7 +1800,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Avoid Posterior approach violations (flexion >90 deg, adduction/crossing legs, IR) or Anterior violations (extension, ER, bridging, prone). Avoid sitting on low/soft surfaces (use raised toilet seat 6 wks-3 mo), driving (first 6 wks or until off pain meds & cane), soaking in a bathtub (showers only with stool/bench for 3 mo), lifting, twisting, squatting, sports (golf), weight machines (<3 mo), and treadmill walking.",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 3
       },
       {
         "id": "lec04_04",
@@ -1731,7 +1809,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "NWB = 0%; TTWB/TDWB (Toe-Touch) = ~10% of normal weight; PWB = <50%; WBAT (Weight-Bearing As Tolerated) = as much weight as patient tolerates; FWB = 100%. Cemented THR is strongest immediately after curing -> WBAT immediately. Cementless (bony ingrowth) THR is weakest immediately -> avoid micromotion for >= 6 wks -> TTWB for ~6 weeks, then advance to WBAT.",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec04_05",
@@ -1739,7 +1818,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Causes: OA (wear-and-tear, age >= 50), RA, post-traumatic arthritis, osteonecrosis/AVN, childhood hip disease (structurally ~30% mild acetabular dysplasia, ~30% retroverted socket, ~30% unknown). Symptoms/Signs: cartilage loss, joint space narrowing, osteophytes, groin pain reproduced by passive hip IR, stiffness/ROM loss (rotation lost first), difficulty putting on socks/shoes, abductor limp, functional LLD. Treatment: cane in OPPOSITE hand to unload hip + stretching & strengthening (leg rotations, SLR, knee-to-chest, knee cross-overs, mini-squats, TheraBand, yoga).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 2
       },
       {
         "id": "lec04_06",
@@ -1747,7 +1827,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Posterior Approach (most common): NO hip flexion >90 deg, NO internal rotation, NO adduction across midline (crossing legs), no combinations. Direct Anterior Approach: NO hip extension behind body, NO external rotation, no combinations, NO bridging, NO lying prone, and keep hip flexed >= 30 deg when lying supine. Precautions are typically followed for 3 months.",
         "weight": 5,
         "tag": "High Yield",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec04_07",
@@ -1755,7 +1836,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Primary indication: end-stage OA failing conservative care. Others: inflammatory arthritis (RA), post-traumatic arthritis, osteonecrosis with segmental collapse (steroids, alcoholism), displaced femoral neck fracture (>60 yrs), DDH, tumors. Displaced intracapsular femoral neck fracture is an urgency because the medial femoral circumflex artery runs along the neck and is torn/compressed -> risking AVN (osteonecrosis) or nonunion.",
         "weight": 4,
         "tag": "High Yield",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec04_08",
@@ -1763,7 +1845,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "POD 1: bedside circulatory exercises (ankle pumps, quad sets, gluteal sets), bed mobility & transfers, review precautions. POD 2: initiate gait training with assistive device. Wound: staples removed day 10-14 -> Steri-strips x 7 days -> begin scar massage at ~21 days. Gait progression: walker -> straight cane when equal WB, adequate balance & limited Trendelenburg limp; cane -> no device (Weeks 4-6) when walking without Trendelenburg gait.",
         "weight": 4,
         "tag": "PT Protocol",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec04_09",
@@ -1771,7 +1854,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Phase I -> Phase II (~6 wks): (1) minimal pain/swelling with ADLs & exercises, (2) household ambulation without assistive device, (3) single-leg stance without pelvic drop. Phase II -> Phase III (~12 wks): (1) full pain-free ROM, (2) sufficient LE strength for functional tasks with good movement quality, (3) community-distance ambulation.",
         "weight": 3,
         "tag": "PT Protocol",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec04_10",
@@ -1779,7 +1863,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Phase 3 (Wk 7-3 mo): elliptical, outdoor/track walking (start 1/4 mile), aquatic exercise, cycle, UE weight machines; NO treadmill walking (excessive joint compression). Phase 4 (3+ mo): add LE weight machines, low-impact aerobics, yoga, Tai Chi, Theraball; NOT recommended long-term: running/jogging, high-impact aerobics, jumping rope, or plyometrics.",
         "weight": 3,
         "tag": "Clinical Pearl",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -1882,7 +1967,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "5 tests: Cozen's, Mill's, Maudsley's, Chair Lift, and Coffee Cup tests. Cozen's (resisted wrist extension): elbow extended or 90 deg flexed, palpate lateral epicondyle, position hand in radial deviation & forearm pronation with a fist -> resisted wrist extension causes sharp lateral epicondyle pain. Mill's (tendon stretch): passive elbow extension with forearm pronated and wrist flexed -> sharp lateral epicondyle pain.",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 2
       },
       {
         "id": "lec03_02",
@@ -1890,7 +1976,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Maudsley's test: pain at lateral epicondyle with resisted middle finger extension (indicates extensor digitorum communis involvement sharing the ECRB tendon). Chair Lift test: lifting a chair back using a 3-finger pinch (thumb, index, long) with elbow fully extended reproduces lateral epicondyle pain. Coffee Cup test: picking up a full coffee cup or milk bottle and rating pain on a 0-10 scale.",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec03_03",
@@ -1898,7 +1985,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Combines TWO strictly sequenced steps (3x/wk for 4 weeks): 1) Deep Transverse Friction (DTF) cross-fiber massage at the lesion for 10 min until a numbing/analgesic effect prepares the tendon. 2) Mill's Manipulation: soft-tissue HVLA thrust (NOT joint capsule mob) to rupture adhesions at the teno-osseous junction. Prerequisite: full pain-free passive elbow extension. Position: patient seated, arm 90 deg ABD + IR (olecranon up); therapist behind holds full forearm pronation & full wrist flexion and delivers a quick HVLA thrust on the olecranon at end-range elbow extension (2-3x/wk, 4-12 sessions).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec03_04",
@@ -1906,7 +1994,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Active infections, bursitis, disorders of nerve structures, ossification and calcification of soft tissues, active rheumatoid arthritis, anticoagulant therapy, and lack of full pain-free passive elbow extension (specifically contraindicates Mill's manipulation).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec03_05",
@@ -1914,7 +2003,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Medial epicondylitis is localized tendinopathy at the medial epicondyle (pronator teres & FCR) with pain on resisted wrist flexion/pronation and NO sensory or nerve-conduction deficits. Pronator Teres Syndrome is median nerve entrapment between the two heads of pronator teres causing deep volar forearm ache, paresthesia/numbness in the radial 3.5 digits and palm (palmar cutaneous branch), positive Tinel's over pronator teres, and abnormal EMG (EMG rules out nerve compression around the elbow).",
         "weight": 5,
         "tag": "Oral Top Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec03_06",
@@ -1922,7 +2012,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Extensor Carpi Radialis Brevis (ECRB) is primarily affected (tendinosis/degeneration, not mainly inflammation). It stretches over the radial head like a fulcrum and experiences maximum strain (and optimal therapeutic stretch) in: elbow extension + forearm pronation + wrist flexion + ulnar deviation.",
         "weight": 4,
         "tag": "Biomechanics",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec03_07",
@@ -1930,7 +2021,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Wrist cock-up splint: used in acute cases to immobilize the wrist, hand, and fingers (NOT the elbow), eliminating the need for wrist extensors to contract when finger flexors grip. Counter-force brace (epicondylar strap): applied distal to the ECRB origin to limit full muscular expansion, reduce contraction force, and create a secondary origin that unloads the true lateral epicondyle origin.",
         "weight": 4,
         "tag": "PT Protocol",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec03_08",
@@ -1938,7 +2030,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Eccentric exercises (slowly untwisting FlexBar® into wrist flexion with elbows extended) lengthen the muscle-tendon unit, stimulating fibroblast activity, tendon hypertrophy, structural remodeling, and higher tensile strength. Cervicothoracic mobilization/manipulation (plus Mulligan radial head PA glide) reduces abnormal spinal neuronal afferent input, improving pain, strength, and activity tolerance more than local care alone.",
         "weight": 4,
         "tag": "PT Protocol",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec03_09",
@@ -1946,7 +2039,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Occurs 4:1 to 7:1 LESS often than lateral epicondylitis. Involves common flexor tendon—primarily pronator teres and flexor carpi radialis—due to repetitive valgus stress + pronation + wrist flexion. Special tests: Medial Epicondylitis Test (passive wrist extension with elbow extended; active resisted wrist flexion with elbow extended & forearm fully supinated) and Golfer's Elbow Test (maximal isometric wrist flexion reproducing medial elbow pain).",
         "weight": 4,
         "tag": "High Yield",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -2075,7 +2169,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 7–14"
+        "slides": "Sl. 7–14",
+        "surveyHits": 0
       },
       {
         "id": "lec18_oral_02",
@@ -2084,7 +2179,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 17–18"
+        "slides": "Sl. 17–18",
+        "surveyHits": 2
       },
       {
         "id": "lec18_oral_03",
@@ -2093,7 +2189,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 21–29"
+        "slides": "Sl. 21–29",
+        "surveyHits": 2
       },
       {
         "id": "lec18_oral_04",
@@ -2102,7 +2199,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 32–43"
+        "slides": "Sl. 32–43",
+        "surveyHits": 0
       },
       {
         "id": "lec18_oral_05",
@@ -2111,7 +2209,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 56, 60–65"
+        "slides": "Sl. 56, 60–65",
+        "surveyHits": 0
       },
       {
         "id": "lec18_oral_06",
@@ -2120,7 +2219,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 66–77, 87–92"
+        "slides": "Sl. 66–77, 87–92",
+        "surveyHits": 0
       },
       {
         "id": "lec18_sahar_03",
@@ -2129,7 +2229,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_sahar_06",
@@ -2138,7 +2239,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_sahar_07",
@@ -2147,7 +2249,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_sahar_08",
@@ -2156,7 +2259,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_sahar_09",
@@ -2165,7 +2269,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec18_sahar_10",
@@ -2174,7 +2279,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -2366,7 +2472,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 3–12"
+        "slides": "Sl. 3–12",
+        "surveyHits": 2
       },
       {
         "id": "lec20_oral_02",
@@ -2375,7 +2482,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 9, 13–14"
+        "slides": "Sl. 9, 13–14",
+        "surveyHits": 1
       },
       {
         "id": "lec20_oral_03",
@@ -2384,7 +2492,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 15–18"
+        "slides": "Sl. 15–18",
+        "surveyHits": 0
       },
       {
         "id": "lec20_oral_04",
@@ -2393,7 +2502,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 31–34"
+        "slides": "Sl. 31–34",
+        "surveyHits": 0
       },
       {
         "id": "lec20_08",
@@ -2402,7 +2512,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 3,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -2546,7 +2657,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 8–10"
+        "slides": "Sl. 8–10",
+        "surveyHits": 0
       },
       {
         "id": "lec05_oral_02",
@@ -2555,7 +2667,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 11"
+        "slides": "Sl. 11",
+        "surveyHits": 0
       },
       {
         "id": "lec05_oral_03",
@@ -2564,7 +2677,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 12"
+        "slides": "Sl. 12",
+        "surveyHits": 0
       },
       {
         "id": "lec05_oral_04",
@@ -2573,7 +2687,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 13–14"
+        "slides": "Sl. 13–14",
+        "surveyHits": 1
       },
       {
         "id": "lec05_oral_05",
@@ -2582,7 +2697,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 15"
+        "slides": "Sl. 15",
+        "surveyHits": 1
       },
       {
         "id": "lec05_oral_06",
@@ -2591,7 +2707,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 20"
+        "slides": "Sl. 20",
+        "surveyHits": 1
       },
       {
         "id": "lec05_02",
@@ -2599,7 +2716,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "OA: degenerative cartilage wear, asymmetric weight-bearing joints + DIP/PIP/1st CMC, morning stiffness <30 min (worse with activity), bony osteophytes/joint space narrowing, normal ESR/CRP/RF. RA: autoimmune systemic synovitis forming pannus, symmetric small joints (wrists, MCP, PIP—sparing DIP), morning stiffness >= 1 hr (eases with gentle movement), rheumatoid nodules, early juxta-articular osteopenia & late bony erosions/subluxation, elevated ESR/CRP, +RF (85% established) & +anti-CCP.",
         "weight": 5,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec05_03",
@@ -2607,7 +2725,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "AS: seronegative spondyloarthropathy (RF-negative, HLA-B27+), male predominance, younger onset (~20s), axial skeleton predominantly—ALWAYS affects SI joints (sacroiliitis) progressing to spinal fusion/ankylosis ('bamboo spine') and enthesitis. RA: seropositive autoimmune synovitis (RF & anti-CCP+, HLA-DR4/HLA-DRB1+ shared epitope), female 2-3:1, peak age 30-50, symmetric peripheral small joints (MCP/PIP/wrist) + cervical spine C1-C2 instability (typically sparing SIJ/thoracolumbar), pannus causing bony erosions and deformities.",
         "weight": 5,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec05_04",
@@ -2615,7 +2734,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Normal intra-articular temperature is 33 deg C, but in inflamed RA joints it rises to 36 deg C, accelerating cartilage-destroying enzymes (collagenase, elastase, hyaluronidase, protease). At <= 30 deg C, enzyme activity is negligible. Therefore, use ICE during acute inflammatory flares and reserve HEAT only for subacute and chronic stages.",
         "weight": 5,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec05_06",
@@ -2623,7 +2743,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Shoulders in 45 deg abduction, both wrists in 20-30 deg extension, fingers in slight flexion, hips in 45 deg abduction WITHOUT flexion, knees totally extended, and feet in neutral position (combined with rest and splinting).",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec05_07",
@@ -2631,7 +2752,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Avoid stretching in acute flares and avoid ballistic moves. Acute strengthening: isometrics held 6 sec, 5-10 reps/day at 40% 1RM (Hettinger: 10-20% max x 10 sec maintains strength). Moderate strength: 8-10 exercises x 8-10 reps at 30-50% 1RM. Aerobic: intensive (>= 20 min, 3x/wk, 65-90% HRmax) or moderate (>= 30 min, 5x/wk, 55-64% HRmax; swim/walk/cycle). SARAH hand program: 7 mobility + 4 resisted exercises. 2-Hour Pain Rule: revise the program if pain persists >2 hours post-exercise or joint swelling increases.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -2752,7 +2874,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Locking (final 30° of extension): Automatic ~15° terminal rotation—tibia rotates EXTERNALLY on femur (open chain) or femur rotates INTERNALLY on tibia (closed chain)—placing the tibial tubercle lateral to patellar center and locking the joint tightly for weight-bearing.\n• Unlocking (initiating flexion): Popliteus contracts to INTERNALLY rotate the tibia (open chain) or EXTERNALLY rotate the femur (closed chain), decreasing articular congruence so condylar rollback can occur.",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 2
       },
       {
         "id": "lec07_02",
@@ -2760,7 +2883,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "1. Articular geometry: Larger medial femoral condyle (MFC) keeps gliding after smaller lateral condyle (LFC) stops; concave/dished medial tibial plateau keeps MFC stable while flat/slightly convex lateral plateau allows LFC posterior rollback and pivoting.\n2. Ligamentous balance: Passive tightening of ACL and collateral ligaments in terminal extension (cruciates = sagittal stability; collaterals = coronal stability; menisci = contact area/shock absorption).\n3. Muscular tension: Quadriceps drive terminal extension/locking; Popliteus unlocks the knee; Hamstrings flex, control tibial rotation, protect ACL, and prevent hyperextension.",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec07_03",
@@ -2768,7 +2892,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Indications: Advanced OA (>95% of TKRs), inflammatory arthropathies (RA), post-traumatic arthritis, osteonecrosis, severe varus/valgus deformity or collateral instability.\n• Absolute contraindications: Active local/joint infection or bacteremia, severe cardiopulmonary/renal instability, non-joint/referred pain (hip/spine), active DVT/PE.\n• Relative contraindications: Severe obesity (BMI >40–50), uncontrolled DM (HbA1c >8%)/malnutrition/immunodeficiency, inability to participate in rehab, poor local skin coverage.",
         "weight": 4,
         "tag": "Indications",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec07_04",
@@ -2776,7 +2901,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• 4 Components: (1) Femoral component (cobalt-chromium metal), (2) Tibial baseplate (titanium/cobalt-chromium), (3) Tibial insert/bearing (polyethylene spacer), (4) Patellar button (polyethylene, if resurfaced).\n• Designs:\n  – Unconstrained (CR): Most common; unconnected components, preserves PCL for natural stability (ACL often removed).\n  – Semiconstrained (PS): Posterior-cruciate substituting when PCL is removed/damaged.\n  – Constrained (Nonhinged / Hinged): Mechanically linked hinge for very unstable knees, large bone defects, or revisions.",
         "weight": 4,
         "tag": "Implants",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec07_05",
@@ -2784,7 +2910,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Pillow rule: NEVER place a pillow behind the knee (causes permanent flexion contracture)—place a towel roll/pillows under the ankle or calf.\n• Restrictions: No twisting/pivoting on operated leg (turn whole body), no kneeling until surgeon approves, no leg crossing, no deep squatting, no sitting/standing >1 hr, use firm chairs with armrests, no driving until off narcotics (~4–6 wks), avoid high-impact sports.\n• Stairs: Upstairs = Non-operative leg -> Operative leg -> Device; Downstairs = Device -> Operative leg -> Non-operative leg.",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec07_06",
@@ -2792,7 +2919,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Aseptic loosening\n• Joint sepsis (deep prosthetic infection)\n• Lack of flexion / stiffness requiring manipulation under anesthesia\n• Extensor lag\n• Deep Venous Thrombosis (DVT): 55% risk for unilateral TKR and 75% risk for bilateral TKR without prophylaxis.",
         "weight": 4,
         "tag": "Complications",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec07_07",
@@ -2800,7 +2928,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Day 0: CPM 0–100° (≥4 hrs), ice 20 min q1–2h, towel roll under ankle off CPM.\n• 0–3 wks (Goal 0–100° ROM): Quad sets, glute sets, ankle pumps, heel slides, supine hip abduction (20 reps), seated knee flexion; stationary bike at 2 wks.\n• 3+ wks (Goal 0–120° ROM): SLR ≤2 lbs, hamstring curls, heel raises, standing TKE, bridges, SAQ, pool therapy.\n• 12+ wks: Squats, single-leg balance, forward step-ups/downs (2-inch increments), leg press.\n• Discharge criteria: ≥110° active flexion + full 0° extension, safe ambulation without device, independent stairs, ADLs & HEP.",
         "weight": 4,
         "tag": "Rehab Protocol",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec07_08",
@@ -2808,7 +2937,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• NMES: Enhances quad strength, gait, performance, and patient-reported outcomes; improves quad & hamstring MVIC from 2 to 52 weeks post-TKR.\n• Knee bracing: Applies anterior pressure on the posterior proximal tibia to counteract posterior translation and lessen posterior lag.\n• Scar breakdown: Cross-friction & myofascial massage, IASTM (stainless steel tools), ESWT, laser therapy/steroid injections, and topical silicone gel (3–6 months).",
         "weight": 3,
         "tag": "Modalities",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -2914,7 +3044,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 5–7, 25–30"
+        "slides": "Sl. 5–7, 25–30",
+        "surveyHits": 2
       },
       {
         "id": "lec16_oral_02",
@@ -2923,7 +3054,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 9–18"
+        "slides": "Sl. 9–18",
+        "surveyHits": 0
       },
       {
         "id": "lec16_oral_03",
@@ -2932,7 +3064,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 38–44"
+        "slides": "Sl. 38–44",
+        "surveyHits": 0
       },
       {
         "id": "lec16_oral_04",
@@ -2941,7 +3074,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 48–56"
+        "slides": "Sl. 48–56",
+        "surveyHits": 0
       },
       {
         "id": "lec16_oral_05",
@@ -2950,7 +3084,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 58–69"
+        "slides": "Sl. 58–69",
+        "surveyHits": 0
       },
       {
         "id": "lec16_06",
@@ -2959,7 +3094,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec16_07",
@@ -2968,7 +3104,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec16_08",
@@ -2977,7 +3114,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 3,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -3152,7 +3290,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Anatomy & Load: Thickest, strongest tendon (~15 cm; gastrocnemius + soleus -> calcaneal tuberosity); loads 3.9x BW walking and 7.7x BW running.\n• Paratenon: Connective-tissue elastic sleeve (NOT a true synovial sheath) providing the tendon's major blood supply.\n• Hypovascular watershed zone: Relative avascular area 2–6 cm proximal to calcaneal insertion—most vulnerable to degeneration/injury.\n• Classification: Insertional (within 2 cm of insertion) vs Mid-substance/Noninsertional (2–6 cm proximal). 'Tendinosis' is preferred over 'tendinitis' for chronic degeneration.",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec17_02",
@@ -3160,7 +3299,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Hallmark symptom: Morning pain/stiffness upon getting up; diffuse posterior heel/ankle pain aggravated by uphill running/stairs and eased somewhat by higher-heeled shoes/boots.\n• Palpation/Inspection: Observable/palpable edema and thickening (AP & ML planes), painful prominent lump/nodule, crepitus on PF/DF.\n• Mobility/Strength: Decreased ankle DF (gastroc-soleus tightness) & hamstring tightness; calf atrophy (clue to chronicity); pain on passive DF and active/resisted PF; possible bone spurs/calcifications.",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec17_03",
@@ -3168,7 +3308,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Procedure: Patient lies prone with ankles off the table. Clinician palpates the Achilles tendon distal-to-proximal (2–6 cm above calcaneal insertion) between index finger and thumb for localized thickening, keeps fingers on the swelling, and asks patient to actively dorsiflex and plantarflex.\n• Positive Arc Sign (Tendinopathy): Swelling MOVES with DF and PF (indicates main-body tendon pathology).\n• Paratenon/Sheath Injury: Palpable thickening stays relatively STILL with palpable crepitation (use stethoscope if needed).",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec17_04",
@@ -3176,7 +3317,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Procedure: Patient prone or sitting with foot off bench and ankle in neutral/slight PF. Clinician palpates the tendon to locate the tender spot (2–5 cm proximal in midportion, or at calcaneus in insertional). Patient then moves ankle into MAXIMUM dorsiflexion (and then maximum plantarflexion) while clinician re-palpates the same spot.\n• Positive Result: Pain at the initial tender spot DISAPPEARS (is absent) in maximal dorsiflexion.",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 1
       },
       {
         "id": "lec17_05",
@@ -3184,7 +3326,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Whipping action: Excessive foot pronation forces obligatory internal tibial rotation, pulling the Achilles tendon medially—this exaggerated whipping action causes overuse degeneration and microtears along the medial tendon.\n• Other biomechanical causes: Overuse with poor recovery, sudden excessive eccentric loading, gastroc-soleus tightness/weakness, talocrural/subtalar restriction, pes cavus, training errors, worn/poor-heel-counter shoes, uneven surfaces.\n• Medical/drug risks: Diabetes, lupus, gout (weaken tendon); corticosteroid injections are controversial and may cause tendon rupture.",
         "weight": 4,
         "tag": "Etiology",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec17_06",
@@ -3192,7 +3335,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Imaging: Ultrasound = FIRST CHOICE (shows tendon width, water content, collagen integrity, bursal swelling); X-ray = calcific enthesopathy/bone spurs; MRI = not required for diagnosis, used for surgical planning.\n• Haglund deformity: Bony prominence on posterior calcaneus causing retrocalcaneal bursitis between calcaneus and Achilles.\n• Sever's disease: Irritation at the posterior calcaneal growth plate in young children/adolescents during puberty growth spurts.",
         "weight": 3,
         "tag": "Diagnosis & DDx",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec17_07",
@@ -3200,7 +3344,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Acute care & activity: RICE, switch high-impact running to biking/swimming (non-acute: complete rest is NOT indicated—continue within pain tolerance); vigorous exercise of opposite ankle produces a neurological 'crossover effect' preventing atrophy.\n• Modalities: Ice, US, LLLT, dexamethasone iontophoresis (acute), ESWT, transverse friction massage.\n• Protection & footwear: Anti-pronation taping -> Air Heel brace/night splints/orthotics; 1/4 to 3/8 inch heel lift shortens tendon/reduces excursion; short-term walking boot only if severe (extended use weakens calf); firm closed heel counter, wide heel base, AVOID stiff-soled shoes.",
         "weight": 4,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec17_08",
@@ -3208,7 +3353,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "1. Isometric Loading (Achilles holds): Mainstay for pain relief + baseline strength, alongside early gentle gastroc-soleus stretching.\n2. Isotonic / Heavy Slow Resistance (HSR) Calf Raises: Start once pain <5/10 NRS and morning stiffness decreases; perform standing raises in MID-RANGE to avoid end-range tendon compression.\n3. Heavily Loaded Eccentric Heel Drops: Closed-chain weighted heel drops off a stair (push back up with uninvolved leg) to stimulate collagen fiber re-orientation and speed return to sport.\n4. Energy Storage (Plyometrics): Jumping/hopping to restore stretch-shortening cycle, plus talocrural/subtalar mobs, balance boards, pool therapy, and post-activity icing.",
         "weight": 5,
         "tag": "Oral Hit",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -3321,7 +3467,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 6–19"
+        "slides": "Sl. 6–19",
+        "surveyHits": 2
       },
       {
         "id": "lec21_oral_02",
@@ -3330,7 +3477,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 31–38"
+        "slides": "Sl. 31–38",
+        "surveyHits": 0
       },
       {
         "id": "lec21_oral_03",
@@ -3339,7 +3487,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 44–47"
+        "slides": "Sl. 44–47",
+        "surveyHits": 0
       },
       {
         "id": "lec21_oral_04",
@@ -3348,7 +3497,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 48–55"
+        "slides": "Sl. 48–55",
+        "surveyHits": 0
       },
       {
         "id": "lec21_oral_05",
@@ -3357,7 +3507,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 58–59"
+        "slides": "Sl. 58–59",
+        "surveyHits": 0
       },
       {
         "id": "lec21_05",
@@ -3366,7 +3517,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec21_06",
@@ -3375,7 +3527,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec21_07",
@@ -3384,7 +3537,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec21_08",
@@ -3393,7 +3547,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 3,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -3541,7 +3696,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Only Slide",
         "oral": true,
-        "slides": "Sl. 35"
+        "slides": "Sl. 35",
+        "surveyHits": 1
       },
       {
         "id": "lec10_oral_02",
@@ -3550,7 +3706,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Trap",
         "oral": true,
-        "slides": "Sl. 35"
+        "slides": "Sl. 35",
+        "surveyHits": 0
       },
       {
         "id": "lec10_oral_03",
@@ -3559,7 +3716,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 35"
+        "slides": "Sl. 35",
+        "surveyHits": 0
       },
       {
         "id": "lec10_02",
@@ -3567,7 +3725,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Chronic systemic inflammatory rheumatic disease of unknown etiology ('ankylosis' = fused bones; 'spondylitis' = spinal inflammation).\n• Genetics: >90% possess HLA-B27 (higher risk in 1st-degree relatives).\n• Demographics: Males > females (3:1 to 3.4:1); onset 20–40 yrs (80% <30, 95% <45, <5% >45).\n• Primary joints: Axial skeleton—SI joints, apophyseal, costovertebral, and intervertebral disc articulations.",
         "weight": 5,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec10_03",
@@ -3575,7 +3734,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "1. Enthesopathy: characteristic inflammation at ligament/tendon-to-bone junctions (spine/pelvis).\n2. Secondary synovitis, capsular inflammation, cartilage destruction, and bony erosion (starting at SI joints).\n3. Ossification: new bone bridges vertebral body margins along outer disc layers = marginal syndesmophytes (starting dorso-lumbar/SI).\n4. Ankylosis: ossification of ALL, PLL, and spinal ligaments fuses vertebrae into a 'bamboo spine'—turning the spine into a solid rod ('Poker's Back'), after which pain may subside leaving permanent stiffness.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec10_04",
@@ -3583,7 +3743,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Pain pattern: Insidious SI/gluteal back pain ascending the spine; morning stiffness >30 min; waking in 2nd half of night; worsens with inactivity and IMPROVES with exercise.\n• Posture: Sequential loss of lumbar lordosis -> loss of cervical lordosis -> excessive thoracic kyphosis (rounded spine) + hip flexion contracture.\n• Extra-articular: Eye disease (~25% conjunctivitis), skin, cardiac, and intestinal involvement; intermittent dyspnea (decreased chest expansion); low-grade fever, fatigue, weight loss.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec10_05",
@@ -3591,7 +3752,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• SI Joint: SI joint tenderness, special SI provocation tests, paraspinal muscle spasm.\n• Cervical flexion deformity: Tragus-to-wall test & Fleche test (occiput-to-wall), plus goniometry.\n• Lumbar mobility: Schober test, Modified Schober test, and lateral spinal flexion test.\n• Thoracic mobility: Chest expansion test—excursion <2 cm is an indicator of AS.\n• Peripheral joints: Active/passive goniometry (TMJ, hip, knee, shoulder).",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec10_06",
@@ -3599,7 +3761,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Breathing exercises (increase chest expansion & vital capacity): Apical breathing, Diaphragmatic breathing, Lateral costal breathing, Deep breathing, and Ballooning exercises (plus thoracic mobility exercises).\n• Aerobic exercises: Swimming and walking—increase chest expansion, improve functional capacity, and lower risk of respiratory failure.",
         "weight": 4,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec10_07",
@@ -3607,7 +3770,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Sleeping: Prone or supine on a firm mattress with a thin pillow or no pillow to keep the spine extended.\n• Activity rule: Avoid prolonged immobilization or bed rest (weakens spinal extensors and accelerates flexion deformity).\n• Ergonomics: Avoid low armchairs; use an upright chair with lumbar support, adjust desk height to prevent stooping, and maintain conscious erect posture during sitting, standing, and walking.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec10_08",
@@ -3615,7 +3779,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "• Key exercises: Spinal extension 2x/day; upper-back hyperextension posture drills (avoiding lumbar hyperextension); ROM/stretching of hips, knees, lumbar/thoracic spine; segmental/global trunk, scapular, back & gluteal strengthening; light-resistance/high-rep endurance training.\n• Group therapy (+ hydrotherapy) advantages: Peer support, shared education/disease updates, healthy competitiveness/motivation, and improved physical fitness.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -3711,7 +3876,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Bone overall is 60-70% inorganic (strength/toughness) and 30-40% organic (flexibility). Cortical bone is stiffer and weight-bearing; cancellous bone is shock-absorbing with greater energy storage (5-10% as stiff and 5x as ductile as cortical bone).",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec02_02",
@@ -3719,7 +3885,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Bending puts the concave side under compression and the convex side under tension. Because compact bone resists compression (16.8 kg/mm²) better than tension (12.4 kg/mm²), it fails first on the convex tensile side, creating a transverse fracture there and a small butterfly fragment on the compressive side.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec02_03",
@@ -3727,7 +3894,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Higher loading rate makes bone stiffer and able to sustain higher loads to failure. High load over a short duration produces high stress, whereas lower load held over a long duration produces high strain (creep).",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec02_04",
@@ -3735,7 +3903,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Transverse: direct blow/force at fracture site. Spiral/Oblique: indirect twisting violence transmitted from a distance. Comminuted: >2 bone pieces from high-energy trauma. Avulsion: tensile traction pulling a bony fragment via tendon/ligament. Greenstick: incomplete bending break in soft pediatric bone.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec02_05",
@@ -3743,7 +3912,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Traumatic: severe trauma on normal bone. Fatigue stress: repeated abnormal minor stress on normal bone. Insufficiency stress: normal stress on abnormal/weakened bone. Pathological: mild trauma on bone weakened by disease (e.g., carcinoma metastasis, infection).",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec02_06",
@@ -3751,7 +3921,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Causes: external force, muscle pull, gravity. Types: overlap, side, angulation, rotational. Epidemiology: more common in men ≤45 yrs and women >45 yrs; Colles' (wrist) most common before 75 yrs, hip fracture most common after 75 yrs.",
         "weight": 1,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -3840,7 +4011,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Young & Burgess (mechanism): AP compression (open book/sprung pelvis), Lateral compression (crescent/windswept pelvis), Vertical shear (Malgaigne/bucket-handle), Combined mechanical. Tile (stability): Type A stable (intact posterior ring), Type B complete anterior + incomplete posterior disruption, Type C rotationally & vertically unstable.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec09_02",
@@ -3848,7 +4020,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Associations: uncontrolled pelvic hemorrhage (80% low-pressure venous/bone oozing, 20% high-pressure arterial; ~75% of pre-hospital MVC deaths), bladder rupture, urethral rupture. Emergency stabilization: pelvic binder/sheets initially, then emergency external fixator (AP injuries) or C-clamp (vertical shear).",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec09_03",
@@ -3856,7 +4029,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Displaced hip fracture lies externally rotated, abducted, and shortened with groin/buttock pain (sometimes referred to knee) and inability to ambulate. Log Roll Test: supine passive IR/ER of whole leg (pain/clicking = intra-articular pathology; excess ROM = capsular/ligament laxity). Optimal X-ray: AP view with hip internally rotated 15-20°.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec09_04",
@@ -3864,7 +4038,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Garden: I incomplete/nondisplaced/valgus impacted; II complete nondisplaced; III complete partial displacement; IV complete total displacement. Pauwels (fracture shear angle): I <30°, II 30-50°, III >50°. Higher Pauwels angle = greater shear forces -> higher risk of nonunion/loss of reduction; displaced Garden III/IV carry high AVN risk.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec09_05",
@@ -3872,7 +4047,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Femoral neck: internal fixation (multiple screws) for nondisplaced or younger patients; prosthetic replacement preferred for displaced fractures in older adults (high AVN/nonunion risk). Intertrochanteric (Boyd & Griffin I-IV): sliding hip screw (DHS) or trochanteric/Gamma IM nail. Subtrochanteric (<5 cm below lesser trochanter; top pathological site): elongated IM nail.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec09_06",
@@ -3880,7 +4056,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "POD 1: bed-to-chair transfers, deep breathing/circulatory drills, ankle pumps, active quad sets. POD 1-2: pre-gait & walking with parallel bars/walker. POD 2-5: ambulation, ADLs, ROM/strengthening. POD 6: stairs, car, tub transfers. Complications: 15-30% 1-yr mortality, DVT/PE, pneumonia, bedsores, AVN, peroneal division of sciatic nerve injury, HO, LLD.",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec09_07",
@@ -3888,7 +4065,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Wk 1: full ankle AROM, gentle hip/knee AROM, glute/quad isometrics, NWB 3-pt walker. Wks 2-4: AROM/AAROM hip/knee/ankle, ankle isotonics, NWB 3-pt walker. Wks 4-8: hip flexion to 90°, heel slides, self-resistive exercises, gradual/PWB 3-pt walker, knee walking. >8 wks: PROM/CPM, isotonic & isokinetic strengthening, FWB 4-pt walker.",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -4020,7 +4198,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 21–23"
+        "slides": "Sl. 21–23",
+        "surveyHits": 0
       },
       {
         "id": "lec11_oral_02",
@@ -4029,7 +4208,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 24–25"
+        "slides": "Sl. 24–25",
+        "surveyHits": 0
       },
       {
         "id": "lec11_oral_03",
@@ -4038,7 +4218,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 26–28"
+        "slides": "Sl. 26–28",
+        "surveyHits": 0
       },
       {
         "id": "lec11_oral_04",
@@ -4047,7 +4228,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 32, 35, 37"
+        "slides": "Sl. 32, 35, 37",
+        "surveyHits": 0
       },
       {
         "id": "lec11_01",
@@ -4055,7 +4237,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Terrible triad = posterolateral elbow dislocation + radial head fracture + coronoid process fracture. For simple PED: splint 5-7 days then hinged brace (30-90°, +10-15°/wk) with early AROM; for the first 2 weeks AVOID PROM, valgus stress, abduction/ER, forced terminal extension, and strengthening (strengthening begins at 6-8 weeks).",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec11_02",
@@ -4063,7 +4246,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Type I: minimally displaced (<2 mm, cast/sling). Type II: partial articular (>2 mm, ORIF). Type III: complete articular, severely comminuted (ORIF or excision). Type IV: associated with elbow dislocation (resection/replacement). Key PT rule: NO passive movement to the elbow or radioulnar joint for at least 14-21 days to decrease myositis ossificans risk.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec11_03",
@@ -4071,7 +4255,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Monteggia: proximal 1/3 ulna fracture + superior (proximal) radioulnar joint dislocation (anterior radial head). Galeazzi: distal 1/3 radius fracture + inferior (distal) radioulnar joint dislocation/subluxation (ulnar nerve injury risk). Both redisplace in POP cast and require ORIF.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec11_06",
@@ -4079,7 +4264,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Both receive distal-to-proximal blood supply, leaving proximal fragments prone to AVN (scaphoid necrosis; lunate = Kienböck's disease, highest AVN incidence). Scaphoid distal pole heals in 2-3 wks (short-arm thumb spica), while waist/proximal pole needs 8-12 wks (above-elbow thumb spica for proximal pole); no active thumb motion until radiographic union (6-8 wks), while keeping other digits moving.",
         "weight": 2,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec11_07",
@@ -4087,7 +4273,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Bennett's: oblique intra-articular 1st MC base fx + CMC subluxation/dislocation (APB/APL pull). Rolando's: T- or Y-shaped 1st MC base fx. Boxer's: 4th/5th MC neck fx (closed fist). Splint MCPs (including thumb) in flexion and IPs in full extension. REDUCE: Reduction maintained, Eliminate contractures, Don't immobilize >3 wks, Uninvolved joints free, Creases unobstructed, Early active tendon gliding.",
         "weight": 2,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -4195,7 +4382,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Intramedullary (IM) nailing is the primary treatment, typically performed within 24-48 hours (plates/screws if extending into hip/knee; Ex-Fix for open/polytrauma). Early complications: hemorrhagic shock, compartment syndrome, fat embolism, DVT/PE, DIC, infection. Delayed: delayed/nonunion, AVN, CRPS, heterotopic ossification.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec12_02",
@@ -4203,7 +4391,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "0-6 months: Pavlik harness or splint (~3 wks). 6 months-5 years: hip spica cast (up to 6 wks). School-age/adolescents: flexible nails, plates/screws, or rigid nails (avoid adult-style entry risking femoral head blood supply). Always evaluate for non-accidental trauma in non-walking children.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec12_03",
@@ -4211,7 +4400,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Four phases lasting 3 weeks each: 1) Symptomatic (NWB), 2) Asymptomatic (walking, swimming, UE/contralateral strength), 3) Basic (full-body strength, every-other-day running, stationary cycling), 4) Resuming (gradual return to training). Athletes must pass the single-leg hop and fulcrum tests pain-free to advance (pain -> revert to previous phase).",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec12_04",
@@ -4219,7 +4409,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "The distal fragment displaces/angulates posteriorly, threatening the popliteal artery and vein. OTA: Type A extra-articular (A1 simple, A2 wedge, A3 complex); Type B partial articular unicondylar (B1 lateral, B2 medial, B3 coronal/Hoffa's); Type C complete articular bicondylar T/Y (C1-C3). LISS locking plates preserve blood supply and suit periprosthetic fractures.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec12_05",
@@ -4227,7 +4418,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Lateral plateau is most common (direct lateral blow/valgus); medial plateau requires higher-energy trauma (fall from height/MVC). Severe cases get temporary spanning Ex-Fix until swelling drops, then ORIF (plates/screws + calcium phosphate). Classic NWB is 6-12 wks with early gentle ROM (newer reviews favor earlier ROM/WB). Top late complication: post-traumatic knee OA.",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec12_06",
@@ -4235,7 +4427,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Displaced fractures with disrupted extensor mechanism (unable to SLR) -> ORIF with tension band wiring (treatment of choice). Partial patellectomy (severe comminution/cartilage loss): must leave ≥60% of patella to avoid horizontal rocking (~85% quad strength). Total patellectomy (last resort, e.g., uncontrolled sepsis): loses up to 50% of extensor strength.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec12_07",
@@ -4243,7 +4436,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Phase I (0-2 wks): brace locked in extension, remove only for PT (0-30° flexion), quad/ham/hip isometrics + resisted ankle. Phase II (2-6 wks): locked for WB, add 5° flexion/wk to achieve 90° by wk 6, start SLR. Phase III (6-10 wks): unlock brace for WB, full ROM by wk 10. Phase IV (10-12 wks): discontinue brace, start cycling. Phase V (3-6 mos): normal activities.",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -4338,7 +4532,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "6 weeks = 50% strength (protected WB/PTB walking cast); 3 months = 80% strength (unrestricted WB/gradual sport); 18 months = complete consolidation & remodeling (consider hardware removal). The tibia is the most frequent long bone fracture, has the worst reputation for nonunion (treated with Ilizarov frame in severe cases), and carries high open-fracture infection and compartment syndrome risk.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec13_02",
@@ -4346,7 +4541,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Isolated fibular shaft fractures (uncommon, direct lateral blow) often allow walking and are managed nonoperatively with pain control, crutches, or protective cast. Proximal fibula fractures pose a risk of nerve injury (and may require surgery if severe). Always image both knee and ankle for leg shaft fractures.",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec13_03",
@@ -4354,7 +4550,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Ph 1 (Immobilization): toe wiggling, knee ROM if in PTB brace, UE/whole-body conditioning. Ph 2 (WB/Gait): keep crutches/cane until walking without a limp (prevents knee/hip/back compensation) + modalities/massage. Ph 3 (ROM/Strength): Therabands, bike, joint mobs, hip/core support. Ph 4 (Proprioception/Agility): single-leg stand, wobble boards, hopping/sport drills (functional recovery 3-6 mos).",
         "weight": 2,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec13_04",
@@ -4362,7 +4559,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Pott's: fracture of one or both malleoli (jump landing/rolling ankle). Maisonneuve: external rotation ankle injury + proximal 1/3 fibula fracture (must image proximal fibula; 6 wks NWB -> gradual WB 8-12 wks -> FWB 16 wks -> RTS 20-24 wks). Pilon (tibial plafond): comminuted intra-articular distal tibia with severe soft-tissue injury -> temporary Ex-Fix then delayed ORIF.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec13_05",
@@ -4370,7 +4568,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "The Mortise view is an AP X-ray with the leg internally rotated 15-20° so the beam is perpendicular to the intermalleolar line; it evaluates equal articular 'clear space' between the talus and medial malleolus, tibial plafond, and lateral malleolus. Nonoperative ankle fractures require weekly follow-up X-rays for the first 2-3 weeks to rule out displacement.",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec13_06",
@@ -4378,7 +4577,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Calcaneus: most commonly fractured tarsal bone (fall onto heel); usually surgical, NWB 8-12 wks, high risk of post-traumatic arthritis. Talus: only foot bone without muscular attachments and bears the most weight; tenuous blood supply predisposes to AVN and nonunion (usually surgical; nondisplaced = short-leg cast 12 wks with NWB first 6 wks).",
         "weight": 3,
         "tag": "Written Core",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -4504,7 +4704,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 21"
+        "slides": "Sl. 21",
+        "surveyHits": 0
       },
       {
         "id": "lec14_oral_02",
@@ -4513,7 +4714,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 47–53"
+        "slides": "Sl. 47–53",
+        "surveyHits": 0
       },
       {
         "id": "lec14_oral_03",
@@ -4522,7 +4724,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 55–58"
+        "slides": "Sl. 55–58",
+        "surveyHits": 0
       },
       {
         "id": "lec14_oral_04",
@@ -4531,7 +4734,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 59–62"
+        "slides": "Sl. 59–62",
+        "surveyHits": 0
       },
       {
         "id": "lec14_oral_05",
@@ -4540,7 +4744,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 63–66"
+        "slides": "Sl. 63–66",
+        "surveyHits": 0
       },
       {
         "id": "lec14_oral_06",
@@ -4549,7 +4754,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 4,
         "tag": "Oral Table",
         "oral": true,
-        "slides": "Sl. 67"
+        "slides": "Sl. 67",
+        "surveyHits": 0
       },
       {
         "id": "lec14_01",
@@ -4557,7 +4763,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "C2-C3 to C7-T1 facets incline ~45° upward/forward; C1-C2 facets are horizontal and provide ~50% of cervical rotation. Middle/lower cervical (and upper thoracic) couples side-bending with ipsilateral rotation; upper cervical (C0-C1, C1-C2) couples lateral flexion with contralateral rotation to keep the face forward.",
         "weight": 2,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec14_02",
@@ -4565,7 +4772,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Maximal occlusion occurs in extension + rotation. Test by placing the neck in full rotation, extension, and lateral flexion to each side for ~1 minute. Watch for the 5 D's: Dizziness, Diplopia, Dysarthria, Dysphagia, Drop attacks (plus nystagmus, blurred vision, ataxia, LOC). Any symptom beyond dizziness contraindicates traction/manipulation.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec14_03",
@@ -4573,7 +4781,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "1) Positive Spurling's test (extension + lateral flexion + axial compression), 2) Positive Neck Distraction test, 3) Positive ULNT 1, 4) Ipsilateral neck rotation <60°. PT: cervical traction, UE neurodynamics, contralateral rotation/SB AROM, MET stretching (upper trap/scalenes/levator), DNF & scapular strengthening, PA/lateral glides, thoracic manipulation.",
         "weight": 3,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec14_05",
@@ -4581,7 +4790,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Key motor impairment: muscle imbalance between overactive superficial neck muscles and impaired deep neck flexors (assessed via CCFT). Management prioritizes early active AROM within tolerance, DNF biofeedback training, postural correction, thoracic mobilization, and gradual aerobic exercise; routine cervical collar use is discouraged (delays recovery; intermittent use only if medically indicated).",
         "weight": 2,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec14_07",
@@ -4589,7 +4799,8 @@ window.PT_ORTHO_LECTURES = [
         "a": "Cardinal sign: aberrant movement (sudden acceleration/deceleration outside the intended plane; avoid cervical manipulation). Neck Flexor Endurance norms (supine chin tuck + 2.5 cm head lift): Men 38.9 s, Women 29.4 s. Post-anterior fusion: avoid lifting >4 kg and overhead work after 6 wks; NO dynamic cervical strengthening or ROM exercises for the first 6 months.",
         "weight": 2,
         "tag": "Written Only",
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -4729,7 +4940,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 4–7"
+        "slides": "Sl. 4–7",
+        "surveyHits": 0
       },
       {
         "id": "lec23_oral_02",
@@ -4738,7 +4950,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 8–16"
+        "slides": "Sl. 8–16",
+        "surveyHits": 0
       },
       {
         "id": "lec23_oral_03",
@@ -4747,7 +4960,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 17–20"
+        "slides": "Sl. 17–20",
+        "surveyHits": 0
       },
       {
         "id": "lec23_oral_04",
@@ -4756,7 +4970,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 22–27"
+        "slides": "Sl. 22–27",
+        "surveyHits": 0
       },
       {
         "id": "lec23_04",
@@ -4765,7 +4980,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 3,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       },
       {
         "id": "lec23_07",
@@ -4774,7 +4990,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 3,
         "tag": "Written Only (Tx)",
         "isTreatment": true,
-        "oral": false
+        "oral": false,
+        "surveyHits": 0
       }
     ],
     "oral2027": {
@@ -4927,7 +5144,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 7–11"
+        "slides": "Sl. 7–11",
+        "surveyHits": 0
       },
       {
         "id": "lec24_oral_02",
@@ -4936,7 +5154,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 14–17"
+        "slides": "Sl. 14–17",
+        "surveyHits": 0
       },
       {
         "id": "lec24_oral_03",
@@ -4945,7 +5164,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Core",
         "oral": true,
-        "slides": "Sl. 18–21"
+        "slides": "Sl. 18–21",
+        "surveyHits": 0
       },
       {
         "id": "lec24_oral_04",
@@ -4954,7 +5174,8 @@ window.PT_ORTHO_LECTURES = [
         "weight": 5,
         "tag": "Oral Top Hit",
         "oral": true,
-        "slides": "Sl. 35–39"
+        "slides": "Sl. 35–39",
+        "surveyHits": 0
       },
       {
         "id": "lec24_wr_01",
@@ -4964,7 +5185,8 @@ window.PT_ORTHO_LECTURES = [
         "tag": "Written Only",
         "oral": false,
         "isTreatment": true,
-        "slides": "Sl. 22–33"
+        "slides": "Sl. 22–33",
+        "surveyHits": 0
       },
       {
         "id": "lec24_wr_02",
@@ -4974,7 +5196,8 @@ window.PT_ORTHO_LECTURES = [
         "tag": "Written Only",
         "oral": false,
         "isTreatment": true,
-        "slides": "Sl. 43–47"
+        "slides": "Sl. 43–47",
+        "surveyHits": 0
       }
     ],
     "oral2027": {

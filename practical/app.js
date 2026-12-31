@@ -1906,57 +1906,79 @@
   }
 
   // ==================== TAB 4: 2023 SURVEY-WEIGHTED ANKI & SPINNER (NO MCQ) ====================
+  function sortCardsByFreq(cards) {
+    return cards.slice().sort((a, b) =>
+      ((b.surveyHits || 0) - (a.surveyHits || 0)) || ((b.weight || 1) - (a.weight || 1))
+    );
+  }
+
+  function pickByRealExamFreq(candidates, excludeCardId) {
+    if (!candidates.length) return null;
+    if (candidates.length === 1) return candidates[0];
+    const weights = candidates.map(c => {
+      if (excludeCardId && c.id === excludeCardId) return 0;
+      const hits = Number(c.surveyHits) || 0;
+      // Direct real-exam frequency: survey hits use exact appearance count;
+      // 0-hit syllabus cards get a small tail weight (0.25) so survey cards match real exam odds.
+      return hits > 0 ? hits : 0.25;
+    });
+    const total = weights.reduce((a, b) => a + b, 0);
+    if (total <= 0) return candidates[0];
+    let r = Math.random() * total;
+    for (let i = 0; i < candidates.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return candidates[i];
+    }
+    return candidates[candidates.length - 1];
+  }
+
+  function renderHitBadge(card, verbose = false) {
+    const h = Number(card.surveyHits) || 0;
+    if (h > 0) {
+      return `<span class="survey-hit-badge" title="Appeared ${h} time${h === 1 ? '' : 's'} in the 106-station practical survey">${verbose ? `🔥 Appeared ${h}× in practical` : `🔥 ${h}× practical`}</span>`;
+    }
+    return `<span class="survey-hit-zero" title="Not directly reported in the 106-station practical survey (syllabus item)">0× in survey</span>`;
+  }
+
   function getActiveCardPool() {
     if (state.ankiScope === 'section') {
       const sec = SEC_MAP[state.activeSecId] || SECTIONS[0];
-      return sec ? (sec.cards || []).map(c => ({ ...c, secId: sec.id })) : [];
+      return sortCardsByFreq(sec ? (sec.cards || []).map(c => ({ ...c, secId: sec.id })) : []);
     }
-    if (state.ankiScope === 'survey') return ALL_CARDS.filter(c => (c.surveyHits || 0) > 0);
-    if (state.ankiScope === 'palpation') return ALL_CARDS.filter(c => c.category === 'palpation');
-    if (state.ankiScope === 'test') return ALL_CARDS.filter(c => c.category === 'test');
-    if (state.ankiScope === 'mobilization') return ALL_CARDS.filter(c => c.category === 'mobilization');
-    return ALL_CARDS;
+    if (state.ankiScope === 'survey') return sortCardsByFreq(ALL_CARDS.filter(c => (c.surveyHits || 0) > 0));
+    if (state.ankiScope === 'palpation') return sortCardsByFreq(ALL_CARDS.filter(c => c.category === 'palpation'));
+    if (state.ankiScope === 'test') return sortCardsByFreq(ALL_CARDS.filter(c => c.category === 'test'));
+    if (state.ankiScope === 'mobilization') return sortCardsByFreq(ALL_CARDS.filter(c => c.category === 'mobilization'));
+    return sortCardsByFreq(ALL_CARDS);
   }
 
   function pickNextCard(forceSpin = false) {
     const pool = getActiveCardPool();
     if (!pool.length) { currentCard = null; return; }
     const now = Date.now();
+    const isSingleSection = state.ankiScope === 'section';
 
     if (state.ankiMode === 'spinner' || forceSpin) {
-      const weights = pool.map(c => {
-        const sec = SEC_MAP[c.secId];
-        const cs = state.cards[c.id];
-        // Heavily weight by 2023 Practical Survey hit counts!
-        let w = Math.max(1, (sec.surveyHits || 10) / 10) * Math.max(1, (c.surveyHits || 0) * 1.6 + (c.weight || 1));
-        if (cs) {
-          if (cs.lastRating === 1) w *= 2.8;
-          else if (cs.lastRating === 2) w *= 1.8;
-          else if (cs.dueAt > now) w *= 0.28;
-        } else {
-          w *= 1.3;
-        }
-        if (currentCard && c.id === currentCard.id && pool.length > 1) w *= 0.05;
-        return w;
-      });
-      const total = weights.reduce((a, b) => a + b, 0);
-      let r = Math.random() * total;
-      for (let i = 0; i < pool.length; i++) {
-        r -= weights[i];
-        if (r <= 0) { currentCard = pool[i]; answerRevealed = false; return; }
-      }
-      currentCard = pool[0];
+      currentCard = pickByRealExamFreq(pool, currentCard && currentCard.id);
       answerRevealed = false;
       return;
     }
 
     const overdue = pool.filter(c => state.cards[c.id] && state.cards[c.id].dueAt <= now)
-      .sort((a, b) => state.cards[a.id].dueAt - state.cards[b.id].dueAt);
+      .sort((a, b) => isSingleSection
+        ? (((b.surveyHits || 0) - (a.surveyHits || 0)) || (state.cards[a.id].dueAt - state.cards[b.id].dueAt))
+        : (state.cards[a.id].dueAt - state.cards[b.id].dueAt));
     if (overdue.length) { currentCard = overdue[0]; answerRevealed = false; return; }
 
-    const unseen = pool.filter(c => !state.cards[c.id])
-      .sort((a, b) => ((b.surveyHits || 0) - (a.surveyHits || 0)) || ((b.weight || 1) - (a.weight || 1)));
-    if (unseen.length) { currentCard = unseen[0]; answerRevealed = false; return; }
+    const unseen = pool.filter(c => !state.cards[c.id]);
+    if (unseen.length) {
+      // In-section: strictly most frequent first; All-hits/cross-section: real exam frequency odds
+      currentCard = isSingleSection
+        ? sortCardsByFreq(unseen)[0]
+        : pickByRealExamFreq(unseen, currentCard && currentCard.id);
+      answerRevealed = false;
+      return;
+    }
 
     currentCard = null;
     answerRevealed = false;
@@ -2022,11 +2044,11 @@
   function renderAnki() {
     const root = document.getElementById('ankiRoot');
     const sec = SEC_MAP[state.activeSecId] || SECTIONS[0];
-    const secPool = sec ? (sec.cards || []).map(c => ({ ...c, secId: sec.id })) : [];
-    const surveyPool = ALL_CARDS.filter(c => (c.surveyHits || 0) > 0);
-    const palpPool = ALL_CARDS.filter(c => c.category === 'palpation');
-    const testPool = ALL_CARDS.filter(c => c.category === 'test');
-    const mobPool = ALL_CARDS.filter(c => c.category === 'mobilization');
+    const secPool = sortCardsByFreq(sec ? (sec.cards || []).map(c => ({ ...c, secId: sec.id })) : []);
+    const surveyPool = sortCardsByFreq(ALL_CARDS.filter(c => (c.surveyHits || 0) > 0));
+    const palpPool = sortCardsByFreq(ALL_CARDS.filter(c => c.category === 'palpation'));
+    const testPool = sortCardsByFreq(ALL_CARDS.filter(c => c.category === 'test'));
+    const mobPool = sortCardsByFreq(ALL_CARDS.filter(c => c.category === 'mobilization'));
     const pool = getActiveCardPool();
     const now = Date.now();
     const dueCount = pool.filter(c => isCardDue(c.id, now)).length;
@@ -2088,7 +2110,7 @@
                     <div class="fc-tags">
                       <span class="fc-tag">#${idx + 1} · ${escapeHtml(cSec.num)} · ${escapeHtml(cSec.shortTitle)}</span>
                       <span class="cat-pill ${c.category}">${catLabel(c.category)}</span>
-                      ${c.surveyHits > 0 ? `<span class="survey-hit-badge">🔥 ${c.surveyHits}× Survey</span>` : ''}
+                      ${renderHitBadge(c, false)}
                       <span class="mastered-pill-sm">✓ ${ratingLabel} · ${cs ? cs.reviews : 1}×</span>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;">
@@ -2119,7 +2141,7 @@
                     <span class="fc-tag">#${idx + 1} · ${escapeHtml(cSec.num)} · ${escapeHtml(cSec.shortTitle)}</span>
                     <span class="cat-pill ${c.category}">${catLabel(c.category)}</span>
                     ${c.slides ? `<span class="slide-ref-chip">${escapeHtml(c.slides)}</span>` : ''}
-                    ${c.surveyHits > 0 ? `<span class="survey-hit-badge">🔥 ${c.surveyHits}× Survey</span>` : ''}
+                    ${renderHitBadge(c, false)}
                     ${isM ? `<span class="mastered-pill-sm">✓ Mastered</span>` : ''}
                   </div>
                   <span style="font-size:11px;color:var(--text-muted);font-weight:600;">${status}</span>
@@ -2161,7 +2183,7 @@
                 <span class="fc-tag">${escapeHtml(cSec.num)} · ${escapeHtml(cSec.shortTitle)}</span>
                 <span class="cat-pill ${currentCard.category}">${catLabel(currentCard.category)}</span>
                 ${currentCard.slides ? `<span class="slide-ref-chip">${escapeHtml(currentCard.slides)}</span>` : ''}
-                ${currentCard.surveyHits > 0 ? `<span class="survey-hit-badge">🔥 Asked ${currentCard.surveyHits}× in 2023 Survey</span>` : ''}
+                ${renderHitBadge(currentCard, true)}
               </div>
               <div style="display:flex;align-items:center;gap:8px;">
                 ${state.ankiMode === 'spinner' ? `<button id="btnSpinAgain" class="tb-btn active">🎲 Spin Next</button>` : ''}
@@ -2190,6 +2212,12 @@
       `;
     }
 
+    const rollModeHint = state.ankiMode === 'due' && state.ankiScope === 'section'
+      ? `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;font-weight:600;">📋 In-section order: most frequent practical exam cards roll out first.</div>`
+      : (state.ankiMode === 'spinner' || (state.ankiMode === 'due' && state.ankiScope !== 'section'))
+        ? `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;font-weight:600;">🎲 Roll chances matched directly to real 106-station practical exam frequency.</div>`
+        : '';
+
     root.innerHTML = `
       <div class="anki-controls">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -2214,6 +2242,7 @@
           </button> · Session: <strong>${sessionCount}</strong>
         </div>
       </div>
+      ${rollModeHint}
       ${bodyHtml}
     `;
 

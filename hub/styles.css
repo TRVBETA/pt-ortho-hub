@@ -1548,6 +1548,30 @@ button { cursor: pointer; border: none; background: transparent; }
   color: var(--text-secondary);
 }
 .fc-tag.hot { background: var(--red-soft); color: var(--red); }
+.survey-hit-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  white-space: nowrap;
+}
+[data-theme="dark"] .survey-hit-badge {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.18);
+}
+.survey-hit-zero {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
 
 .fc-question {
   font-size: 18px;
