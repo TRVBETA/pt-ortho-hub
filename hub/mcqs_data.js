@@ -19,7 +19,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "Which structures pass through the carpal tunnel alongside the median nerve?",
@@ -39,7 +40,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "Normal carpal tunnel tissue pressure is 3–7 mmHg. Above what pressure does CTS typically develop?",
@@ -59,7 +61,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         3
-      ]
+      ],
+      "surveyHits": 5
     },
     {
       "q": "Why is sensation over the thenar eminence spared in CTS but affected in Pronator Teres Syndrome (PTS)?",
@@ -79,7 +82,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "Which clinical pattern best distinguishes Pronator Teres Syndrome (PTS) from Carpal Tunnel Syndrome (CTS)?",
@@ -99,7 +103,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "In Anterior Interosseous Nerve (AIN) lesion, the patient makes a pad-to-pad pinch instead of a tip-to-tip 'OK sign'. Which muscles are innervated by the AIN?",
@@ -119,7 +124,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "On the CTS-6 clinical diagnostic tool (0–26), what score range indicates a HIGH probability (≈80%) of CTS?",
@@ -139,7 +145,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "Which two tendons are stenosed inside the first dorsal compartment in De Quervain's tenosynovitis?",
@@ -159,7 +166,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "How does the true Finkelstein's test differ from Eichhoff's test in De Quervain's tenosynovitis?",
@@ -179,7 +187,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         2
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "According to the Slide 57 comparison table, which orthoses correspond to CTS versus De Quervain's tenosynovitis?",
@@ -199,7 +208,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec08_dina": [
@@ -221,7 +231,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 6
     },
     {
       "q": "What constitutes a positive Dugas test for an unreduced anterior shoulder dislocation?",
@@ -241,7 +252,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 6
     },
     {
       "q": "Which pairing accurately distinguishes a Hill-Sachs lesion from a Reverse Hill-Sachs lesion?",
@@ -261,7 +273,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Which radiographic view is preferred for diagnosing a posterior shoulder dislocation, and what classic sign is seen?",
@@ -281,7 +294,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "According to Miller's rationale (Slide 36), why can immobilization in EXTERNAL rotation be beneficial after anterior shoulder dislocation?",
@@ -301,7 +315,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which mobilization and movement are CONTRAINDICATED during rehabilitation after a POSTERIOR shoulder dislocation?",
@@ -321,7 +336,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "What is the most common type of supracondylar fracture of the humerus in children (peak 5–8 yrs), and what deformity does it produce acutely?",
@@ -341,7 +357,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "In Volkmann's ischemic contracture, ALL typically involved forearm flexors are innervated by the median nerve EXCEPT which muscle, and what is the earliest of the 5 Ps?",
@@ -361,7 +378,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "At what intra-compartmental pressure is urgent fasciotomy recommended to prevent Volkmann's contracture?",
@@ -381,7 +399,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which modality and precaution are specifically highlighted for Post-Traumatic Ossification (Myositis Ossificans) on Slide 62?",
@@ -401,7 +420,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 2
     }
   ],
   "lec19_sahar": [
@@ -423,7 +443,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How does the sagittal orientation of lumbar facet joints influence lumbar spine kinematics (Slide 20)?",
@@ -443,7 +464,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Where does spinal osteoarthritis (lumbar spondylosis) degeneration usually begin (Slide 32)?",
@@ -463,7 +485,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which diagnostic test on Slide 44 is used in lumbar spondylosis to evaluate nerve root function?",
@@ -483,7 +506,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which grading system classifies the degree of anterior vertebral slippage in Lumbar Spondylolisthesis (Slide 77)?",
@@ -503,7 +527,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Which radiographic sign on an OBLIQUE lumbar X-ray is diagnostic of Spondylolysis (pars interarticularis defect, Slide 88)?",
@@ -523,7 +548,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In Spondylolysis diagnosis (Slide 88), which imaging study is BEST for checking fracture healing, and which is useful when X-rays are negative but suspicion remains high?",
@@ -543,7 +569,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which population prevalence, vertebral level, and repetitive mechanism are classically associated with Spondylolysis (Slide 87)?",
@@ -563,7 +590,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which directional exercise preference should be emphasized and avoided in conservative physiotherapy for lumbar spondylolisthesis?",
@@ -582,7 +610,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 2
     }
   ],
   "lec06_dina": [
@@ -604,7 +633,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "Approximately what percentage of TOS cases are neurogenic (nTOS) versus vascular (vTOS)?",
@@ -624,7 +654,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "Which statement about congenital anatomical causes of TOS is TRUE?",
@@ -644,7 +675,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "During the Cervical Rotation–Side Bending Test for 1st rib mobility, a hard end-feel on forward flexion indicates an elevated hypomobile 1st rib on which side?",
@@ -664,7 +696,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "What does the 'Releaser' nocturnal symptom pattern indicate in TOS?",
@@ -684,7 +717,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which symptom cluster specifically characterizes VENOUS TOS rather than Arterial TOS?",
@@ -704,7 +738,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "How is the Scalene Relief Test performed to confirm scalene involvement after a positive Roos test?",
@@ -724,7 +759,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Wright's (hyperabduction) test passively abducts the extended, externally rotated arm up to 180° posterior to the coronal plane. Which space is it considered best for testing?",
@@ -744,7 +780,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "What is the purpose and setup of the Cyriax Release Technique performed before bed in TOS?",
@@ -764,7 +801,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 1
     }
   ],
   "lec22_dina": [
@@ -786,7 +824,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 4
     },
     {
       "q": "Which lateral ankle ligament is most frequently injured in an inversion-plantarflexion sprain, and what is its main function?",
@@ -806,7 +845,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 7
     },
     {
       "q": "What are the two anatomical reasons lateral ankle sprains are more common than medial sprains (Slide 17)?",
@@ -826,7 +866,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 7
     },
     {
       "q": "Which three components define a Maisonneuve fracture associated with a medial/eversion injury (Slide 16)?",
@@ -846,7 +887,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In a syndesmotic (high ankle) sprain, what position places maximal tension on the syndesmosis and how long is recovery compared to a lateral sprain?",
@@ -866,7 +908,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "When is the optimal time to perform ankle ligament special tests after an acute sprain (Slide 23)?",
@@ -886,7 +929,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is the Kleiger (External Rotation Stress) Test positioned to stress the Deltoid ligament vs the Syndesmosis (Slide 25)?",
@@ -906,7 +950,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which test is described on Slide 26 as a 'self-administered' version of the Squeeze Test for high ankle sprain?",
@@ -926,7 +971,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which of the following is NOT an Ottawa Ankle and Foot Rules criterion for ordering an X-ray (Slide 27)?",
@@ -946,7 +992,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Following a lateral ankle sprain, which joint positional fault and restriction are frequently seen and addressed with mobilization?",
@@ -965,7 +1012,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec18_dina": [
@@ -986,7 +1034,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which knee compartments are most severely affected by osteoarthritis, and what classic deformity results from medial compartment wear?",
@@ -1005,7 +1054,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "How much extra compressive load does every single pound of body weight gain add across the knee joint?",
@@ -1024,7 +1074,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the 'gelling phenomenon' in knee osteoarthritis, and how long does morning stiffness typically last?",
@@ -1043,7 +1094,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "What is 'quadriceps activation failure' (arthrogenic muscle inhibition) in patients with knee osteoarthritis?",
@@ -1062,7 +1114,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "How does the lecture define 'neurogenic acceleration of osteoarthrosis'?",
@@ -1081,7 +1134,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "Which of the following is NOT listed as a classic X-ray/MRI feature of knee osteoarthritis?",
@@ -1100,7 +1154,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "In which hand should a patient with unilateral knee osteoarthritis hold a cane to effectively unload the affected knee?",
@@ -1119,7 +1174,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How does a lateral wedge insole biomechanically unload the medial compartment in medial knee OA?",
@@ -1138,7 +1194,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why is hip abductor strengthening considered just as important as quadriceps strengthening in medial compartment knee OA?",
@@ -1157,7 +1214,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec15_dina": [
@@ -1179,7 +1237,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Which structure roofs the Rotator Cuff Interval (RCI), and what ROM loss results from RCI imbrication (Slides 6–7)?",
@@ -1199,7 +1258,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In Slide 8, adhesions of the redundant anteroinferior capsular folds cause which anatomical finding, and how long is the natural course?",
@@ -1219,7 +1279,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In which phase of Adhesive Capsulitis does rest pain start to subside while progressive stiffness in a capsular pattern dominates (Slide 11)?",
@@ -1239,7 +1300,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "How does Glenohumeral Osteoarthritis (OA) differ from Adhesive Capsulitis on Slide 19?",
@@ -1259,7 +1321,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Which clinical sign on Slide 20 points toward a Posterior Shoulder Dislocation rather than Frozen Shoulder?",
@@ -1279,7 +1342,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "When is the Coracoid Pain Test considered positive for True Adhesive Capsulitis (Slide 21)?",
@@ -1299,7 +1363,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "In the 7-step Spencer Technique (Slides 53–54), what are Step 1 and Step 7?",
@@ -1319,7 +1384,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the classic capsular pattern of passive ROM restriction at the glenohumeral joint in frozen shoulder?",
@@ -1338,7 +1404,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Based on the capsular constraint mechanism, which humeral head glide is more effective and less irritating than anterior glide for improving external rotation in adhesive capsulitis?",
@@ -1357,7 +1424,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec04_sahar": [
@@ -1378,7 +1446,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Why is a displaced intracapsular femoral neck fracture considered an orthopedic urgency?",
@@ -1397,7 +1466,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How does a hemiarthroplasty differ from a total hip replacement (THR), and which implant constraint classification carries dislocation risk until 6 weeks post-op?",
@@ -1416,7 +1486,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Which statement correctly compares cemented and cementless (press-fit) total hip implants?",
@@ -1435,7 +1506,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Why do most orthopedic surgeons routinely prescribe DVT prophylaxis following total hip arthroplasty?",
@@ -1454,7 +1526,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which set of movements must be avoided following a posterior approach total hip arthroplasty?",
@@ -1473,7 +1546,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "Following a direct anterior approach (DAA) THA, which precaution applies specifically when the patient lies flat in bed?",
@@ -1492,7 +1566,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 3
     },
     {
       "q": "What are the typical initial weight-bearing orders comparing cemented versus bony-ingrowth (cementless) THR?",
@@ -1511,7 +1586,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which postoperative guideline regarding driving, TED hose, and incision care is correct after THA?",
@@ -1530,7 +1606,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In Phase 3 (weeks 7 to 3 months) of the THA protocol, which cardio activity is specifically prohibited?",
@@ -1549,7 +1626,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec03_dina": [
@@ -1570,7 +1648,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which muscle is primarily affected in lateral epicondylitis, and in what position is it under the greatest strain?",
@@ -1589,7 +1668,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "How is Cozen's test performed to evaluate lateral epicondylitis?",
@@ -1608,7 +1688,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "What maneuver defines a positive Mill's tennis elbow test?",
@@ -1627,7 +1708,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Maudsley's test (resisted middle finger extension) specifically implicates which muscle that shares a common tendon with the ECRB?",
@@ -1646,7 +1728,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "In the chair lift test for lateral epicondylitis, the patient attempts to lift the back of a chair using:",
@@ -1665,7 +1748,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "How does a counter-force brace (epicondylar strap) help relieve symptoms of lateral epicondylitis?",
@@ -1684,7 +1768,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which protocol correctly describes Cyriax physiotherapy for lateral epicondylitis?",
@@ -1703,7 +1788,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which muscles are primarily involved in medial epicondylitis (golfer's elbow), and how does its incidence compare to lateral epicondylitis?",
@@ -1722,7 +1808,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is the active resistance test for medial epicondylitis positioned?",
@@ -1741,7 +1828,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec18_sahar": [
@@ -1763,7 +1851,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which femoral angle of inclination defines Coxa Vara versus Coxa Valga (Slides 17–19)?",
@@ -1783,7 +1872,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "What is the normal femoral torsion (anteversion) angle, and what gait/sitting pattern accompanies excessive internal femoral torsion (Slides 22–26)?",
@@ -1803,7 +1893,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "How are Genu Valgum and Genu Varum clinically quantified using distance measurements (Slides 38–39)?",
@@ -1823,7 +1914,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the upper normative Q-angle threshold cited for women on Slide 37?",
@@ -1843,7 +1935,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is Meary's angle on a lateral weight-bearing foot radiograph (Slide 56)?",
@@ -1863,7 +1956,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is Flexible Pes Planus (Flatfoot) differentiated from Rigid Flatfoot during clinical examination (Slide 71)?",
@@ -1883,7 +1977,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which two bony displacements occur together in Hallux Valgus (Bunion), and what is the standard diagnostic imaging (Slides 89, 92)?",
@@ -1903,7 +1998,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec20_sahar": [
@@ -1925,7 +2021,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "What is listed on Slide 13 as the MOST FREQUENT cause of Sacroiliac Joint Dysfunction?",
@@ -1945,7 +2042,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Where is pain from Sacroiliac Joint Dysfunction most characteristically felt (Slides 9, 14)?",
@@ -1965,7 +2063,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "When imaging is inconclusive, what is the MOST ACCURATE (definitive) diagnostic test to confirm SIJD (Slide 16)?",
@@ -1985,7 +2084,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What two things does Yeoman's Test specifically evaluate (Slide 18)?",
@@ -2005,7 +2105,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What does the acronym FAIR stand for in the special test for Piriformis Syndrome (Slide 34)?",
@@ -2025,7 +2126,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which conservative physiotherapy recommendation is appropriate for managing SIJD?",
@@ -2044,7 +2146,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec05_dina": [
@@ -2066,7 +2169,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Where do subcutaneous or periosteal rheumatoid nodules most commonly occur?",
@@ -2086,7 +2190,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What percentage of RA patients have cervical spine involvement, and which level is most prone to instability?",
@@ -2106,7 +2211,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What are the Rheumatoid Factor (RF) positivity rates in early (first 6 months) vs established RA?",
@@ -2126,7 +2232,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which X-ray findings are characteristic of EARLY vs LATE Rheumatoid Arthritis?",
@@ -2146,7 +2253,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which hand deformity is the MOST COMMON in RA yet causes surprisingly little functional disability?",
@@ -2166,7 +2274,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which pairing accurately defines Boutonnière versus Swan-Neck deformity in RA?",
@@ -2186,7 +2295,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "What is the typical triad describing the classic Rheumatoid Arthritis knee deformity?",
@@ -2206,7 +2316,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "According to Slide 20 (Differential Diagnosis), how does tissue progression in RA differ from Osteoarthritis (OA)?",
@@ -2226,7 +2337,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "What is the tumor-like thickening of inflamed synovial tissue in RA that destroys articular cartilage and subchondral bone?",
@@ -2245,7 +2357,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec10_dina": [
@@ -2267,7 +2380,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "According to Slide 35, which connective tissue is primarily affected in AS versus RA?",
@@ -2287,7 +2401,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "How does spinal involvement differ between AS and RA on Slide 35?",
@@ -2307,7 +2422,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which combination of nodules, structural outcome, and sex predominance matches Ankylosing Spondylitis (AS) on Slide 35?",
@@ -2327,7 +2443,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Over 90% of patients with ankylosing spondylitis (AS) carry which genetic marker?",
@@ -2346,7 +2463,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which pathological process is the characteristic feature of AS involving inflammation where ligaments attach to bone?",
@@ -2365,7 +2483,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What radiographic hallmark results from marginal syndesmophyte bridging and ossification of spinal ligaments in advanced AS?",
@@ -2384,7 +2503,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which chest wall excursion measurement is listed as a potential indicator of decreased axial skeleton mobility in AS?",
@@ -2403,7 +2523,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which clinical test assesses cervical flexion deformity by measuring the distance between the wall behind the patient and the occiput?",
@@ -2422,7 +2543,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which breathing exercise is specifically highlighted as very useful in AS to increase lung vital capacity and thoracic mobility?",
@@ -2441,7 +2563,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the recommended sleeping position and mattress setup for a patient with AS to help prevent flexion deformity?",
@@ -2460,7 +2583,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec07_sahar": [
@@ -2481,7 +2605,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "During the screw-home mechanism in open-chain terminal knee extension (final 30°), what automatic rotation occurs?",
@@ -2500,7 +2625,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "Which muscle initiates knee flexion by 'unlocking' the extended knee?",
@@ -2519,7 +2645,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "What is the most common indication for primary total knee replacement (TKR), accounting for over 95% of procedures?",
@@ -2538,7 +2665,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which of the following is an ABSOLUTE contraindication for total knee arthroplasty (TKA)?",
@@ -2557,7 +2685,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which statement accurately describes a semiconstrained total knee prosthesis?",
@@ -2576,7 +2705,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In total knee replacement implants, what material is typically used for the tibial insert (bearing) sitting between the metal components?",
@@ -2595,7 +2725,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why must patients AVOID placing a pillow directly behind the knee when lying down or sitting after TKR?",
@@ -2614,7 +2745,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the correct sequence when a post-TKR patient goes UPSTAIRS?",
@@ -2633,7 +2765,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which of the following is included in the TKR hospital discharge criteria?",
@@ -2652,7 +2785,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec21_sahar": [
@@ -2674,7 +2808,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 2
     },
     {
       "q": "In the Modified Outerbridge Classification of Chondromalacia Patella (Slide 35), what distinguishes Grade 3 from Grade 4?",
@@ -2694,7 +2829,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which clinical special test is specifically listed on Slide 38 for diagnosing Chondromalacia Patella?",
@@ -2714,7 +2850,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Where is pain characteristically felt in Iliotibial Band Syndrome (ITBS, Slides 44–45)?",
@@ -2734,7 +2871,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which functional loading test is specifically listed on Slide 55 to assess Knee Tendinitis (Jumper's Knee)?",
@@ -2754,7 +2892,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Osgood-Schlatter disease involves traction irritation at which anatomical attachment, and in which age group (Slides 58–59)?",
@@ -2774,7 +2913,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which set of exercises should be AVOIDED during chondromalacia patellae rehabilitation because they place high pressure on the kneecap?",
@@ -2793,7 +2933,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec16_sahar": [
@@ -2815,7 +2956,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Approximately what percentage of all scoliosis cases are classified as Idiopathic Scoliosis (Slide 48)?",
@@ -2835,7 +2977,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which radiographic parameter is described on Slide 15 as one of the primary determinants of lumbar spine curvature?",
@@ -2855,7 +2998,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the primary clinical screening test used to detect structural rotational deformity (rib hump) in scoliosis (Slides 59–60)?",
@@ -2875,7 +3019,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What does a Scoliometer directly measure during scoliosis assessment (Slide 64)?",
@@ -2895,7 +3040,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is Cobb's Angle measured on a spinal radiograph (Slide 66)?",
@@ -2915,7 +3061,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What anatomical structure does the Risser classification evaluate to determine skeletal maturity in scoliosis (Slides 68–69)?",
@@ -2935,7 +3082,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Congenital scoliosis is caused by developmental vertebral defects present at birth, such as which example on Slide 49?",
@@ -2955,7 +3103,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "According to the treatment protocol for a skeletally IMMATURE patient with scoliosis, which management corresponds to a 25°–40° curve?",
@@ -2974,7 +3123,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why does the lecture state that traditional general PT (strengthening the convex side and stretching the concave side) can fall short in scoliosis?",
@@ -2993,7 +3143,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec17_dina": [
@@ -3014,7 +3165,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What surrounds the Achilles tendon instead of a true synovial sheath, acting as an elastic sleeve and providing its major blood supply?",
@@ -3033,7 +3185,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why does the lecture note that 'tendinosis' is a more accurate term than 'Achilles tendinitis' for chronic posterior heel pain?",
@@ -3052,7 +3205,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Approximately how many times body weight does the Achilles tendon experience during running?",
@@ -3071,7 +3225,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is a positive Arc Sign interpreted during palpation of the Achilles tendon?",
@@ -3090,7 +3245,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "What constitutes a positive Royal London Hospital (RLH) test for Achilles tendinopathy?",
@@ -3109,7 +3265,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 1
     },
     {
       "q": "Which imaging modality is described as the FIRST CHOICE for evaluating Achilles tendinopathy?",
@@ -3128,7 +3285,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In patients with nonacute Achilles tendinopathy, what is recommended regarding the uninvolved contralateral ankle ('crossover effect')?",
@@ -3147,7 +3305,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why should Heavy Slow Resistance (HSR) isotonic standing calf raises be performed in the mid-range of movement?",
@@ -3166,7 +3325,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which loading phase represents the crucial LAST stage of Achilles tendinopathy rehabilitation to restore the stretch-shortening cycle?",
@@ -3185,7 +3345,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec02_dina": [
@@ -3206,7 +3367,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How do the mechanical properties of cancellous (trabecular) bone compare to cortical (compact) bone?",
@@ -3225,7 +3387,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How does increasing the rate of load application affect the mechanical behavior of bone?",
@@ -3244,7 +3407,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What happens when a bone is subjected to a relatively low load held over a long period of time?",
@@ -3263,7 +3427,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why are long bones described as having anisotropic characteristics?",
@@ -3282,7 +3447,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "During a bending load applied to a long bone, where does the bone fail first and what fracture pattern can result?",
@@ -3301,7 +3467,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which loading mechanism combines shear, tension, and compression by twisting a bone about its axis and typically produces a spiral fracture?",
@@ -3320,7 +3487,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How do direct violence and indirect violence differ as mechanisms of fracture?",
@@ -3339,7 +3507,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "A child sustains an incomplete forearm fracture where the soft bone bends without breaking completely. What type of fracture is this?",
@@ -3358,7 +3527,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What defines an impacted fracture?",
@@ -3377,7 +3547,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec11_dina": [
@@ -3399,7 +3570,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which three complications are listed specifically as EARLY complications of a Colles' fracture on Slide 24?",
@@ -3419,7 +3591,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In a Colles' fracture malunion with dorsal angulation, radial shortening, and supination malalignment, which motions are lost?",
@@ -3439,7 +3612,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which late complication of Colles' fracture presents with pain out of proportion to injury, pitting edema, shiny skin discoloration, and vasomotor dysfunction?",
@@ -3459,7 +3633,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which two specialized PT techniques are detailed on Slide 28 for treating CRPS Type 1?",
@@ -3479,7 +3654,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How does a Smith's (reverse Colles' / Goyrand) fracture present compared to Colles' fracture?",
@@ -3499,7 +3675,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What key feature distinguishes Barton's fracture from both Colles' and Smith's fractures?",
@@ -3519,7 +3696,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the mechanism of injury and treatment split for a Chauffeur (Radial Styloid) fracture?",
@@ -3539,7 +3717,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What three components define the 'terrible triad' elbow dislocation?",
@@ -3558,7 +3737,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In the Mason classification of radial head fractures, how is a Type III fracture characterized?",
@@ -3577,7 +3757,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why should passive ROM be avoided at the elbow and radioulnar joints for at least 14 to 21 days following a radial head fracture?",
@@ -3596,7 +3777,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the mechanism of injury for a Chauffeur (radial styloid) fracture?",
@@ -3615,7 +3797,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec14_dina": [
@@ -3637,7 +3820,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which conditions are listed as Red Flags for Upper Cervical Ligamentous Instability on Slide 21?",
@@ -3657,7 +3841,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which cervical segment does the Cervical Flexion-Rotation Test (CFRT) assess, and what defines a positive test for Cervicogenic Headache?",
@@ -3677,7 +3862,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which clinical feature best helps differentiate Migraine from Cervicogenic Headache (Slide 53)?",
@@ -3697,7 +3883,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Biomechanically, clinical cervical instability results from which change in the spinal motion zones (Slides 56–57)?",
@@ -3717,7 +3904,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is considered the CARDINAL clinical sign of clinical cervical instability (Slide 58)?",
@@ -3737,7 +3925,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why must the Sharp-Purser test be performed BEFORE the Transverse Ligament Stress Test (Slide 62)?",
@@ -3757,7 +3946,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What are the normative holding times for healthy adults on the Deep Neck Flexor Endurance Test (Slide 64)?",
@@ -3777,7 +3967,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "On the Craniocervical Flexion Test (CCFT, Slides 65–66), what does the 'Performance Index' measure?",
@@ -3797,7 +3988,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which combination of neck movements causes maximum occlusion of the vertebral artery during testing?",
@@ -3816,7 +4008,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In cervical radiculopathy associated with spondylosis, which anterior joint contributes to foraminal narrowing via osteophyte formation?",
@@ -3835,7 +4028,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "According to the biomechanical concept of clinical cervical instability, instability results from which change in the spinal motion zones?",
@@ -3854,7 +4048,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec09_sahar": [
@@ -3875,7 +4070,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the primary source of pelvic hemorrhage in most pelvic fractures (approximately 80%)?",
@@ -3894,7 +4090,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which imaging modality is considered the modality of choice for accurately depicting complex acetabular and pelvic ring fractures after initial plain radiographs?",
@@ -3913,7 +4110,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the classic lower limb posture seen in a patient with a displaced proximal femur (hip) fracture?",
@@ -3932,7 +4130,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "During the Log Roll Test for hip pathology, what does increased total passive rotation compared to the contralateral side suggest?",
@@ -3951,7 +4150,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why should an AP radiograph of the hip for a suspected femoral neck fracture be obtained with the hip internally rotated 15–20°?",
@@ -3970,7 +4170,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In the Pauwels classification of femoral neck fractures, what defines a Type III fracture and why does it carry a worse prognosis?",
@@ -3989,7 +4190,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which anatomic fracture is classified as intracapsular and carries a high risk of avascular necrosis (osteonecrosis) of the femoral head?",
@@ -4008,7 +4210,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "For an elderly patient with a displaced femoral neck fracture, why is prosthetic replacement (arthroplasty) generally preferred over internal fixation?",
@@ -4027,7 +4230,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which implant is typically used to stabilize an intertrochanteric hip fracture?",
@@ -4046,7 +4250,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec12_sahar": [
@@ -4067,7 +4272,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is currently the preferred surgical method used by most surgeons to treat adult femoral shaft fractures?",
@@ -4086,7 +4292,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "According to the typical healing timeline for femoral shaft fractures, when does the consolidation phase occur and how long does complete healing usually take?",
@@ -4105,7 +4312,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the recommended age-based nonoperative treatment for a femoral shaft fracture in an infant aged 0–6 months versus a child aged 6 months–5 years?",
@@ -4124,7 +4332,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In the Ivkovic 4-phase rehabilitation algorithm for femoral shaft stress injuries, what two tests must an athlete pass pain-free before advancing to the next phase?",
@@ -4143,7 +4352,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the typical direction of distal fragment displacement in a supracondylar fracture of the femur?",
@@ -4162,7 +4372,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the primary mechanism for the majority of patellar fractures?",
@@ -4181,7 +4392,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which clinical finding indicates a significant disruption of the knee extensor mechanism in a patellar fracture?",
@@ -4200,7 +4412,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is normally the surgical treatment of choice for a displaced patellar fracture with a disrupted extensor mechanism?",
@@ -4219,7 +4432,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the maximum quadriceps strength loss associated with total patellectomy, and how much patella should remain in a partial patellectomy to avoid horizontal rocking?",
@@ -4238,7 +4452,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec13_sahar": [
@@ -4259,7 +4474,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which fracture pattern of the tibia and fibula is classically produced by twisting forces?",
@@ -4278,7 +4494,8 @@ window.PT_ORTHO_MCQS = {
         3,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "According to the normal healing timeline of a tibial shaft fracture, when does the bone achieve 50% and 80% of its eventual strength?",
@@ -4297,7 +4514,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which bone among all long limb bones has the worst reputation for nonunion, and what specialized surgical technique is used for difficult nonunion cases?",
@@ -4316,7 +4534,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In the 4-phase rehabilitation of a tibial shaft fracture, what is the primary focus of Phase 4?",
@@ -4335,7 +4554,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How do a Pott's fracture and a Pilon (tibial plafond) fracture differ anatomically?",
@@ -4354,7 +4574,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "A patient sustains an external rotation twisting injury of the ankle and has tenderness over both the ankle and the proximal third of the fibula. What fracture should be suspected?",
@@ -4373,7 +4594,8 @@ window.PT_ORTHO_MCQS = {
         2,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is the ankle mortise X-ray view obtained to evaluate the talocrural clear space?",
@@ -4392,7 +4614,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the typical standard initial treatment strategy for a Pilon (tibial plafond) fracture?",
@@ -4411,7 +4634,8 @@ window.PT_ORTHO_MCQS = {
         2,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which tarsal bone is the ONLY foot bone without muscular attachments and is predisposed to avascular necrosis and nonunion?",
@@ -4430,7 +4654,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec23_sahar": [
@@ -4452,7 +4677,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the primary mechanical function of the Posterior Cruciate Ligament (PCL, Slide 9)?",
@@ -4472,7 +4698,8 @@ window.PT_ORTHO_MCQS = {
         0,
         1,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How does muscle fatigue contribute to knee ligament injury risk according to Slide 16?",
@@ -4492,7 +4719,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is a Grade 2 (Moderate) knee ligament sprain characterized on Slide 17?",
@@ -4512,7 +4740,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         2
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which cluster of special tests specifically evaluates an ACL sprain (Slide 24)?",
@@ -4532,7 +4761,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the primary diagnostic role of plain X-rays when evaluating a suspected knee ligament injury (Slide 26)?",
@@ -4552,7 +4782,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which category of postoperative ACL reconstruction intervention includes NMES, blood-flow restriction training, or aquatic therapy combined with structured exercise?",
@@ -4571,7 +4802,8 @@ window.PT_ORTHO_MCQS = {
         3,
         0,
         1
-      ]
+      ],
+      "surveyHits": 0
     }
   ],
   "lec24_sahar": [
@@ -4593,7 +4825,8 @@ window.PT_ORTHO_MCQS = {
         2,
         1,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Why does Plantar Fasciitis typically produce sharp, stabbing pain on the VERY FIRST steps out of bed in the morning (Slide 15)?",
@@ -4613,7 +4846,8 @@ window.PT_ORTHO_MCQS = {
         1,
         0,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "During the Windlass Mechanism (Slide 17), what happens to the medial longitudinal arch when the toes dorsiflex during push-off?",
@@ -4633,7 +4867,8 @@ window.PT_ORTHO_MCQS = {
         0,
         2,
         1
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "Which physical examination maneuver provokes pain in Plantar Fasciitis by stretching the plantar fascia (Slides 20–21)?",
@@ -4653,7 +4888,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How does a Calcaneal Heel Spur pathologically differ from Plantar Fasciitis (Slide 37)?",
@@ -4673,7 +4909,8 @@ window.PT_ORTHO_MCQS = {
         3,
         1,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "How is the diagnosis of a Calcaneal Heel Spur definitively confirmed (Slide 39)?",
@@ -4693,7 +4930,8 @@ window.PT_ORTHO_MCQS = {
         1,
         2,
         3
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "What is the purpose of wearing a night splint in conservative management of Plantar Fasciitis (Slide 24)?",
@@ -4713,7 +4951,8 @@ window.PT_ORTHO_MCQS = {
         1,
         3,
         0
-      ]
+      ],
+      "surveyHits": 0
     },
     {
       "q": "In chronic refractory Plantar Fasciitis, after what minimum duration of failed conservative care is surgery typically considered (Slide 32)?",
@@ -4733,7 +4972,8 @@ window.PT_ORTHO_MCQS = {
         0,
         3,
         1
-      ]
+      ],
+      "surveyHits": 0
     }
   ]
 };

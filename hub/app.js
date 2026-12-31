@@ -1469,7 +1469,7 @@
                 <div class="lec-card-head">
                   <div>
                     <div class="lec-card-title">${escapeHtml(l.num)} — ${escapeHtml(l.shortTitle)}</div>
-                    <div class="lec-card-sub">${escapeHtml(l.instructor)} · ${scopeLine}</div>
+                    <div class="lec-card-sub">${escapeHtml(l.instructor)} · ${l.oralHits > 0 ? `<strong style="color:#d97706;">🔥 ${l.oralHits}× oral</strong> · ` : ''}${scopeLine}</div>
                   </div>
                   <button class="mastery-dot-btn" data-ov-cycle="${l.id}" title="Click to set Red / Yellow / Green">
                     <span class="m-dot ${ls.mastery}"></span>
@@ -1616,9 +1616,7 @@
       : (state.examMode === 'oral' && o.slides && o.slides.length ? `Read ${o.slides.length} Oral Slides →` : 'Start Reading PDF →');
 
     const eligCards = getEligibleCardsForLecture(lec);
-    const huntQuestions = [...eligCards]
-      .sort((a, b) => (b.weight || 1) - (a.weight || 1))
-      .slice(0, 5);
+    const huntQuestions = sortCardsByFreq(eligCards).slice(0, 5);
 
     const visibleTakeaways = getVisibleTakeaways(lec);
     const visibleTraps = getVisibleTraps(lec);
@@ -1655,6 +1653,7 @@
               ${state.examMode === 'oral' ? `🎯 Oral Scope: ${escapeHtml(o.label)}` : `📚 Full Written Scope (${lec.pages} slides)`}
             </span>
             <span class="primer-pill">${escapeHtml(lec.instructor)}</span>
+            ${lec.oralHits > 0 ? `<span class="primer-pill hot">🔥 Asked ${lec.oralHits}× in oral survey</span>` : ''}
             <span class="primer-pill">${oralSlideCount} Slides · ~${estSkim}m Skim / ~${estDeep}m Deep</span>
             <span class="primer-pill">${eligCards.length} Anki Cards</span>
           </div>
@@ -1684,12 +1683,13 @@
 
       <div class="hunt-card">
         <h3>🔎 Questions to Hunt For While Reading</h3>
-        <div class="hunt-sub">Keep these high-yield questions in mind as you scan the slides.</div>
+        <div class="hunt-sub">Ordered by oral exam frequency — keep these top questions in mind as you scan the slides.</div>
         <div class="hunt-list">
           ${huntQuestions.map((c, i) => `
             <div class="hunt-item">
               <span class="hunt-num">${i + 1}</span>
-              <span>${escapeHtml(c.q)}</span>
+              <span style="flex:1;">${escapeHtml(c.q)}</span>
+              ${renderHitBadge(c, false)}
             </div>
           `).join('')}
         </div>
@@ -3301,6 +3301,7 @@
           const showKeyOnly = !isAnswered && revealAll;
           const cardCls = isAnswered ? (isRight ? 'is-correct' : 'is-wrong') : (showKeyOnly ? 'is-revealed-only' : '');
           const slideChip = q.slides ? `<span class="slide-ref-chip ${q.oral ? '' : 'written'}">${escapeHtml(q.slides)}</span>` : '';
+          const hitBadge = renderHitBadge(q, false);
           const wrBadge = (!isOralMode && !q.oral)
             ? `<span class="oral-scope-tag written">Written Only</span>`
             : '';
@@ -3309,7 +3310,7 @@
             <div class="mcq-card ${cardCls}">
               <div class="mcq-q-row">
                 <div class="mcq-q"><span class="mcq-num">Q${qi + 1}</span>${escapeHtml(q.q)}</div>
-                <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;">${slideChip}${wrBadge}</div>
+                <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;flex-wrap:wrap;justify-content:flex-end;">${hitBadge}${slideChip}${wrBadge}</div>
               </div>
               <div class="mcq-options">
                 ${displayOrder.map((origIdx, dispPos) => {
