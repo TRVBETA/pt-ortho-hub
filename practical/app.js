@@ -43,6 +43,7 @@
   let pdfRendered = new Set();
   let pdfScrollRaf = null;
   let pdfRestoringScroll = false;
+  let pendingJumpSlide = null;
 
   // Fortified Cloud Sync state
   let syncStatus = 'off';
@@ -972,7 +973,7 @@
               <div class="lec-card-actions">
                 <button class="btn-mini" data-open-sec="${sec.id}" data-open-tab="summary">✦ Summary</button>
                 <button class="btn-mini" data-open-sec="${sec.id}" data-open-tab="reader">📄 PDF</button>
-                <button class="btn-mini" data-open-sec="${sec.id}" data-open-tab="overview">🧭 Primer</button>
+                <button class="btn-mini" data-open-vids="${sec.id}" title="Open optional YouTube & Class Drive demo videos">🎬 Vids</button>
                 <button class="btn-mini accent" data-open-sec="${sec.id}" data-open-tab="anki">⚡ ${dCnt}</button>
               </div>
             </div>
@@ -989,6 +990,12 @@
         currentCard = null;
         answerRevealed = false;
         switchTab('anki');
+      });
+    });
+    root.querySelectorAll('[data-open-vids]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openVideoDrawers[btn.dataset.openVids] = true;
+        selectSection(btn.dataset.openVids, 'summary');
       });
     });
     root.querySelectorAll('[data-open-sec]').forEach(btn => {
@@ -1057,6 +1064,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <button id="btnPrimerToPdf" class="tb-btn" style="padding:9px 14px;">📄 Read Full PDF (${sec.pages} sl)</button>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnPrimerToVids" class="tb-btn" style="padding:9px 14px;">🎬 Demo Videos (${(sec.videos || []).length})</button>
           <button id="btnPrimerToAnki" class="tb-btn active" style="padding:9px 14px;">⚡ Drill ${(sec.cards || []).length} Practical Anki Cards</button>
           <button id="btnPrimerToSum2" class="btn-primary">✦ Direct Practical Summary →</button>
         </div>
@@ -1068,10 +1076,14 @@
     });
     document.getElementById('btnPrimerToSum').addEventListener('click', () => switchTab('summary'));
     document.getElementById('btnPrimerToSum2').addEventListener('click', () => switchTab('summary'));
+    document.getElementById('btnPrimerToVids').addEventListener('click', () => {
+      openVideoDrawers[sec.id] = true;
+      switchTab('summary');
+    });
     document.getElementById('btnPrimerToPdf').addEventListener('click', () => switchTab('reader'));
     document.getElementById('btnPrimerJumpPdf').addEventListener('click', () => {
+      pendingJumpSlide = sec.practicalStartSlide || 1;
       switchTab('reader');
-      setTimeout(() => jumpToPdfSlot(sec.practicalStartSlide || 1, true), 350);
     });
     document.getElementById('btnPrimerToAnki').addEventListener('click', () => {
       state.ankiScope = 'section';
@@ -1103,6 +1115,10 @@
     return pdfManualScale;
   }
 
+  function encodeRelPath(relPath) {
+    return String(relPath || '').split('/').map(seg => (seg === '..' || seg === '.') ? seg : encodeURIComponent(seg)).join('/');
+  }
+
   async function ensurePdfLoaded(forceReload = false) {
     const sec = SEC_MAP[state.activeSecId] || SECTIONS[0];
     if (!sec) return;
@@ -1121,22 +1137,36 @@
 
     if (!forceReload && pdfLoadedSecId === sec.id && pdfDoc) {
       refreshAllVisiblePdfHighlights();
+      if (pendingJumpSlide != null) {
+        const target = pendingJumpSlide;
+        pendingJumpSlide = null;
+        requestAnimationFrame(() => jumpToPdfSlot(target, true));
+      } else {
+        updatePdfScrollMetrics(false);
+      }
       return;
     }
 
     const seq = ++pdfLoadSeq;
+    if (pdfObserver) { pdfObserver.disconnect(); pdfObserver = null; }
+    pdfRendering.clear();
+    pdfRendered.clear();
+    if (pdfDoc && pdfDoc.destroy) { try { pdfDoc.destroy(); } catch (_) {} }
     pdfLoadedSecId = sec.id;
     pdfDoc = null;
     const stack = document.getElementById('pdfPagesStack');
-    stack.innerHTML = `<div style="padding:48px;color:var(--text-muted);font-weight:600;">Loading ${escapeHtml(sec.num)} PDF…</div>`;
+    stack.innerHTML = `<div class="pdf-status-msg">Loading <strong>${escapeHtml(sec.num)} — ${escapeHtml(sec.shortTitle)}</strong>…</div>`;
+    document.getElementById('pdfTotalPages').textContent = sec.pages || '—';
+    document.getElementById('pageJumpInput').value = 1;
 
+    const pdfUrl = encodeRelPath(sec.file);
     try {
       if (window.pdfjsLib) {
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = '../hub/vendor/pdf.worker.min.js';
       }
-      const loadingTask = window.pdfjsLib.getDocument(encodeURI(sec.file));
+      const loadingTask = window.pdfjsLib.getDocument({ url: pdfUrl, disableAutoFetch: false });
       const doc = await loadingTask.promise;
-      if (seq !== pdfLoadSeq) return;
+      if (seq !== pdfLoadSeq) { try { doc.destroy(); } catch (_) {} return; }
       pdfDoc = doc;
       const p1 = await doc.getPage(1);
       if (seq !== pdfLoadSeq) return;
@@ -1145,7 +1175,18 @@
       buildPdfPageSlots(doc, sec, vp.height / vp.width);
     } catch (err) {
       if (seq !== pdfLoadSeq) return;
-      stack.innerHTML = `<div class="empty-scope-card"><h3>Could not load PDF</h3><p>${escapeHtml(err.message)}</p></div>`;
+      stack.innerHTML = `
+        <div class="pdf-status-msg">
+          <h3 style="color:var(--text);margin-bottom:8px;">Could not load PDF inside reader</h3>
+          <p style="margin-bottom:10px;font-size:12.5px;">Error: <code>${escapeHtml(err && err.message ? err.message : String(err))}</code></p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button id="btnRetryPdf" class="btn-mini accent" style="padding:8px 14px;">Retry Loading</button>
+            <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn-mini" style="display:inline-block;padding:8px 14px;text-decoration:none;">Open PDF in New Tab ↗</a>
+          </div>
+        </div>
+      `;
+      const retry = document.getElementById('btnRetryPdf');
+      if (retry) retry.addEventListener('click', () => ensurePdfLoaded(true));
     }
   }
 
@@ -1218,6 +1259,14 @@
     const ss = getSecState(sec.id);
     pdfRestoringScroll = true;
     requestAnimationFrame(() => {
+      if (pendingJumpSlide != null) {
+        const target = pendingJumpSlide;
+        pendingJumpSlide = null;
+        pdfRestoringScroll = false;
+        jumpToPdfSlot(target, false);
+        updatePdfScrollMetrics(false);
+        return;
+      }
       if (ss.scrollTop && ss.scrollTop > 0 && ss.scrollTop < scrollArea.scrollHeight) {
         scrollArea.scrollTop = ss.scrollTop;
       } else {
@@ -1900,8 +1949,8 @@
     document.getElementById('btnSumToAnki').addEventListener('click', goAnki);
     document.getElementById('btnSumBottomAnki').addEventListener('click', goAnki);
     document.getElementById('btnSumBackPdf').addEventListener('click', () => {
+      pendingJumpSlide = sec.practicalStartSlide || 1;
       switchTab('reader');
-      setTimeout(() => jumpToPdfSlot(sec.practicalStartSlide || 1, true), 350);
     });
   }
 
@@ -2301,9 +2350,16 @@
   }
 
   function bindEvents() {
+    let pdfResizeTimer = null;
+    const schedulePdfRefit = () => {
+      if (state.activeTab !== 'reader' || pdfZoomMode !== 'fit' || !pdfDoc) return;
+      clearTimeout(pdfResizeTimer);
+      pdfResizeTimer = setTimeout(() => rebuildPdfZoom(), 180);
+    };
+    window.addEventListener('resize', schedulePdfRefit);
     document.getElementById('btnBrandHub').addEventListener('click', () => switchTab('hub'));
-    document.getElementById('btnToggleSidebar').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('collapsed'));
-    document.getElementById('btnCollapseSidebar').addEventListener('click', () => document.getElementById('sidebar').classList.add('collapsed'));
+    document.getElementById('btnToggleSidebar').addEventListener('click', () => { document.getElementById('sidebar').classList.toggle('collapsed'); schedulePdfRefit(); });
+    document.getElementById('btnCollapseSidebar').addEventListener('click', () => { document.getElementById('sidebar').classList.add('collapsed'); schedulePdfRefit(); });
 
     document.getElementById('sidebarSearch').addEventListener('input', e => { sidebarQuery = e.target.value; renderSidebar(); });
     document.querySelectorAll('.sidebar-filters .chip-btn').forEach(btn => {
